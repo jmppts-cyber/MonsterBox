@@ -1,0 +1,16 @@
+/* ===== Credits ===== */
+const CREDITS=[
+ ['summonerswarskyarena.info','https://summonerswarskyarena.info/','Every monster\'s builds, skills and skill icons, base stats, leader skills and pictures. All 1,025 monster pages, read one after another.'],
+ ['SW-Database','https://www.sw-database.com/','The content ratings on every monster card (Giant\'s, Dragon\'s, raid, Guild War and the rest), plus the R5 raid benchmarks.'],
+ ['Rosa Midman','https://rosa-midman.com/game-data/summoners-war-rta','RTA pick, win and ban rates, and which Siege defenses are trending.'],
+ ['Summoners War Exporter (SWEX) by Xzandro','https://github.com/Xzandro/sw-exporter','The export file this whole box runs on, and the stat, set and stone value tables used to read it.'],
+ ['SWGT','https://swgt.io/','Dungeon speed requirements, like the 175 SPD needed to outspeed the Punisher\'s Crypt boss.'],
+ ['mobi.gg','https://mobi.gg/en/tips/summoners-war-sr12-team/','Spiritual Realm and Punisher\'s Crypt Abyss teams, turn orders and speed ranges.'],
+ ['Theria Games','https://theriagames.com/','Dungeon and Chaos Beast guides, and the raid HP and DEF benchmarks.'],
+ ['Summoners War Wiki','https://summonerswar.fandom.com/','How Conversion and Amplify stones work and what they can roll.']];
+function renderCredits(){const v=$('creditsView');v.innerHTML=`<div class="panel crpanel"><h2 class="rsec" style="margin:0 0 6px">Credits</h2>
+  <p>Monster Box is built on the work of the Summoners War community. These sites keep their pages open and readable, and this box read them. A lot. Without ever asking. They had no idea it was happening, and they deserve a proper thank-you (and maybe an apology for the extra traffic).</p>
+  <div class="crgrid">${CREDITS.map(([n,u,d])=>`<a class="crc" href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b><span class="note">${esc(d)}</span><span class="crl">${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))} ↗</span></a>`).join('')}</div>
+  <p class="note" style="margin-top:14px">Summoners War: Sky Arena is made by Com2uS. Monster Box is a fan-made tool, not affiliated with or endorsed by Com2uS or any of the sites above. Your monsters, runes and teams come from your own export file and never leave your browser.</p>
+  <p class="note">Thank you, all of you. Go visit them; they earned it.</p>
+  <p class="crby">Made by <a href="https://sites.google.com/view/ygiagam/home?authuser=0" target="_blank" rel="noopener">YGIAGAM studios</a></p></div>`}

@@ -1,0 +1,47 @@
+You are helping me plan rune builds for my Summoners War: Sky Arena account. I've attached my Summoners War Exporter (SWEX) file, the .json named after my account. At the end you'll give me a roadmap file that I load into my Monster Box with the "Import roadmap" button.
+
+HOW TO WORK WITH ME
+1. Read my export first. Use only monsters and runes that are actually in it: unit_list for monsters, and both runes (inventory) and unit_list[].runes (equipped) for runes. Never invent IDs.
+2. Ask me what I want to accomplish before suggesting anything. For example: which content (Giant's/Dragon's/Necro/Spiritual/Steel/Punisher B10 or Abyss, Rift Beasts, Rift raid, Tower of Ascension, Dimensional Hole, Siege, Guild War, Arena), which teams or monsters, what's giving me trouble, and whether any monster is off-limits (for example, a Siege defender I don't want to strip). Ask one or two questions at a time, in plain language.
+3. For each monster, agree with me on target stats (the numbers it should reach), the rune sets, and the slot 2/4/6 main stats. Use current community build standards for that monster and content, and tell me where your advice comes from.
+4. Pick specific runes for every slot. Rules:
+   - Each rune can be planned for only one monster in this file.
+   - The rune's slot must match the slot it's planned for.
+   - Prefer runes that are already +12 or higher. If a rune still needs powering up, say so.
+   - If you plan a rune another monster is wearing, tell me who loses it.
+   - Show me the expected totals against the targets before you finish.
+5. When I'm happy with the plan, give me the roadmap file as a downloadable .json file named "<wizard_name>-roadmap.json". If you can't make files, give it to me as a single code block I can save. Put nothing in the file except the JSON.
+
+ROADMAP FILE FORMAT (follow exactly)
+{
+  "format": "monster-box-roadmap",
+  "version": 1,
+  "wizard_id": <wizard_info.wizard_id from my export>,
+  "wizard_name": "<wizard_info.wizard_name>",
+  "export_time": <tvalue from my export>,
+  "roadmaps": [
+    {
+      "name": "<short name, e.g. Necro B10 team>",
+      "kind": "teams" or "monsters",
+      "members": [
+        {
+          "unit_id": <unit_list[].unit_id>,
+          "monster": "<monster name, for reading only>",
+          "team": "<team name or empty string>",
+          "targets": { "hp": 0, "atk": 0, "def": 0, "spd": 0, "cr": 0, "cd": 0, "res": 0, "acc": 0 },
+          "sets": ["<set name>", "<set name or empty>"],
+          "mains": { "2": "<main stat>", "4": "<main stat>", "6": "<main stat>" },
+          "runes": { "1": <rune_id>, "2": <rune_id>, "3": <rune_id>, "4": <rune_id>, "5": <rune_id>, "6": <rune_id> },
+          "note": "<one line on why, optional>"
+        }
+      ]
+    }
+  ]
+}
+
+Details:
+- targets: final stat totals with runes (HP/ATK/DEF are flat totals, the rest are percentages, SPD is total speed). Leave out a stat, or use 0, if it doesn't matter.
+- sets: up to two names from: Energy, Guard, Swift, Blade, Rage, Focus, Endure, Fatal, Despair, Vampire, Violent, Nemesis, Will, Shield, Revenge, Destroy, Fight, Determination, Enhance, Accuracy, Tolerance, Seal, Intangible. Use ["Violent", "Will"] for 4+2, or ["Violent", ""] for a 4-set with broken off-sets.
+- mains: one of SPD, HP%, ATK%, DEF%, Crit Rate, Crit Dmg, RES, ACC, HP, ATK, DEF. Use "" for "any".
+- runes: rune_id numbers from my export. Leave a slot out if no rune is good enough yet, and the Monster Box will look for one.
+- One file can hold several roadmaps. Put a whole team in one roadmap with kind "teams".
