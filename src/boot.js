@@ -7,6 +7,8 @@ const BIDB={db:null,async open(){if(this.db)return this.db;this.db=await new Pro
   async put(s){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('snaps','readwrite');t.objectStore('snaps').put(s);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
   async get(k){const d=await this.open();return new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)})},
   async set(k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}};
+window.MNAMES=window.MNAMES||{};
+const UNKIMG='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2265%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235EA0FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231B4FB0%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20fill%3D%22%230d1422%22%3E%3Cpath%20d%3D%22M30%2030%20L24%208%20L40%2024Z%22%2F%3E%3Cpath%20d%3D%22M70%2030%20L76%208%20L60%2024Z%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C10%2050%206%2038%208%2030%20C16%2038%2022%2042%2030%2046Z%22%2F%3E%3Cpath%20d%3D%22M74%2058%20C90%2050%2094%2038%2092%2030%20C84%2038%2078%2042%2070%2046Z%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2240%22%20rx%3D%2224%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2274%22%20rx%3D%2222%22%20ry%3D%2222%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%226%22%2F%3E%3Cellipse%20cx%3D%2264%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%226%22%2F%3E%3Cpath%20d%3D%22M68%2082%20C82%2084%2088%2076%2090%2068%20C84%2072%2078%2074%2070%2072Z%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2252%22%20fill%3D%22%23F3C870%22%20stroke%3D%22%230d1422%22%20stroke-width%3D%223%22%20paint-order%3D%22stroke%22%3E%3F%3C%2Ftext%3E%3C%2Fsvg%3E';
 const EL5={1:'Water',2:'Fire',3:'Wind',4:'Light',5:'Dark'};
 function unitInfo(u){return mbMatch({mid:u.unit_master_id,cls:u.class,lvl:u.unit_level,hp:u.con*15,atk:u.atk,def:u.def,spd:u.spd,cr:u.critical_rate,cd:u.critical_damage,res:u.resist,acc:u.accuracy})}
 function nameOfUnit(u){const r=unitInfo(u);if(!r)return 'Unknown monster ('+EL5[u.attribute]+')';if(r.i==null)return r.name;return r.unaw||D.mons[r.i].n}
@@ -45,20 +47,21 @@ function buildApp(snap,teamsStore){
   const species=new Map();
   for(const u of snap.units){const rw=raw.get(u[0]);const info=rw?mbMatch({mid:rw[1],cls:rw[2],lvl:rw[3],hp:rw[4],atk:rw[5],def:rw[6],spd:rw[7],cr:rw[8],cd:rw[9],res:rw[10],acc:rw[11]}):null;
     const el=EL5[u[13]];const rec=info&&info.i!=null?D.mons[info.i]:null;const n=rec?rec.n:(info&&info.name)||'Unknown monster';const key=n+'|'+el+(rec?'':'|'+u[1]);
-    let s=species.get(key);if(!s){s={key,rec,n,e:el,units:[]};species.set(key,s)}s.units.push(u)}
+    const nick=!info&&MNAMES[u[1]]?MNAMES[u[1]]:'';if(nick){u[2]=nick;snap.runes.forEach(r=>{if(r[11]===u[0])r[10]=nick+(u[3]<6?' ('+u[3]+'★)':'')})}
+    let s=species.get(key);if(!s){s={key,rec,n:nick||n,e:el,units:[],unk:!info};species.set(key,s)}s.units.push(u)}
   const tsMs=snap.ts*1000;const M=[];
   for(const s of species.values()){const best=s.units.slice().sort((a,b)=>(b[3]*1000+b[4]*10+b[14].length)-(a[3]*1000+a[4]*10+a[14].length))[0];const rec=s.rec||{};
     const runes=best[14].map(id=>runesById.get(id)).filter(Boolean);const b={hp:best[5],atk:best[6],def:best[7],spd:best[8],cr:best[9],cd:best[10],res:best[11],acc:best[12]};const t=curStats(b,runes);
     const setName=t.sets.length?[...new Set(t.sets)].map(id=>(D.rmaps.sets||{})[id]).join(' / '):(runes.length?'Broken sets':'');
     const created=s.units.map(u=>Date.parse(String(u[17]).replace(' ','T'))).filter(x=>!isNaN(x));
-    M.push({key:s.key,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:'',st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),
+    M.push({key:s.key,bx:s.rec?null:b,unk:!!s.unk,mid:(raw.get(best[0])||[])[1]||0,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:UNKIMG,st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),
       new:created.length?(tsMs-Math.max(...created))<30*864e5:false,t:[],ratings:rec.r||null,goodFor:rec.gf||'',runeRec:'',skillups:rec.su!=null?Math.max(0,rec.su-best[15]):null,leader:rec.lead||'none',builds:rec.b||[],rta:rec.rta||null,siegeTrend:!!rec.sg,
       sk:rec.sk||[],base40:rec.base||null,cur:runes.length?{set:setName,spd:t.spd,hp:t.hp,def:t.def,atk:t.atk,cr:t.cr,cd:t.cd,res:t.res,acc:t.acc,minRune:Math.min(...runes.map(r=>r[6])),runes:runes.length,arts:best[16],stars:best[3],lvl:best[4]}:null})}
   const keyOfUnit=new Map();M.forEach(m=>m.uids.forEach(id=>keyOfUnit.set(id,m.key)));
   // teams
   const TD=[];const groups=new Map();
   (teamsStore||[]).forEach(t=>{const rows=t.rows.map(r=>({label:r.label||'',mons:r.units.map(id=>keyOfUnit.get(id)).filter(Boolean)})).filter(r=>r.mons.length);if(!rows.length)return;
-    const tm={id:t.id,name:t.name,note:t.note||'',leader:keyOfUnit.get(t.leader)||'',rows,group:t.group};if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(tm);
+    const tm={id:t.id,name:t.name,note:t.note||'',leader:keyOfUnit.get(t.leader)||'',rows,group:t.group,content:t.content||''};if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(tm);
     rows.forEach(r=>r.mons.forEach(k=>{const m=M.find(x=>x.key===k);if(m&&!m.t.includes(t.name))m.t.push(t.name)}))});
   const ORDER=['Farming','Raid','Siege','Guild War','Arena','Other'];
   [...groups.keys()].sort((a,b)=>(ORDER.indexOf(a)+99)%99-(ORDER.indexOf(b)+99)%99).forEach(g=>TD.push({group:g,teams:groups.get(g)}));
@@ -66,7 +69,7 @@ function buildApp(snap,teamsStore){
 const CAIROS=[['giants',"Giant's",7,19],['dragons',"Dragon's",8,20],['necro','Necro',14,21],['spirit','Spiritual Realm',18,22],['steel','Steel Fortress',15,0],['punisher',"Punisher's Crypt",16,23]];
 // [key,label,group,max monsters]
 const CONTENTS=[];CAIROS.forEach(([k,l,b10,ab])=>{CONTENTS.push([k+'_b10',l+' B10','Farming',5]);if(ab){CONTENTS.push([k+'_abn',l+' Abyss Normal','Farming',5]);CONTENTS.push([k+'_abh',l+' Abyss Hard','Farming',5])}});
-CONTENTS.push(['rift','Rift Beasts','Farming',6],['raid','Chaos Beast raid','Raid',6],['toa','Tower of Ascension','Other',5],['dh','Dimensional Hole','Other',4],['siege','Siege defense','Siege',3],['gw','Guild War / World Guild Battle','Guild War',3],['arena','Arena','Arena',4],['other','Other','Other',0]);
+CONTENTS.push(['rift','Rift Beasts','Farming',6],['raid','Chaos Beast raid','Raid',6],['toa','Tower of Ascension','Other',5],['dh','Dimensional Hole','Other',4],['siege','Siege defense','Siege',3],['gw','Guild War / World Guild Battle','Guild War',3],['arena','Arena','Arena',4],['arena_atk','Arena attack','Arena',4],['other','Other','Other',0]);
 const contentOf=k=>CONTENTS.find(c=>c[0]===k);
 // the team currently set in-game for each dungeon (deck_recent_list: type 3 = Cairos, sub = B10 number or abyss*100+1 normal / +2 hard; type 8 = Rift Beasts)
 function recentContent(d){if(d.type===3){for(const [k,,b10,ab] of CAIROS){if(d.sub===b10)return k+'_b10';if(ab&&d.sub===ab*100+1)return k+'_abn';if(ab&&d.sub===ab*100+2)return k+'_abh'}}if(d.type===8)return 'rift';if(d.type===9&&d.sub>=1&&d.sub<=3)return 'raid';return null}
@@ -86,6 +89,7 @@ function teamsFromExport(snap){const T=[];const d=snap.decks||{};
   return T}
 async function boot(){let snaps=[],active;try{snaps=await BIDB.all();active=await BIDB.get('active')}catch(e){welcome('This browser is blocking storage for this page, so it can’t remember your export. Try Chrome or Edge.');return}
   const mine=snaps.filter(s=>s.wiz===active).sort((a,b)=>a.ts-b.ts);if(!mine.length){welcome('');return}
+  try{window.MNAMES=(await BIDB.get('mnames'))||{}}catch(e){window.MNAMES={}}
   const snap=mine[mine.length-1];let teams=await BIDB.get('teams_'+active);if(!teams){teams=teamsFromExport(snap);syncTeams(teams,snap);await BIDB.set('teams_'+active,teams)}else if(syncTeams(teams,snap))await BIDB.set('teams_'+active,teams);
   const roadmaps=(await BIDB.get('roadmaps_'+active))||[];
   const built=buildApp(snap,teams);

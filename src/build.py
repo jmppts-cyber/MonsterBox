@@ -21,7 +21,7 @@ s=rep(s,"""<header>
   <span class="hdrbtns"><button class="btn" id="hdrCred">Credits</button><button class="btn bell" id="hdrHelp" aria-label="Take the tour" title="Take the tour"><b style="font-size:1.05rem">?</b></button><button class="btn bell" id="hdrBell" aria-label="Alerts" title="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="bellDot" hidden></i></button><button class="btn" id="hdrLoad">Load new export</button></span>
 </header>""")
 # footer
-s=re.sub(r'<footer>.*?</footer>','<footer>Monster ratings: <a href="https://www.sw-database.com" target="_blank" rel="noopener">SW-Database</a> (it doesn\'t cover many Light and Dark monsters). Builds, skills, base stats and pictures: <a href="https://summonerswarskyarena.info" target="_blank" rel="noopener">summonerswarskyarena.info</a>. RTA usage and trending Siege defenses: <a href="https://rosa-midman.com/game-data/summoners-war-rta" target="_blank" rel="noopener">Rosa Midman</a>. Your monsters, runes and teams come from your Summoners War Exporter file and stay in this browser. Rune plans count runes below +15 at their +15 main stat; artifacts are not included. <span id="dataDate"></span></footer>',s,flags=re.S)
+s=re.sub(r'<footer>.*?</footer>','',s,flags=re.S)
 # close app div before the data scripts
 s=rep(s,'<script id="data" type="application/json">__DATA__</script>','</div><!-- /app -->\n<script src="data/monsters.js"></script>\n<script src="data/monster-icons.js"></script>\n<script src="data/skill-icons.js"></script>\n<script src="data/rune-icons.js"></script>\n<script>/*__MATCH__*/\n/*__RSNAP__*/\n/*__BOOT__*/</script>')
 for tag in ['plan','ricons','teams','runedata','skills']:
@@ -217,12 +217,35 @@ s=rep(s,"`Skill-ups (${s.u.length})`","`Skill-ups (${LV&&LV[i]!=null?Math.min(LV
 s=s.replace('<div class="hex">','<div class="hex" style="--rot:${i*60}deg">')
 s=rep(s,"footer{color:var(--muted)",css)
 s=s.replace('</script>\n</body>','</script>\n</body></html>') if '</body>' in s else s+'\n</body></html>'
+# ---------- compact team picker (teamgrid.js) ----------
+s=rep(s,'  $(\'teamsView\').innerHTML=`<div class="tbtns">${TD.map(g=>`<div class="tbg"><h5>${esc(g.group.replace(/ \\(.*\\)/,\'\'))}</h5><div class="tbl">${g.teams.map(t=>{const i=idx++;return `<button class="tb" data-t="${i}" aria-pressed="${i===tsel}">${esc(t.name.replace(/ · WGB$/,\'\')+(/WGB$/.test(t.name)?\' ★\':\'\'))}</button>`}).join(\'\')}</div></div>`).join(\'\')}'+"\n"+'   <div class="tbg"><h5></h5><div class="tbl"><button class="btn sm" id="tNew">+ New team</button></div></div></div>',"  $('teamsView').innerHTML=`${tgGridHTML()}")
+s=rep(s,'<button class="ico" id="tRen" title="Rename" aria-label="Rename team">✎</button>','')
+s=rep(s,"""'<div class="tdet"><p class="note">No teams yet. Press + New team.</p>'}<div class="tn">${esc(t0.group)}${t0.note?' · '+esc(t0.note):''}</div>""","""(TEMPTY?`<div class="tdet"><div class="tdh"><h3>${esc(tgLabel(TEMPTY))}</h3></div><p class="note">No teams built.</p><button class="btn primary" id="tAddNow">Add one now</button>`:'<div class="tdet"><p class="note">No teams yet. Press + New team.</p>')}${t0?`<div class="tn">${esc(t0.group)}${t0.note?' · '+esc(t0.note):''}</div>`:''}""")
+s=rep(s,"let idx=0;if(tsel>=ALLT.length)tsel=0;const t0=ALLT[tsel]||ALLT[0];","let idx=0;if(tsel>=ALLT.length||(tsel<0&&!TEMPTY))tsel=0;const t0=tsel<0?null:(ALLT[tsel]||ALLT[0]);")
+s=rep(s,"$('teamsView').querySelectorAll('.tb').forEach(el=>el.onclick=()=>{texp=null;tsel=+el.dataset.t;try{localStorage.setItem('box-team',tsel)}catch(e){}renderTeams()});","$('teamsView').querySelectorAll('.tb[data-t]').forEach(el=>el.onclick=()=>tgSelect(+el.dataset.t));tgBind();")
+s=rep(s,"  const t=ALLT[tsel]||ALLT[0];if(!t){$('teamMons').innerHTML='';return}","  const t=tsel<0?null:(ALLT[tsel]||ALLT[0]);if(!t){$('teamMons').innerHTML='';return}")
+TGCSS=""".tgrid{display:grid;grid-template-columns:1fr 1fr;gap:0}.tgc{padding-right:24px}.tgc+.tgc{border-left:1px solid var(--line);padding:0 0 0 24px}
+.tgr{display:flex;align-items:center;gap:10px;margin-bottom:2px}.tgrid .tb,.tgo .tb{padding-top:2px;padding-bottom:2px;line-height:1.25;min-height:0;margin:0}.tgb{row-gap:2px}.tgn{flex:0 0 128px;font:600 .88rem/1.2 var(--body);padding-top:2px}.tgb{display:flex;flex-wrap:wrap;gap:6px}.tg{min-width:42px;text-align:center}
+.tgo{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:2px;padding-top:6px}#teamsView .tbtns{padding-top:8px;padding-bottom:8px;gap:4px}#tNew{margin:0}.tgo .tgb{flex:1}
+.tgpop{position:fixed;z-index:950;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;width:min(320px,calc(100vw - 24px))}
+.tgph{font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 8px 6px}
+.tgpop button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:7px 8px;color:var(--fg);font:inherit;cursor:pointer}.tgpop button:hover,.tgpop button:focus-visible{background:var(--sunk)}
+.tgpop b{display:block;font-size:.9rem}.tgpop span{display:block;font-size:.78rem;color:var(--muted)}
+.mbname{display:flex;gap:6px;align-items:center;margin-bottom:4px}.mbname input{flex:1;min-width:0;max-width:260px}
+@media (max-width:760px){.tgrid{grid-template-columns:1fr}.tgc{padding:0}.tgc+.tgc{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;margin-top:4px}.tgn{flex-basis:96px;font-size:.82rem}.tg{min-width:36px;padding:3px 8px}.tgr{gap:8px}}
+"""
+s=s.replace('</style>',TGCSS+'</style>',1)
+# ---------- base stats for unknown monsters (unknown.js) ----------
+s=rep(s,"\n  <h4>Ratings by content</h4>${rat}","${baseHTML(m)}\n  <h4>Ratings by content</h4>${rat}")
+s=rep(s,"curHTML(m)}<h4>Ratings by content</h4>","curHTML(m)}${baseHTML(m)}<h4>Ratings by content</h4>")
+# ---------- unknown natural stars show ? ----------
+s=s.replace("natural ${m.ns}★","natural ${m.ns||'?'}★")
 B2=HERE
 s=s.replace('/*__MATCH__*/',open(B2+'match.js').read().replace("if(typeof module!=='undefined')module.exports=mbMatcher;",''))
 s=s.replace('/*__RSNAP__*/',open(B2+'rsnap.js').read().replace("if(typeof module!=='undefined')module.exports=rsnapBuild;",''))
 s=s.replace('/*__BOOT__*/',open(B2+'boot.js').read())
 s=s.replace('/*__RSNAP__*/','')
-s=s.replace('/*__RUNESJS__*/',rv).replace('/*__OPTJS__*/',open(B2+'optimizer.js').read()).replace('/*__TEAMSJS__*/',open(B2+'teams-edit.js').read()+'\n'+open(B2+'log.js').read()+'\nconst RMPROMPT='+json.dumps(open(B2+'roadmap-prompt.txt').read()).replace('</','<\\/')+';\n'+open(B2+'rmimport.js').read()+'\n'+open(B2+'tour.js').read()+'\n'+open(B2+'speed.js').read()+'\n'+open(B2+'stones.js').read()+'\n'+open(B2+'credits.js').read()).replace('/*__EXTRA__*/',extra)
+s=s.replace('/*__RUNESJS__*/',rv).replace('/*__OPTJS__*/',open(B2+'optimizer.js').read()).replace('/*__TEAMSJS__*/',open(B2+'teams-edit.js').read()+'\n'+open(B2+'log.js').read()+'\nconst RMPROMPT='+json.dumps(open(B2+'roadmap-prompt.txt').read()).replace('</','<\\/')+';\n'+open(B2+'rmimport.js').read()+'\n'+open(B2+'tour.js').read()+'\n'+open(B2+'speed.js').read()+'\n'+open(B2+'stones.js').read()+'\n'+open(B2+'credits.js').read()+'\n'+open(B2+'teamgrid.js').read()+'\n'+open(B2+'unknown.js').read()).replace('/*__EXTRA__*/',extra)
 assert '__DATA__' not in s and '__PLAN__' not in s
 open(OUT+'Monster Box.html','w').write(s)
 import shutil;shutil.copy(B2+'roadmap-prompt.txt',OUT+'Claude roadmap prompt.txt')

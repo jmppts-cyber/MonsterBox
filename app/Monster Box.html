@@ -329,6 +329,15 @@ th{color:var(--muted);font-weight:600;font-size:.74rem}
 footer{color:var(--muted);font-size:.8rem;margin-top:28px}
 footer a{color:inherit}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .12s}}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:0}.tgc{padding-right:24px}.tgc+.tgc{border-left:1px solid var(--line);padding:0 0 0 24px}
+.tgr{display:flex;align-items:center;gap:10px;margin-bottom:2px}.tgrid .tb,.tgo .tb{padding-top:2px;padding-bottom:2px;line-height:1.25;min-height:0;margin:0}.tgb{row-gap:2px}.tgn{flex:0 0 128px;font:600 .88rem/1.2 var(--body);padding-top:2px}.tgb{display:flex;flex-wrap:wrap;gap:6px}.tg{min-width:42px;text-align:center}
+.tgo{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:2px;padding-top:6px}#teamsView .tbtns{padding-top:8px;padding-bottom:8px;gap:4px}#tNew{margin:0}.tgo .tgb{flex:1}
+.tgpop{position:fixed;z-index:950;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;width:min(320px,calc(100vw - 24px))}
+.tgph{font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 8px 6px}
+.tgpop button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:7px 8px;color:var(--fg);font:inherit;cursor:pointer}.tgpop button:hover,.tgpop button:focus-visible{background:var(--sunk)}
+.tgpop b{display:block;font-size:.9rem}.tgpop span{display:block;font-size:.78rem;color:var(--muted)}
+.mbname{display:flex;gap:6px;align-items:center;margin-bottom:4px}.mbname input{flex:1;min-width:0;max-width:260px}
+@media (max-width:760px){.tgrid{grid-template-columns:1fr}.tgc{padding:0}.tgc+.tgc{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;margin-top:4px}.tgn{flex-basis:96px;font-size:.82rem}.tg{min-width:36px;padding:3px 8px}.tgr{gap:8px}}
 </style>
 <div class="wrap">
 <header>
@@ -362,7 +371,7 @@ footer a{color:inherit}
   </div>
 </main>
 </div>
-<footer>Monster ratings: <a href="https://www.sw-database.com" target="_blank" rel="noopener">SW-Database</a> (it doesn't cover many Light and Dark monsters). Builds, skills, base stats and pictures: <a href="https://summonerswarskyarena.info" target="_blank" rel="noopener">summonerswarskyarena.info</a>. RTA usage and trending Siege defenses: <a href="https://rosa-midman.com/game-data/summoners-war-rta" target="_blank" rel="noopener">Rosa Midman</a>. Your monsters, runes and teams come from your Summoners War Exporter file and stay in this browser. Rune plans count runes below +15 at their +15 main stat; artifacts are not included. <span id="dataDate"></span></footer>
+
 </div>
 </div><!-- /app -->
 <script src="data/monsters.js"></script>
@@ -417,6 +426,8 @@ const BIDB={db:null,async open(){if(this.db)return this.db;this.db=await new Pro
   async put(s){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('snaps','readwrite');t.objectStore('snaps').put(s);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
   async get(k){const d=await this.open();return new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)})},
   async set(k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}};
+window.MNAMES=window.MNAMES||{};
+const UNKIMG='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2265%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235EA0FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231B4FB0%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20fill%3D%22%230d1422%22%3E%3Cpath%20d%3D%22M30%2030%20L24%208%20L40%2024Z%22%2F%3E%3Cpath%20d%3D%22M70%2030%20L76%208%20L60%2024Z%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C10%2050%206%2038%208%2030%20C16%2038%2022%2042%2030%2046Z%22%2F%3E%3Cpath%20d%3D%22M74%2058%20C90%2050%2094%2038%2092%2030%20C84%2038%2078%2042%2070%2046Z%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2240%22%20rx%3D%2224%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2274%22%20rx%3D%2222%22%20ry%3D%2222%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%226%22%2F%3E%3Cellipse%20cx%3D%2264%22%20cy%3D%2295%22%20rx%3D%228%22%20ry%3D%226%22%2F%3E%3Cpath%20d%3D%22M68%2082%20C82%2084%2088%2076%2090%2068%20C84%2072%2078%2074%2070%2072Z%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2252%22%20fill%3D%22%23F3C870%22%20stroke%3D%22%230d1422%22%20stroke-width%3D%223%22%20paint-order%3D%22stroke%22%3E%3F%3C%2Ftext%3E%3C%2Fsvg%3E';
 const EL5={1:'Water',2:'Fire',3:'Wind',4:'Light',5:'Dark'};
 function unitInfo(u){return mbMatch({mid:u.unit_master_id,cls:u.class,lvl:u.unit_level,hp:u.con*15,atk:u.atk,def:u.def,spd:u.spd,cr:u.critical_rate,cd:u.critical_damage,res:u.resist,acc:u.accuracy})}
 function nameOfUnit(u){const r=unitInfo(u);if(!r)return 'Unknown monster ('+EL5[u.attribute]+')';if(r.i==null)return r.name;return r.unaw||D.mons[r.i].n}
@@ -455,20 +466,21 @@ function buildApp(snap,teamsStore){
   const species=new Map();
   for(const u of snap.units){const rw=raw.get(u[0]);const info=rw?mbMatch({mid:rw[1],cls:rw[2],lvl:rw[3],hp:rw[4],atk:rw[5],def:rw[6],spd:rw[7],cr:rw[8],cd:rw[9],res:rw[10],acc:rw[11]}):null;
     const el=EL5[u[13]];const rec=info&&info.i!=null?D.mons[info.i]:null;const n=rec?rec.n:(info&&info.name)||'Unknown monster';const key=n+'|'+el+(rec?'':'|'+u[1]);
-    let s=species.get(key);if(!s){s={key,rec,n,e:el,units:[]};species.set(key,s)}s.units.push(u)}
+    const nick=!info&&MNAMES[u[1]]?MNAMES[u[1]]:'';if(nick){u[2]=nick;snap.runes.forEach(r=>{if(r[11]===u[0])r[10]=nick+(u[3]<6?' ('+u[3]+'★)':'')})}
+    let s=species.get(key);if(!s){s={key,rec,n:nick||n,e:el,units:[],unk:!info};species.set(key,s)}s.units.push(u)}
   const tsMs=snap.ts*1000;const M=[];
   for(const s of species.values()){const best=s.units.slice().sort((a,b)=>(b[3]*1000+b[4]*10+b[14].length)-(a[3]*1000+a[4]*10+a[14].length))[0];const rec=s.rec||{};
     const runes=best[14].map(id=>runesById.get(id)).filter(Boolean);const b={hp:best[5],atk:best[6],def:best[7],spd:best[8],cr:best[9],cd:best[10],res:best[11],acc:best[12]};const t=curStats(b,runes);
     const setName=t.sets.length?[...new Set(t.sets)].map(id=>(D.rmaps.sets||{})[id]).join(' / '):(runes.length?'Broken sets':'');
     const created=s.units.map(u=>Date.parse(String(u[17]).replace(' ','T'))).filter(x=>!isNaN(x));
-    M.push({key:s.key,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:'',st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),
+    M.push({key:s.key,bx:s.rec?null:b,unk:!!s.unk,mid:(raw.get(best[0])||[])[1]||0,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:UNKIMG,st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),
       new:created.length?(tsMs-Math.max(...created))<30*864e5:false,t:[],ratings:rec.r||null,goodFor:rec.gf||'',runeRec:'',skillups:rec.su!=null?Math.max(0,rec.su-best[15]):null,leader:rec.lead||'none',builds:rec.b||[],rta:rec.rta||null,siegeTrend:!!rec.sg,
       sk:rec.sk||[],base40:rec.base||null,cur:runes.length?{set:setName,spd:t.spd,hp:t.hp,def:t.def,atk:t.atk,cr:t.cr,cd:t.cd,res:t.res,acc:t.acc,minRune:Math.min(...runes.map(r=>r[6])),runes:runes.length,arts:best[16],stars:best[3],lvl:best[4]}:null})}
   const keyOfUnit=new Map();M.forEach(m=>m.uids.forEach(id=>keyOfUnit.set(id,m.key)));
   // teams
   const TD=[];const groups=new Map();
   (teamsStore||[]).forEach(t=>{const rows=t.rows.map(r=>({label:r.label||'',mons:r.units.map(id=>keyOfUnit.get(id)).filter(Boolean)})).filter(r=>r.mons.length);if(!rows.length)return;
-    const tm={id:t.id,name:t.name,note:t.note||'',leader:keyOfUnit.get(t.leader)||'',rows,group:t.group};if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(tm);
+    const tm={id:t.id,name:t.name,note:t.note||'',leader:keyOfUnit.get(t.leader)||'',rows,group:t.group,content:t.content||''};if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(tm);
     rows.forEach(r=>r.mons.forEach(k=>{const m=M.find(x=>x.key===k);if(m&&!m.t.includes(t.name))m.t.push(t.name)}))});
   const ORDER=['Farming','Raid','Siege','Guild War','Arena','Other'];
   [...groups.keys()].sort((a,b)=>(ORDER.indexOf(a)+99)%99-(ORDER.indexOf(b)+99)%99).forEach(g=>TD.push({group:g,teams:groups.get(g)}));
@@ -476,7 +488,7 @@ function buildApp(snap,teamsStore){
 const CAIROS=[['giants',"Giant's",7,19],['dragons',"Dragon's",8,20],['necro','Necro',14,21],['spirit','Spiritual Realm',18,22],['steel','Steel Fortress',15,0],['punisher',"Punisher's Crypt",16,23]];
 // [key,label,group,max monsters]
 const CONTENTS=[];CAIROS.forEach(([k,l,b10,ab])=>{CONTENTS.push([k+'_b10',l+' B10','Farming',5]);if(ab){CONTENTS.push([k+'_abn',l+' Abyss Normal','Farming',5]);CONTENTS.push([k+'_abh',l+' Abyss Hard','Farming',5])}});
-CONTENTS.push(['rift','Rift Beasts','Farming',6],['raid','Chaos Beast raid','Raid',6],['toa','Tower of Ascension','Other',5],['dh','Dimensional Hole','Other',4],['siege','Siege defense','Siege',3],['gw','Guild War / World Guild Battle','Guild War',3],['arena','Arena','Arena',4],['other','Other','Other',0]);
+CONTENTS.push(['rift','Rift Beasts','Farming',6],['raid','Chaos Beast raid','Raid',6],['toa','Tower of Ascension','Other',5],['dh','Dimensional Hole','Other',4],['siege','Siege defense','Siege',3],['gw','Guild War / World Guild Battle','Guild War',3],['arena','Arena','Arena',4],['arena_atk','Arena attack','Arena',4],['other','Other','Other',0]);
 const contentOf=k=>CONTENTS.find(c=>c[0]===k);
 // the team currently set in-game for each dungeon (deck_recent_list: type 3 = Cairos, sub = B10 number or abyss*100+1 normal / +2 hard; type 8 = Rift Beasts)
 function recentContent(d){if(d.type===3){for(const [k,,b10,ab] of CAIROS){if(d.sub===b10)return k+'_b10';if(ab&&d.sub===ab*100+1)return k+'_abn';if(ab&&d.sub===ab*100+2)return k+'_abh'}}if(d.type===8)return 'rift';if(d.type===9&&d.sub>=1&&d.sub<=3)return 'raid';return null}
@@ -496,6 +508,7 @@ function teamsFromExport(snap){const T=[];const d=snap.decks||{};
   return T}
 async function boot(){let snaps=[],active;try{snaps=await BIDB.all();active=await BIDB.get('active')}catch(e){welcome('This browser is blocking storage for this page, so it can’t remember your export. Try Chrome or Edge.');return}
   const mine=snaps.filter(s=>s.wiz===active).sort((a,b)=>a.ts-b.ts);if(!mine.length){welcome('');return}
+  try{window.MNAMES=(await BIDB.get('mnames'))||{}}catch(e){window.MNAMES={}}
   const snap=mine[mine.length-1];let teams=await BIDB.get('teams_'+active);if(!teams){teams=teamsFromExport(snap);syncTeams(teams,snap);await BIDB.set('teams_'+active,teams)}else if(syncTeams(teams,snap))await BIDB.set('teams_'+active,teams);
   const roadmaps=(await BIDB.get('roadmaps_'+active))||[];
   const built=buildApp(snap,teams);
@@ -624,13 +637,13 @@ function detail(m){
   const builds=m.builds.length?`<table><thead><tr><th>Content</th><th>Sets</th><th>Slots 2/4/6</th></tr></thead><tbody>${m.builds.map(b=>`<tr><td>${esc(b.usage)}</td><td>${esc(b.sets)}</td><td>${esc(b.mains.replace(/[()]/g,''))}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No build listed.</p>';
   const rr=m.runeRec?esc(m.runeRec).replace(/(Early-Mid Game|End Game)/g,'<br><b>$1</b>').replace(/^<br>/,''):'';
   $('panel').style.setProperty('--c',c);
-  $('panel').innerHTML=`<div class="ph"><img src="${m.img}" alt=""><div><h2>${esc(m.n)}</h2><div class="note"><b style="color:${c}">${m.e}</b> ${esc(m.f)} · natural ${m.ns}★ · ${esc(m.ty||'')}</div>
+  $('panel').innerHTML=`<div class="ph"><img src="${m.img}" alt=""><div><h2>${esc(m.n)}</h2><div class="note"><b style="color:${c}">${m.e}</b> ${esc(m.f)} · natural ${m.ns||'?'}★ · ${esc(m.ty||'')}</div>
    <div class="note">${m.st?`<span class="stars">${'★'.repeat(m.st)}</span> Lv ${m.lv}${m.cnt>1?` · you own ${m.cnt}`:''}`:'Not in your export'}${m.skillups?` · ${m.skillups} skill-ups to max`:''}</div></div>
    <button class="btn close" onclick="document.getElementById('panel').hidden=true">Close</button></div>
   <div class="ptabs" role="tablist"><button role="tab" data-t="info" aria-selected="${ptab==='info'}">Info</button><button role="tab" data-t="runes" aria-selected="${ptab==='runes'}">Runes</button></div>
   ${ptab==='runes'?runesHTML(m):`<div class="icols"><div>${m.t.length?`<h4>In your teams</h4>${m.t.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}`:''}
   <h4>Your current build</h4>${u&&u.runes?`<div class="note" style="margin-bottom:6px">${esc(u.set||'Broken sets')} · lowest rune +${u.minRune} · ${u.arts} artifacts</div>
-   <div class="kv"><div>SPD<b>${u.spd}</b></div><div>HP<b>${(u.hp/1000).toFixed(1)}k</b></div><div>ATK<b>${u.atk}</b></div><div>DEF<b>${u.def}</b></div><div>CR<b>${u.cr}%</b></div><div>CD<b>${u.cd}%</b></div><div>RES<b>${u.res}%</b></div><div>ACC<b>${u.acc}%</b></div></div>`:'<p class="note">No runes equipped.</p>'}
+   <div class="kv"><div>SPD<b>${u.spd}</b></div><div>HP<b>${(u.hp/1000).toFixed(1)}k</b></div><div>ATK<b>${u.atk}</b></div><div>DEF<b>${u.def}</b></div><div>CR<b>${u.cr}%</b></div><div>CD<b>${u.cd}%</b></div><div>RES<b>${u.res}%</b></div><div>ACC<b>${u.acc}%</b></div></div>`:'<p class="note">No runes equipped.</p>'}${baseHTML(m)}
   <h4>Ratings by content</h4>${rat}
   ${m.goodFor?`<p class="note">Good for: ${esc(m.goodFor)}</p>`:''}
   </div><div><h4>Builds by content</h4>${builds}
@@ -666,9 +679,9 @@ function planBox(m,p){if(!p||!p.runes)return '<p class="note">No rune plan for t
    <div class="tg">${tg?'Targets: '+tg+' — ':''}${miss.length?`<span class="bad">short on ${miss.map(k=>k.toUpperCase()+' ('+p.miss[k][0].toLocaleString()+')').join(', ')}</span>`:(tg?'<span class="ok">all met ✔</span>':'No minimums for this team')}</div></div></div></div>`}
 function miniCard(t,n){const m=findM(n);if(!m)return '';const p=PBY[m.key];const s=p&&p.stats;const c=`var(--${m.e.toLowerCase()})`;
   if(BIGN===n)return `<div class="mc big mcov" data-n="${esc(n)}" style="--c:${c}"><div class="xh" data-close="1"><img src="${m.img}" alt=""><div><h3>${esc(m.n)}</h3>
-   <div class="note"><b style="color:${c}">${m.e}</b> ${esc(m.f)} · natural ${m.ns}★ · ${esc(m.ty||'')}${role(t,n)?' · '+esc(role(t,n)):''}</div>
+   <div class="note"><b style="color:${c}">${m.e}</b> ${esc(m.f)} · natural ${m.ns||'?'}★ · ${esc(m.ty||'')}${role(t,n)?' · '+esc(role(t,n)):''}</div>
    <div class="note">${m.st?`<span class="stars">${'★'.repeat(m.st)}</span> Lv ${m.lv}`:''}${m.skillups?` · ${m.skillups} skill-ups to max`:''}</div></div><span class="x">Click to close ▴</span></div>
-   <div class="xb"><div class="xl"><h4 style="margin-top:6px">Your current build</h4>${curHTML(m)}<h4>Ratings by content</h4>${ratHTML(m)}<div class="rpop rc" hidden></div></div><div><h4 style="margin-top:6px">${p&&p.team!=='Current runes'?'Roadmap':'Current runes'}</h4>${planBox(m,p||curPlan(m))}</div></div></div>`;
+   <div class="xb"><div class="xl"><h4 style="margin-top:6px">Your current build</h4>${curHTML(m)}${baseHTML(m)}<h4>Ratings by content</h4>${ratHTML(m)}<div class="rpop rc" hidden></div></div><div><h4 style="margin-top:6px">${p&&p.team!=='Current runes'?'Roadmap':'Current runes'}</h4>${planBox(m,p||curPlan(m))}</div></div></div>`;
   const s2=s||(m.cur?m.cur:null);const k=s2?[['HP',s2.hp.toLocaleString()],['DEF',s2.def],['ATK',s2.atk],['SPD',s2.spd],['CR',s2.cr+'%'],['CD',s2.cd+'%'],['RES',s2.res+'%'],['ACC',s2.acc+'%']]:[];const _k0=s?[['HP',s.hp.toLocaleString()],['DEF',s.def],['ATK',s.atk],['SPD',s.spd],['CR',s.cr+'%'],['CD',s.cd+'%'],['RES',s.res+'%'],['ACC',s.acc+'%']]:[];
   const miss=p&&p.miss?Object.keys(p.miss):[];const tg=p&&p.targets&&Object.keys(p.targets).length;
   return `<div class="mc" data-n="${esc(n)}" style="--c:${c}" role="button" tabindex="0"><div class="mh"><img src="${m.img}" alt=""><div><div class="mn">${esc(m.n)}</div><div class="mr">${esc(role(t,n)||m.e)}</div></div></div>
@@ -676,10 +689,9 @@ function miniCard(t,n){const m=findM(n);if(!m)return '';const p=PBY[m.key];const
    ${s2?`<div class="mk">${k.map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('')}</div>`:''}
    <div class="mt">${miss.length?`<span class="bad">Short: ${miss.map(x=>x.toUpperCase()).join(', ')}</span>`:tg?'<span class="ok">Targets met ✔</span>':''}</div></div>`}
 function renderTeams(){
-  let idx=0;if(tsel>=ALLT.length)tsel=0;const t0=ALLT[tsel]||ALLT[0];
-  $('teamsView').innerHTML=`<div class="tbtns">${TD.map(g=>`<div class="tbg"><h5>${esc(g.group.replace(/ \(.*\)/,''))}</h5><div class="tbl">${g.teams.map(t=>{const i=idx++;return `<button class="tb" data-t="${i}" aria-pressed="${i===tsel}">${esc(t.name.replace(/ · WGB$/,'')+(/WGB$/.test(t.name)?' ★':''))}</button>`}).join('')}</div></div>`).join('')}
-   <div class="tbg"><h5></h5><div class="tbl"><button class="btn sm" id="tNew">+ New team</button></div></div></div>
-   ${t0?`<div class="tdet"><div class="tdh"><h3 id="tName">${esc(t0.name)}</h3><button class="ico" id="tRen" title="Rename" aria-label="Rename team">✎</button><button class="btn sm" id="tEdit">Edit team</button></div>`:'<div class="tdet"><p class="note">No teams yet. Press + New team.</p>'}<div class="tn">${esc(t0.group)}${t0.note?' · '+esc(t0.note):''}</div>
+  let idx=0;if(tsel>=ALLT.length||(tsel<0&&!TEMPTY))tsel=0;const t0=tsel<0?null:(ALLT[tsel]||ALLT[0]);
+  $('teamsView').innerHTML=`${tgGridHTML()}
+   ${t0?`<div class="tdet"><div class="tdh"><h3 id="tName">${esc(t0.name)}</h3><button class="btn sm" id="tEdit">Edit team</button></div>`:(TEMPTY?`<div class="tdet"><div class="tdh"><h3>${esc(tgLabel(TEMPTY))}</h3></div><p class="note">No teams built.</p><button class="btn primary" id="tAddNow">Add one now</button>`:'<div class="tdet"><p class="note">No teams yet. Press + New team.</p>')}${t0?`<div class="tn">${esc(t0.group)}${t0.note?' · '+esc(t0.note):''}</div>`:''}
    ${t0?`<div class="mrow" style="--k:${(()=>{const n=t0.rows.flatMap(r=>r.mons).length;return Math.max(1,n>4?Math.ceil(n/2):n)})()}">${t0.rows.flatMap(r=>r.mons).map(n=>miniCard(t0,n)).join('')}${texp&&t0.rows.flatMap(r=>r.mons).includes(texp)?(BIGN=texp,miniCard(t0,texp)):''}</div>`:''}</div>`;BIGN=null;
   const tn=$('tNew');if(tn)tn.onclick=()=>teamEditor(null);const te=$('tEdit');if(te)te.onclick=()=>teamEditor(t0.id);
   const tr=$('tRen');if(tr)tr.onclick=()=>{const h=$('tName');h.innerHTML=`<input class="dq" id="tRenI" value="${esc(t0.name)}" style="font:inherit;min-width:0;width:260px">`;const i=$('tRenI');i.focus();i.select();const done=ok=>{if(ok)renameTeam(t0.id,i.value);else renderTeams()};i.onkeydown=e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false)};i.onblur=()=>done(true)};
@@ -690,8 +702,8 @@ function renderTeams(){
         open=i;el.querySelectorAll('.ring .slot').forEach(x=>x.setAttribute('aria-pressed',x===b));
         pop.innerHTML=`<button class="rpx" aria-label="Close">✕</button>${runeCardHTML(p.runes[i])}`;pop.hidden=false;
         pop.querySelector('.rpx').onclick=()=>{open=null;pop.hidden=true;el.querySelectorAll('.ring .slot').forEach(x=>x.setAttribute('aria-pressed','false'))}})}else{el.onclick=tog;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}}}});
-  $('teamsView').querySelectorAll('.tb').forEach(el=>el.onclick=()=>{texp=null;tsel=+el.dataset.t;try{localStorage.setItem('box-team',tsel)}catch(e){}renderTeams()});
-  const t=ALLT[tsel]||ALLT[0];if(!t){$('teamMons').innerHTML='';return}
+  $('teamsView').querySelectorAll('.tb[data-t]').forEach(el=>el.onclick=()=>tgSelect(+el.dataset.t));tgBind();
+  const t=tsel<0?null:(ALLT[tsel]||ALLT[0]);if(!t){$('teamMons').innerHTML='';return}
   $('teamMons').innerHTML=t.rows.flatMap(r=>r.mons).map(n=>{const m=findM(n);if(!m)return '';const c=`var(--${m.e.toLowerCase()})`;
    return `<button class="card" data-n="${esc(n)}" style="--c:${c}"><span class="pic"><img src="${m.img}" alt="" width="52" height="52"></span><span class="info"><span class="name">${esc(m.n)}</span><span class="sub"><b>${m.e}</b> ${esc(m.f)}</span><span class="own">${esc(role(t,n)||'')}${m.st?` <span class="stars">${'★'.repeat(m.st)}</span> Lv ${m.lv}`:''}</span></span></button>`}).join('');
   $('teamMons').querySelectorAll('.card').forEach(b=>{b.setAttribute('aria-current',b.dataset.n===texp);b.onclick=()=>{const ov=$('teamsView').querySelector('.mcov');if(ov&&texp===b.dataset.n){mcClose(ov);return}texp=b.dataset.n;renderTeams();const mc=$('teamsView').querySelector('.mcov');mc&&mc.scrollIntoView({block:'nearest',behavior:'smooth'})}});
@@ -1118,7 +1130,7 @@ async function saveTeams(){try{await BIDB.set('teams_'+__BOOT.active,__BOOT.team
   M.forEach(m=>m.t=[]);const built=teamsToTD(__BOOT.teams);TD.length=0;built.forEach(g=>TD.push(g));ALLT=TD.flatMap(g=>g.teams.map(t=>Object.assign({group:g.group},t)))}
 function teamsToTD(teams){const groups=new Map();const K=__BOOT.keyOfUnit;
   teams.forEach(t=>{const rows=t.rows.map(r=>({label:r.label||'',mons:r.units.map(id=>K.get(id)).filter(Boolean)}));if(!rows.some(r=>r.mons.length)&&!t._new)return;
-    const tm={id:t.id,name:t.name,note:t.note||'',leader:K.get(t.leader)||'',rows,group:t.group};if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(tm);
+    const tm={id:t.id,name:t.name,note:t.note||'',leader:K.get(t.leader)||'',rows,group:t.group,content:t.content||''};if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(tm);
     rows.forEach(r=>r.mons.forEach(k=>{const m=M.find(x=>x.key===k);if(m&&!m.t.includes(t.name))m.t.push(t.name)}))});
   return [...groups.keys()].sort((a,b)=>(TGROUPS.indexOf(a)+99)%99-(TGROUPS.indexOf(b)+99)%99).map(g=>({group:g,teams:groups.get(g)}))}
 let TE=null;
@@ -1194,12 +1206,15 @@ function logScan(prev,cur){const out=[];const old=new Set(prev.runes.map(r=>r[0]
     const sg=stoneSuggest(mb,s,SP);if(!sg)return;stoneTake(SP,sg.uses);mb.stones[s]=sg.uses;const u=unitById(mb.uid);const sh=Object.keys(sg.short).map(k=>(TSTATS.find(x=>x[0]===k)||[k,k])[1]).join(', ');
     out.push({id:id(),kind:'stone',ts:cur.ts,read:false,star:false,status:'open',title:`${RSETS[r[1]]} ${s} on ${uname(u)} hit +15 but ${uname(u)} is still short on ${sh}: stone suggestion`,rm:rm.id,rmName:rm.name,uid:mb.uid,slot:s,runeId:r[0],uses:sg.uses,short:sg.short})})}));
   // new 4★+ monsters
-  const oldU=new Set(prev.units.map(u=>u[0]));cur.units.filter(u=>!oldU.has(u[0])&&u[3]>=4).forEach(u=>out.push({id:id(),kind:'mon',ts:cur.ts,read:false,star:false,title:`New ${u[3]}★ monster: ${uname(u)}`,uid:u[0]}));
+  const oldU=new Set(prev.units.map(u=>u[0]));const RW=new Map((cur.raw||[]).map(x=>[x[0],x]));const isUnk=u=>{const w=RW.get(u[0]);return !!w&&!mbMatch({mid:w[1],cls:w[2],lvl:w[3],hp:w[4],atk:w[5],def:w[6],spd:w[7],cr:w[8],cd:w[9],res:w[10],acc:w[11]})};
+  cur.units.filter(u=>!oldU.has(u[0])&&isUnk(u)).forEach(u=>out.push({id:id(),kind:'unk',ts:cur.ts,read:false,star:false,title:`Unknown monster loaded: ${EL5[u[13]]} ${u[3]}★ (game ID ${u[1]})`,uid:u[0]}));
+  cur.units.filter(u=>!oldU.has(u[0])&&u[3]>=4&&!isUnk(u)).forEach(u=>out.push({id:id(),kind:'mon',ts:cur.ts,read:false,star:false,title:`New ${u[3]}★ monster: ${uname(u)}`,uid:u[0]}));
   return out}
 const lgSugFor=(rmId,uid,slot)=>LOG.filter(x=>(x.kind==='rune'||x.kind==='stone')&&x.status==='open'&&x.rm===rmId&&x.uid===uid&&x.slot===slot);
 function lgRuneLine(r){return r?`<span class="lgrune"><img src="${RI[RSETS[r[1]]]||''}" alt=""><b>${esc(RSETS[r[1]])} ${r[2]}</b> +${r[6]} · ${sv(r[7][0],r[7][1])}<span class="note">${r[9].map(x=>sv(x[0],x[1]+(x[3]||0))).join(' · ')}</span></span>`:'<span class="note">No rune planned</span>'}
 function lgBody(x){const R=cur_().runes;if(x.kind==='stone'){const st={open:'',swapped:'Applied',ignored:'Ignored'}[x.status]||'';const sh=Object.entries(x.short||{}).map(([k,v])=>`<span class="bad">${(TSTATS.find(y=>y[0]===k)||[k,k])[1]} ${v[0].toLocaleString()} / ${v[1].toLocaleString()}</span>`).join('');
     return `<div class="lgdiff">${sh}</div>${x.uses.map(u=>`<div class="stplan">${stoneLine(u)}</div>`).join('')}<div class="lgact"><span class="note">Roadmap: ${esc(x.rmName||'')}${st?' · '+st:''}</span><button class="btn sm primary" data-lggo="${x.id}">See it on the roadmap</button></div>`}
+  if(x.kind==='unk'){const u=unitById(x.uid);return u?`<div class="lgmon">${monAv(u)}<div><b>${esc(uname(u))}</b><div class="note">Monster Box's data doesn't have this monster yet. Its stats from your export are on its card.</div></div><button class="btn sm" data-mon="${x.uid}">View its card</button></div>`:'<p class="note">This monster isn\'t in your latest export any more.</p>'}
   if(x.kind==='mon'){const u=unitById(x.uid);return u?`<div class="lgmon">${monAv(u)}<div><b data-mon="${x.uid}">${esc(uname(u))}</b><div class="note">${u[3]}★ · Lv ${u[4]}</div></div><button class="btn sm" data-lgmon="${x.uid}">Open in Monsters</button></div>`:'<p class="note">This monster isn\'t in your latest export any more.</p>'}
   const nr=R.find(r=>r[0]===x.newId),or=x.oldId&&R.find(r=>r[0]===x.oldId);const st={open:'',swapped:'Swapped in',ignored:'Ignored'}[x.status]||'';
   return `<div class="lgcmp"><div><span class="note">Planned</span>${lgRuneLine(or)}</div><div><span class="note">New</span>${lgRuneLine(nr)}</div></div>
@@ -1277,7 +1292,7 @@ function rmImpBind(){const v=$('runesView');const ib=$('rmImp');if(ib)ib.onclick
 const TOUR=[
   {t:'Welcome to Monster Box',d:'A quick tour of where everything is. Click the highlighted thing at each step to move on, or press Skip any time.'},
   {sel:'.views button[data-view=box]',t:'Monsters',d:'Every monster in your box. Filter and sort at the top, click a monster for its ratings, skills and runes. Click Monsters to go there.'},
-  {sel:'.views button[data-view=teams]',t:'Teams',d:'Your teams, loaded from the game: dungeon teams, raid, Siege and Arena. Rename or edit them, and click a monster to see its runes. Click Teams.'},
+  {sel:'.views button[data-view=teams]',t:'Teams',d:'Your teams, loaded from the game: dungeon teams, raid, Siege and Arena. Pick a dungeon to see its team, and edit them, and click a monster to see its runes. Click Teams.'},
   {sel:'.views button[data-view=runes]',t:'Runes',d:'Overview of your runes, plus a Database you can search by set, slot, main stat and substats. Click Runes.'},
   {sel:'.views button[data-view=opt]',t:'Optimizer',d:'Pick monsters or teams, set the stats you want, and it picks runes from your inventory. The result is saved as a roadmap. Click Optimizer.'},
   {sel:'.views button[data-view=road]',t:'Roadmap',d:'Your saved plans, one section per team. Each export after this shows whether the runes you power up are on track. You can also import a plan made with Claude here. Click Roadmap.'},
@@ -1532,6 +1547,48 @@ function renderCredits(){const v=$('creditsView');v.innerHTML=`<div class="panel
   <p class="note" style="margin-top:14px">Summoners War: Sky Arena is made by Com2uS. Monster Box is a fan-made tool, not affiliated with or endorsed by Com2uS or any of the sites above. Your monsters, runes and teams come from your own export file and never leave your browser.</p>
   <p class="note">Thank you, all of you. Go visit them; they earned it.</p>
   <p class="crby">Made by <a href="https://sites.google.com/view/ygiagam/home?authuser=0" target="_blank" rel="noopener">YGIAGAM studios</a></p></div>`}
+
+/* ===== Teams page: compact team picker ===== */
+const TG_CAI=[['giants',"Giant's"],['dragons',"Dragon's"],['necro','Necro'],['spirit','Spiritual Realm'],['punisher',"Punisher's Crypt"],['steel','Steel Fortress']];
+const TG_NUM={siege:[10,'Siege','Siege defense '],rift:[5,'Rift Beasts','Rift Beasts '],raid:[3,'Raid','Raid team ']};
+let TEMPTY=null;
+function tgSlots(){const S={},others=[],num={siege:[],rift:[],raid:[]};
+  ALLT.forEach((t,i)=>{const c=t.content||'';if(/_(b10|abn|abh)$/.test(c)||['arena','arena_atk','toa','dh','gw'].includes(c))(S[c]=S[c]||[]).push(i);else if(num[c])num[c].push(i);else others.push(i)});
+  const ord=i=>{const m=ALLT[i].id.match(/^(?:siege|cur\d+_)(\d+)$/);return m?+m[1]:1e9};
+  Object.entries(num).forEach(([c,a])=>{a.sort((x,y)=>ord(x)-ord(y)||x-y);a.forEach((i,j)=>S[c+'#'+(j+1)]=[i]);num[c]=a.length});
+  return {S,others,num}}
+function tgLabel(k){const [c,n]=k.split('#');if(n)return TG_NUM[c][2]+n;if(c==='arena')return 'Arena defense';if(c==='arena_atk')return 'Arena attack';if(c==='gw')return 'Guild War';const x=contentOf(c);return x?x[1]:k}
+function tgGridHTML(){const {S,others,num}=tgSlots();const sel=tsel>=0?tsel:-1;
+  const B=(k,txt)=>{const on=TEMPTY&&tsel<0?TEMPTY===k:(S[k]||[]).includes(sel);return `<button class="tb tg" data-slot="${esc(k)}" aria-pressed="${on}" title="${esc(tgLabel(k))}">${txt}</button>`};
+  const R=(n,btns)=>`<div class="tgr"><span class="tgn">${n}</span><div class="tgb">${btns}</div></div>`;
+  const left=TG_CAI.map(([k,l])=>R(l,B(k+'_b10','B10')+(k==='steel'?'':B(k+'_abn','Normal')+B(k+'_abh','Hard')))).join('');
+  const numRow=c=>{const [n0,l]=TG_NUM[c];const n=Math.max(n0,num[c]);let out='';for(let s=1;s<=n;s+=5){let b='';for(let j=s;j<Math.min(s+5,n+1);j++){const t=S[c+'#'+j]&&ALLT[S[c+'#'+j][0]];b+=B(c+'#'+j,j+(t&&/WGB$/.test(t.name)?'★':''))}out+=R(s===1?l:'',b)}return out};
+  const right=numRow('siege')+R('Arena',B('arena','Defense')+B('arena_atk','Attack'))+numRow('rift')+numRow('raid');
+  const wgb=ALLT.some(t=>/WGB$/.test(t.name));
+  return `<div class="tbtns"><div class="tgrid"><div class="tgc">${left}</div><div class="tgc">${right}</div></div>
+   <div class="tgo"><div class="tgb">${B('toa','Tower of Ascension')+B('dh','Dimensional Hole')+B('gw','Guild War')}${others.map(i=>`<button class="tb" data-t="${i}" aria-pressed="${i===sel}">${esc(ALLT[i].name)}</button>`).join('')}</div><button class="btn sm" id="tNew">+ New team</button></div>${wgb?'<div class="note">★ = also a World Guild Battle team</div>':''}</div>`}
+function tgSelect(i){texp=null;TEMPTY=null;tsel=i;try{localStorage.setItem('box-team',tsel)}catch(e){}renderTeams()}
+function tgBind(){const {S}=tgSlots();const v=$('teamsView');
+  v.querySelectorAll('.tg').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.slot;const a=S[k]||[];
+    if(!a.length){texp=null;TEMPTY=k;tsel=-1;renderTeams();return}if(a.length===1){tgSelect(a[0]);return}tgPick(b,a)});
+  const add=$('tAddNow');if(add)add.onclick=()=>{const k=TEMPTY;const c=k.split('#')[0];const x=contentOf(c);
+    teamEditor(null,{draft:{id:'t'+Date.now().toString(36),name:tgLabel(k),group:x?x[2]:'Other',content:c,note:'',leader:0,rows:[{label:'',units:[]}],_new:true}})}}
+function tgPick(btn,idx){tgClose();const r=btn.getBoundingClientRect();const p=document.createElement('div');p.className='tgpop';p.setAttribute('role','menu');
+  p.innerHTML=`<div class="tgph">Which team?</div>`+idx.map(i=>{const t=ALLT[i];const ns=t.rows.flatMap(r=>r.mons).map(k=>{const m=findM(k);return m?m.n:k});return `<button data-i="${i}" role="menuitem"><b>${esc(t.name)}</b><span>${esc(ns.join(', ')||'No monsters yet')}</span></button>`}).join('');
+  document.body.appendChild(p);p.style.left=Math.max(12,Math.min(r.left,innerWidth-p.offsetWidth-12))+'px';p.style.top=Math.min(r.bottom+6,innerHeight-p.offsetHeight-12)+'px';
+  p.querySelectorAll('button').forEach(x=>x.onclick=()=>{tgClose();tgSelect(+x.dataset.i)});p.querySelector('button').focus();
+  setTimeout(()=>{document.addEventListener('click',tgOut,true);document.addEventListener('keydown',tgEsc)},0)}
+function tgOut(e){if(!e.target.closest('.tgpop'))tgClose()}
+function tgEsc(e){if(e.key==='Escape')tgClose()}
+function tgClose(){document.querySelectorAll('.tgpop').forEach(e=>e.remove());document.removeEventListener('click',tgOut,true);document.removeEventListener('keydown',tgEsc)}
+
+/* ===== Base stats for monsters the data sites don't cover ===== */
+function baseHTML(m){if(m.url||!m.bx)return '';const b=m.bx;
+  return `${m.unk?`<h4>Name this monster</h4><div class="mbname"><input class="dq" id="mbN${m.mid}" maxlength="40" placeholder="e.g. Freuen" value="${esc(MNAMES[m.mid]||'')}"><button class="btn sm" data-mbname="${m.mid}">Save</button></div><p class="note">Your name is used until Monster Box's data includes this monster, then its real card takes over.</p>`:''}<h4>Base stats (no runes)</h4><div class="note" style="margin-bottom:6px">${m.st?'★'.repeat(m.st)+' ':''}Lv ${m.lv}${m.mid?' · game ID '+m.mid:''}${m.st<6||m.lv<40?' · these go up with stars and level':''}</div>
+   <div class="kv"><div>HP<b>${b.hp.toLocaleString()}</b></div><div>ATK<b>${b.atk}</b></div><div>DEF<b>${b.def}</b></div><div>SPD<b>${b.spd}</b></div><div>CR<b>${b.cr}%</b></div><div>CD<b>${b.cd}%</b></div><div>RES<b>${b.res}%</b></div><div>ACC<b>${b.acc}%</b></div></div>`}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-mbname]');if(!b)return;const mid=+b.dataset.mbname;const i=document.getElementById('mbN'+mid);const v=(i&&i.value||'').trim().slice(0,40);
+  if(v)MNAMES[mid]=v;else delete MNAMES[mid];try{await BIDB.set('mnames',MNAMES)}catch(err){}b.textContent='Saved';setTimeout(()=>location.reload(),300)});
 
 
 function curPlan(m){const u=unitById(m.uid);if(!u)return null;const R=cur_().runes.filter(r=>r[11]===m.uid).sort((a,b)=>a[2]-b[2]);const runes=[1,2,3,4,5,6].map(s=>R.find(r=>r[2]===s)||null);const b=baseOf(u);const t=totals(b,runes.filter(Boolean),false);

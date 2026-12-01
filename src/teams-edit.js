@@ -4,7 +4,7 @@ async function saveTeams(){try{await BIDB.set('teams_'+__BOOT.active,__BOOT.team
   M.forEach(m=>m.t=[]);const built=teamsToTD(__BOOT.teams);TD.length=0;built.forEach(g=>TD.push(g));ALLT=TD.flatMap(g=>g.teams.map(t=>Object.assign({group:g.group},t)))}
 function teamsToTD(teams){const groups=new Map();const K=__BOOT.keyOfUnit;
   teams.forEach(t=>{const rows=t.rows.map(r=>({label:r.label||'',mons:r.units.map(id=>K.get(id)).filter(Boolean)}));if(!rows.some(r=>r.mons.length)&&!t._new)return;
-    const tm={id:t.id,name:t.name,note:t.note||'',leader:K.get(t.leader)||'',rows,group:t.group};if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(tm);
+    const tm={id:t.id,name:t.name,note:t.note||'',leader:K.get(t.leader)||'',rows,group:t.group,content:t.content||''};if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(tm);
     rows.forEach(r=>r.mons.forEach(k=>{const m=M.find(x=>x.key===k);if(m&&!m.t.includes(t.name))m.t.push(t.name)}))});
   return [...groups.keys()].sort((a,b)=>(TGROUPS.indexOf(a)+99)%99-(TGROUPS.indexOf(b)+99)%99).map(g=>({group:g,teams:groups.get(g)}))}
 let TE=null;

@@ -2,7 +2,7 @@
 const TOUR=[
   {t:'Welcome to Monster Box',d:'A quick tour of where everything is. Click the highlighted thing at each step to move on, or press Skip any time.'},
   {sel:'.views button[data-view=box]',t:'Monsters',d:'Every monster in your box. Filter and sort at the top, click a monster for its ratings, skills and runes. Click Monsters to go there.'},
-  {sel:'.views button[data-view=teams]',t:'Teams',d:'Your teams, loaded from the game: dungeon teams, raid, Siege and Arena. Rename or edit them, and click a monster to see its runes. Click Teams.'},
+  {sel:'.views button[data-view=teams]',t:'Teams',d:'Your teams, loaded from the game: dungeon teams, raid, Siege and Arena. Pick a dungeon to see its team, and edit them, and click a monster to see its runes. Click Teams.'},
   {sel:'.views button[data-view=runes]',t:'Runes',d:'Overview of your runes, plus a Database you can search by set, slot, main stat and substats. Click Runes.'},
   {sel:'.views button[data-view=opt]',t:'Optimizer',d:'Pick monsters or teams, set the stats you want, and it picks runes from your inventory. The result is saved as a roadmap. Click Optimizer.'},
   {sel:'.views button[data-view=road]',t:'Roadmap',d:'Your saved plans, one section per team. Each export after this shows whether the runes you power up are on track. You can also import a plan made with Claude here. Click Roadmap.'},
