@@ -11,7 +11,7 @@ function mbScorer(mb){const u=unitById(mb.uid);if(!u)return null;const b=baseOf(
 async function logInit(){try{LOG=(await BIDB.get(lgKey()))||[]}catch(e){LOG=[]}
   if(HIST.length>=2){const cur=HIST[HIST.length-1],prev=HIST[HIST.length-2];let done=null;try{done=await BIDB.get('logdone_'+__BOOT.active)}catch(e){}
     if(done!==cur.ts){const add=logScan(prev,cur);LOG=add.concat(LOG);try{await BIDB.set('logdone_'+__BOOT.active,cur.ts)}catch(e){}await lgSave()}}
-  lgDot();const b=$('hdrBell');if(b)b.onclick=()=>{if(view==='log')setView(prevView||'box');else{prevView=view;setView('log')}}}
+  lgDot();setTimeout(duCheck,1500);const b=$('hdrBell');if(b)b.onclick=()=>{if(view==='log')setView(prevView||'box');else{prevView=view;setView('log')}}}
 function logScan(prev,cur){const out=[];const old=new Set(prev.runes.map(r=>r[0]));const PV=new Map(prev.runes.map(r=>[r[0],r]));
   // new drops plus any rune that changed since the last export (powered up, new rolls, stones applied)
   const fresh=cur.runes.filter(r=>{const p=PV.get(r[0]);return !p||p[6]!==r[6]||JSON.stringify(p[9])!==JSON.stringify(r[9])});const R=new Map(cur.runes.map(r=>[r[0],r]));const id=()=>'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -45,6 +45,7 @@ const lgSugFor=(rmId,uid,slot)=>LOG.filter(x=>(x.kind==='rune'||x.kind==='stone'
 function lgRuneLine(r){return r?`<span class="lgrune"><img src="${RI[RSETS[r[1]]]||''}" alt=""><b>${esc(RSETS[r[1]])} ${r[2]}</b> +${r[6]} · ${sv(r[7][0],r[7][1])}<span class="note">${r[9].map(x=>sv(x[0],x[1]+(x[3]||0))).join(' · ')}</span></span>`:'<span class="note">No rune planned</span>'}
 function lgBody(x){const R=cur_().runes;if(x.kind==='stone'){const st={open:'',swapped:'Applied',ignored:'Ignored'}[x.status]||'';const sh=Object.entries(x.short||{}).map(([k,v])=>`<span class="bad">${(TSTATS.find(y=>y[0]===k)||[k,k])[1]} ${v[0].toLocaleString()} / ${v[1].toLocaleString()}</span>`).join('');
     return `<div class="lgdiff">${sh}</div>${x.uses.map(u=>`<div class="stplan">${stoneLine(u)}</div>`).join('')}<div class="lgact"><span class="note">Roadmap: ${esc(x.rmName||'')}${st?' · '+st:''}</span><button class="btn sm primary" data-lggo="${x.id}">See it on the roadmap</button></div>`}
+  if(x.kind==='data')return duBody(x);
   if(x.kind==='unk'){const u=unitById(x.uid);return u?`<div class="lgmon">${monAv(u)}<div><b>${esc(uname(u))}</b><div class="note">Monster Box's data doesn't have this monster yet. Its stats from your export are on its card.</div></div><button class="btn sm" data-mon="${x.uid}">View its card</button></div>`:'<p class="note">This monster isn\'t in your latest export any more.</p>'}
   if(x.kind==='mon'){const u=unitById(x.uid);return u?`<div class="lgmon">${monAv(u)}<div><b data-mon="${x.uid}">${esc(uname(u))}</b><div class="note">${u[3]}★ · Lv ${u[4]}</div></div><button class="btn sm" data-lgmon="${x.uid}">Open in Monsters</button></div>`:'<p class="note">This monster isn\'t in your latest export any more.</p>'}
   const nr=R.find(r=>r[0]===x.newId),or=x.oldId&&R.find(r=>r[0]===x.oldId);const st={open:'',swapped:'Swapped in',ignored:'Ignored'}[x.status]||'';
@@ -55,10 +56,10 @@ function renderLog(){const v=$('logView');const L=LOG.slice().sort((a,b)=>b.ts-a
   v.innerHTML=`<div class="panel lgpanel"><div class="lghead"><h2 class="rsec" style="margin:0">Alerts</h2><span class="rbtns">
     <button class="btn sm" id="lgAll">${any?'Uncheck all':'Select all'}</button>
     <button class="btn sm" id="lgRead"${any?'':' disabled'}>Mark as read</button><button class="btn sm" id="lgUnread"${any?'':' disabled'}>Mark as unread</button><button class="btn sm" id="lgDel"${any?'':' disabled'}>Delete</button></span></div>
-    <p class="note">New rune suggestions for your roadmaps and new 4★ and higher monsters, checked each time you load a new export.</p>
+    <p class="note">New rune suggestions for your roadmaps and new 4★ and higher monsters, checked each time you load a new export, plus monster data updates.</p>
     ${L.length?`<div class="lglist">${L.map(x=>`<article class="lgi${x.read?' read':''}${LGopen.has(x.id)?' open':''}" data-id="${x.id}">
       <div class="lgrow">${sel?`<input type="checkbox" class="lgck" data-ck="${x.id}"${sel.has(x.id)?' checked':''} aria-label="Select">`:''}
-       <button class="lgt" data-tg="${x.id}"><b>${esc(x.title)}</b><span class="note">${x.kind==='rune'?'Rune suggestion':x.kind==='stone'?'Stone suggestion':'New monster'} · ${fmtTs(x.ts)}</span></button>
+       <button class="lgt" data-tg="${x.id}"><b>${esc(x.title)}</b><span class="note">${x.kind==='rune'?'Rune suggestion':x.kind==='stone'?'Stone suggestion':x.kind==='data'?'Monster data update':'New monster'} · ${fmtTs(x.ts)}</span></button>
        <button class="lgstar" data-star="${x.id}" aria-pressed="${!!x.star}" aria-label="Star">${x.star?'★':'☆'}</button>
        <button class="lgarr" data-tg="${x.id}" aria-expanded="${LGopen.has(x.id)}" aria-label="Expand">▾</button></div>
       ${LGopen.has(x.id)?`<div class="lgb">${lgBody(x)}</div>`:''}</article>`).join('')}</div>`:'<p class="note">Nothing yet. Alerts show up here after you load a newer export.</p>'}</div>`;

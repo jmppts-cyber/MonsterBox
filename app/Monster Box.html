@@ -338,10 +338,19 @@ footer a{color:inherit}
 .tgpop b{display:block;font-size:.9rem}.tgpop span{display:block;font-size:.78rem;color:var(--muted)}
 .mbname{display:flex;gap:6px;align-items:center;margin-bottom:4px}.mbname input{flex:1;min-width:0;max-width:260px}
 @media (max-width:760px){.tgrid{grid-template-columns:1fr}.tgc{padding:0}.tgc+.tgc{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;margin-top:4px}.tgn{flex-basis:96px;font-size:.82rem}.tg{min-width:36px;padding:3px 8px}.tgr{gap:8px}}
+.layout.boxmode{grid-template-columns:minmax(0,1fr)}.layout.boxmode>.listcol{display:none}
+#mgw{position:relative;margin-top:2px}#boxView #grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+#panel.mpov{position:absolute;left:0;right:0;z-index:6;box-shadow:0 0 0 1px var(--accent),0 10px 30px rgba(0,0,0,.25)}
+#panel.mpov .close{display:inline-block;margin-left:auto;background:none;border:0;color:var(--muted);font-size:.8rem}#panel.mpov .ph{cursor:pointer}
+@media (max-width:560px){#boxView #grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.ring .slot.empty{opacity:.45;pointer-events:none}.ring .slot.empty .hex i{display:block;margin-top:2px;font-size:13px;color:#e8d3a6}
+.twin{display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--accent)}.twinl{display:flex;align-items:center;gap:5px;color:var(--fg)}.twinl .lnk{color:var(--accent)}
+header h1{display:flex;align-items:center;gap:6px}.hlogo{width:56px;height:56px;flex:none;margin:-6px 0 -6px -6px}@media (max-width:560px){.hlogo{width:42px;height:42px;margin:-4px 0 -4px -4px}}
+#sortDir{white-space:nowrap}
 </style>
 <div class="wrap">
 <header>
-  <h1>Monster Box</h1>
+  <h1><svg class="hlogo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="5 6 200 200"><defs><linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EA0FF"/><stop offset="1" stop-color="#1B4FB0"/></linearGradient><linearGradient id="mbgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C870"/><stop offset="1" stop-color="#B7822A"/></linearGradient></defs><g transform="translate(20,10)"><path d="M20 95 L150 95 L140 180 L30 180 Z" fill="url(#mbg)"/><path d="M12 85 L158 85 L150 100 L20 100 Z" fill="#1B4FB0"/><polygon points="85.0,52.0 98.0,32.0 85.0,12.0 72.0,32.0" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="90.2,55.0 114.0,56.3 124.8,35.0 101.0,33.7" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="90.2,61.0 101.0,82.3 124.8,81.0 114.0,59.7" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="85.0,64.0 72.0,84.0 85.0,104.0 98.0,84.0" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="79.8,61.0 56.0,59.7 45.2,81.0 69.0,82.3" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="79.8,55.0 69.0,33.7 45.2,35.0 56.0,56.3" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><circle cx="85" cy="58" r="6" fill="#1B4FB0"/></g></svg>Monster Box</h1>
   <p id="acctLine"></p>
   <span class="hdrbtns"><button class="btn" id="hdrCred">Credits</button><button class="btn bell" id="hdrHelp" aria-label="Take the tour" title="Take the tour"><b style="font-size:1.05rem">?</b></button><button class="btn bell" id="hdrBell" aria-label="Alerts" title="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="bellDot" hidden></i></button><button class="btn" id="hdrLoad">Load new export</button></span>
 </header>
@@ -354,21 +363,20 @@ footer a{color:inherit}
   <div id="boxControls">
   <div class="bar">
     <input type="search" id="q" placeholder="Search name or family" aria-label="Search monsters">
-    <select id="sort" aria-label="Sort by"></select>
+    <select id="sort" aria-label="Sort by"></select><button class="btn" id="sortDir" type="button"></button>
         <button class="btn" id="clear">Clear all</button>
     <span class="count" id="count"></span>
   </div>
   <div class="filters" id="filters"></div>
   </div>
-  <aside class="panel" id="panel" aria-live="polite"></aside>
+  <div id="boxView">
+  <div id="mgw"><div class="grid" id="grid"></div><aside class="panel mpov" id="panel" aria-live="polite" hidden></aside></div>
+  <p class="empty" id="empty" hidden>Nothing matches these filters. Loosen one or press Clear all.</p>
+  </div>
 </div>
 <main class="listcol">
   <div id="teamMons" class="grid" hidden style="margin-top:0"></div>
   <div id="runeList" class="grid" hidden style="margin-top:0"></div>
-  <div id="boxView">
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>Nothing matches these filters. Loosen one or press Clear all.</p>
-  </div>
 </main>
 </div>
 
@@ -420,7 +428,7 @@ function rsnapBuild(E,nameOf){
 /* ===== Boot: load the remembered export (or ask for one), then build the app's data ===== */
 const D=window.MB_DATA||{mons:[],names:{},rmaps:{}};
 const MICONS=window.MB_MICONS||{},SICONS=window.MB_SICONS||{},RICONS=window.MB_RICONS||{};
-const mbMatch=mbMatcher(D);
+let mbMatch=mbMatcher(D);
 const BIDB={db:null,async open(){if(this.db)return this.db;this.db=await new Promise((res,rej)=>{const q=indexedDB.open('monster-box-v2',1);q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('snaps',{keyPath:'k'});d.createObjectStore('kv')};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});return this.db},
   async all(){const d=await this.open();return new Promise(res=>{const q=d.transaction('snaps').objectStore('snaps').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})},
   async put(s){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('snaps','readwrite');t.objectStore('snaps').put(s);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
@@ -473,7 +481,7 @@ function buildApp(snap,teamsStore){
     const runes=best[14].map(id=>runesById.get(id)).filter(Boolean);const b={hp:best[5],atk:best[6],def:best[7],spd:best[8],cr:best[9],cd:best[10],res:best[11],acc:best[12]};const t=curStats(b,runes);
     const setName=t.sets.length?[...new Set(t.sets)].map(id=>(D.rmaps.sets||{})[id]).join(' / '):(runes.length?'Broken sets':'');
     const created=s.units.map(u=>Date.parse(String(u[17]).replace(' ','T'))).filter(x=>!isNaN(x));
-    M.push({key:s.key,bx:s.rec?null:b,unk:!!s.unk,mid:(raw.get(best[0])||[])[1]||0,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:UNKIMG,st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),
+    M.push({key:s.key,own:b,bx:s.rec?null:b,unk:!!s.unk,mid:(raw.get(best[0])||[])[1]||0,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:UNKIMG,st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),
       new:created.length?(tsMs-Math.max(...created))<30*864e5:false,t:[],ratings:rec.r||null,goodFor:rec.gf||'',runeRec:'',skillups:rec.su!=null?Math.max(0,rec.su-best[15]):null,leader:rec.lead||'none',builds:rec.b||[],rta:rec.rta||null,siegeTrend:!!rec.sg,
       sk:rec.sk||[],base40:rec.base||null,cur:runes.length?{set:setName,spd:t.spd,hp:t.hp,def:t.def,atk:t.atk,cr:t.cr,cd:t.cd,res:t.res,acc:t.acc,minRune:Math.min(...runes.map(r=>r[6])),runes:runes.length,arts:best[16],stars:best[3],lvl:best[4]}:null})}
   const keyOfUnit=new Map();M.forEach(m=>m.uids.forEach(id=>keyOfUnit.set(id,m.key)));
@@ -506,7 +514,7 @@ function teamsFromExport(snap){const T=[];const d=snap.decks||{};
   (d.siege||[]).forEach((x,i)=>T.push({id:'siege'+i,name:'Siege defense '+(i+1),group:'Siege',content:'siege',note:'',leader:x.units[0],rows:[{label:'',units:x.units}]}));
   if(d.arena&&d.arena.units.length)T.push({id:'arena',name:'Arena defense',group:'Arena',content:'arena',note:'',leader:d.arena.units[0],rows:[{label:'',units:d.arena.units}]});
   return T}
-async function boot(){let snaps=[],active;try{snaps=await BIDB.all();active=await BIDB.get('active')}catch(e){welcome('This browser is blocking storage for this page, so it can’t remember your export. Try Chrome or Edge.');return}
+async function boot(){await duLoad();let snaps=[],active;try{snaps=await BIDB.all();active=await BIDB.get('active')}catch(e){welcome('This browser is blocking storage for this page, so it can’t remember your export. Try Chrome or Edge.');return}
   const mine=snaps.filter(s=>s.wiz===active).sort((a,b)=>a.ts-b.ts);if(!mine.length){welcome('');return}
   try{window.MNAMES=(await BIDB.get('mnames'))||{}}catch(e){window.MNAMES={}}
   const snap=mine[mine.length-1];let teams=await BIDB.get('teams_'+active);if(!teams){teams=teamsFromExport(snap);syncTeams(teams,snap);await BIDB.set('teams_'+active,teams)}else if(syncTeams(teams,snap))await BIDB.set('teams_'+active,teams);
@@ -516,6 +524,18 @@ async function boot(){let snaps=[],active;try{snaps=await BIDB.all();active=awai
   document.getElementById('boot').remove();document.getElementById('app').hidden=false;
   const s=document.createElement('script');s.textContent=document.getElementById('appsrc').textContent;document.body.appendChild(s)}
 boot();
+/* ===== Monster data updates: apply the stored update before the app is built (see dataupd.js) ===== */
+const DU_OK=v=>typeof v==='string'&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v);
+function duApply(P){if(!P||P.format!=='monster-box-data'||!P.version||String(P.version)<=String(D.built))return false;
+  for(const [k,v] of Object.entries(P.names||{}))if(typeof v==='string')D.names[k]=v;
+  const key=m=>m.n+'|'+m.e;const rm=new Set(P.remove||[]);
+  for(let i=D.mons.length-1;i>=0;i--)if(rm.has(key(D.mons[i])))D.mons.splice(i,1);
+  const at=new Map(D.mons.map((m,i)=>[key(m),i]));
+  for(const m of P.mons||[]){if(!m||typeof m.n!=='string'||typeof m.e!=='string')continue;const i=at.get(key(m));if(i!=null)D.mons[i]=m;else{at.set(key(m),D.mons.length);D.mons.push(m)}}
+  for(const [k,v] of Object.entries(P.micons||{}))if(DU_OK(v))MICONS[k]=v;
+  for(const [k,v] of Object.entries(P.sicons||{}))if(DU_OK(v))SICONS[k]=v;
+  D.built=String(P.version);return true}
+async function duLoad(){try{const P=await BIDB.get('dataPatch');if(P&&duApply(P))mbMatch=mbMatcher(D)}catch(e){}}
 </script>
 <script type="text/plain" id="appsrc">
 const M=__BOOT.M;
@@ -532,16 +552,16 @@ const LEAD=[['HP','HP'],['Defense','DEF'],['Attack Power','ATK'],['Attack Speed'
 M.forEach(m=>{m.r=m.ratings||{};m.pveBest=Math.max(-1,...PVE.map(k=>m.r[k]??-1));m.rtaPick=m.rta?parseFloat(m.rta.pick):-1;m.rtaWin=m.rta?parseFloat(m.rta.win):-1;
   m.ready=m.st===6&&m.lv===40&&m.cur&&m.cur.runes===6&&m.cur.minRune>=12;
   m.ldr=(m.leader||'');m.ldrScope=!m.ldr||/^none/i.test(m.ldr)?'none':/Arena/.test(m.ldr)?'arena':/Guild/.test(m.ldr)?'guild':/Dungeon/.test(m.ldr)?'dungeon':/attribute|element/i.test(m.ldr)?'element':'all';});
-const def=()=>({q:'',sort:'name',el:[],ns:[],own:[],ty:[],state:[],sets:[],usage:[],content:'',min:0,ldr:[],ldrScope:[],flags:[],teams:[]});
+const def=()=>({q:'',sort:'name',el:[],ns:[],own:[],ty:[],state:[],sets:[],usage:[],content:'',min:0,ldr:[],ldrScope:[],flags:[],teams:[],collab:[],rev:false});
 let st=def();try{const s=JSON.parse(localStorage.getItem('box-filters2')||'null');if(s)st=Object.assign(def(),s)}catch(e){}
 let sel=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SORTS=[['name','Name A–Z'],['content','Rating in chosen content'],['pve','Best PvE rating'],['gw','Guild Wars rating'],['rta','RTA pick rate'],['rtawin','RTA win rate'],['own','My stars & level'],['hp','My HP'],['spd','My speed'],['skill','Skill-ups needed']];
+const SORTS=[['name','Name'],['content','Rating in chosen content'],['pve','Best PvE rating'],['gw','Guild Wars rating'],['rta','RTA pick rate'],['rtawin','RTA win rate'],['own','My stars & level'],['hp','My HP'],['spd','My speed'],['skill','Skill-ups needed'],['runescore','Rune score']];
 $('sort').innerHTML=SORTS.map(([v,l])=>`<option value="${v}">Sort: ${l}</option>`).join('');$('sort').value=st.sort;
 let TEAMS=[];
 function chips(key,opts,colorFn){return `<div class="chips">${opts.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${st[key].includes(v)}" ${colorFn?`style="--c:${colorFn(v)}"`:''}>${colorFn?'<span class="dot"></span>':''}${esc(l)}</button>`).join('')}</div>`}
-const DDT={el:'Element',ns:'Natural ★',own:'My ★',state:'Build state',ty:'Type',usage:'Has build for',sets:'Current sets',ldr:'Leader boosts',ldrScope:'Leader scope',flags:'Usage & data',teams:'My teams'};
+const DDT={el:'Element',ns:'Natural ★',own:'My ★',state:'Build state',ty:'Type',usage:'Has build for',sets:'Current sets',ldr:'Leader boosts',ldrScope:'Leader scope',flags:'Usage & data',teams:'My teams',collab:'Collab'};
 let DDO={};
 function ddSum(k){const a=st[k];if(!a.length)return 'Any';const o=DDO[k]||[];const l=a.map(v=>(o.find(x=>x[0]===v)||[v,v])[1]);return l.length>2?l.length+' picked':l.join(', ')}
 function dd(key,opts,colorFn){DDO[key]=opts;return `<details class="dd${st[key].length?' on':''}" data-k="${key}"><summary>${DDT[key]}: <span class="ddv">${esc(ddSum(key))}</span></summary><div class="menu">${chips(key,opts,colorFn)}</div></details>`}
@@ -553,6 +573,7 @@ function buildFilters(){
   ${dd('own',[['6','6★'],['5','5★'],['4','4★ or less']])}
   ${dd('state',[['ready','Ready (6★ L40, +12 runes)'],['notmax','6★ not level 40'],['unruned','No runes'],['weakrunes','Runes below +12'],['below6','Below 6★']])}
   ${dd('ty',[['Attack','Attack'],['Defense','Defense'],['HP','HP'],['Support','Support']])}
+  ${dd('collab',[['yes','Collab monsters'],['twin','Collab skill-ups'],['no','Not collab']])}
   <details class="dd${st.content?' on':''}" data-k="content"><summary>Rating: <span class="ddv" id="cv">${st.content?esc((cl?cl[1]:'Any PvE')+' ≥ '+st.min):'Any'}</span></summary><div class="menu">
     <h5>Content (SW-Database)</h5><div class="row2"><select id="content" aria-label="Content"><option value="">Any content</option>${CONTENT.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}<option value="__pve">Any PvE (best of)</option></select></div>
     <div class="row2" style="margin-top:8px"><label for="min">At least</label><input type="range" id="min" min="0" max="10" step="1" value="${st.min}"><b id="minv">${st.min}/10</b></div></div></details>
@@ -578,6 +599,7 @@ function pass(m){
   if(st.ns.length&&!st.ns.includes(String(m.ns)))return false;
   if(st.own.length){const o=m.st>=6?'6':m.st===5?'5':'4';if(!st.own.includes(o))return false}
   if(st.ty.length&&!st.ty.includes(m.ty))return false;
+  if(st.collab&&st.collab.length){const c=isCollab(m);if(!((st.collab.includes('yes')&&c)||(st.collab.includes('no')&&!c)||(st.collab.includes('twin')&&twinOf(m))))return false}
   if(st.state.length){const c=m.cur;const s={ready:m.ready,notmax:m.st===6&&m.lv<40,unruned:!c||!c.runes,weakrunes:c&&c.runes>0&&c.minRune<12,below6:m.st<6};if(!st.state.some(k=>s[k]))return false}
   if(st.content){const v=cval(m);if(v<0||v<st.min)return false}
   if(st.usage.length&&!st.usage.some(u=>m.builds.some(b=>b.usage===u)))return false;
@@ -587,31 +609,31 @@ function pass(m){
   for(const f of st.flags){if(f==='new'&&!m.new)return false;if(f==='rta'&&!m.rta)return false;if(f==='rtatop'&&!(m.rta&&m.rta.rank<=100))return false;if(f==='siege'&&!m.siegeTrend)return false;if(f==='norating'&&m.ratings)return false}
   if(st.teams.length&&!st.teams.some(t=>m.t.includes(t)))return false;
   return true}
-const SORTF={name:(a,b)=>a.n.localeCompare(b.n),content:(a,b)=>(cval(b)??-1)-(cval(a)??-1)||a.n.localeCompare(b.n),pve:(a,b)=>b.pveBest-a.pveBest||a.n.localeCompare(b.n),gw:(a,b)=>(b.r.GuildWars??-1)-(a.r.GuildWars??-1)||a.n.localeCompare(b.n),rta:(a,b)=>b.rtaPick-a.rtaPick||a.n.localeCompare(b.n),rtawin:(a,b)=>b.rtaWin-a.rtaWin,own:(a,b)=>(b.st*100+b.lv)-(a.st*100+a.lv),hp:(a,b)=>((b.cur&&b.cur.hp)||0)-((a.cur&&a.cur.hp)||0),spd:(a,b)=>((b.cur&&b.cur.spd)||0)-((a.cur&&a.cur.spd)||0),skill:(a,b)=>(+b.skillups||0)-(+a.skillups||0)};
-function metric(m){switch(st.sort){case 'content':{const v=cval(m);return v>=0?v+'/10':'–'}case 'pve':return m.pveBest>=0?m.pveBest+'/10':'–';case 'gw':return m.r.GuildWars!=null?m.r.GuildWars+'/10':'–';case 'rta':return m.rta?m.rta.pick:'–';case 'rtawin':return m.rta?m.rta.win:'–';case 'hp':return m.cur?Math.round(m.cur.hp/1000)+'k':'–';case 'spd':return m.cur?m.cur.spd:'–';case 'skill':return m.skillups||'–';default:return st.content?((cval(m)>=0)?cval(m)+'/10':'–'):''}}
+const SORTF={name:(a,b)=>a.n.localeCompare(b.n),content:(a,b)=>(cval(b)??-1)-(cval(a)??-1)||a.n.localeCompare(b.n),pve:(a,b)=>b.pveBest-a.pveBest||a.n.localeCompare(b.n),gw:(a,b)=>(b.r.GuildWars??-1)-(a.r.GuildWars??-1)||a.n.localeCompare(b.n),rta:(a,b)=>b.rtaPick-a.rtaPick||a.n.localeCompare(b.n),rtawin:(a,b)=>b.rtaWin-a.rtaWin,own:(a,b)=>(b.st*100+b.lv)-(a.st*100+a.lv),hp:(a,b)=>((b.cur&&b.cur.hp)||0)-((a.cur&&a.cur.hp)||0),spd:(a,b)=>((b.cur&&b.cur.spd)||0)-((a.cur&&a.cur.spd)||0),skill:(a,b)=>(+b.skillups||0)-(+a.skillups||0),runescore:(a,b)=>runeScore(b)-runeScore(a)||a.n.localeCompare(b.n)};
+function metric(m){switch(st.sort){case 'content':{const v=cval(m);return v>=0?v+'/10':'–'}case 'pve':return m.pveBest>=0?m.pveBest+'/10':'–';case 'gw':return m.r.GuildWars!=null?m.r.GuildWars+'/10':'–';case 'rta':return m.rta?m.rta.pick:'–';case 'rtawin':return m.rta?m.rta.win:'–';case 'hp':return m.cur?Math.round(m.cur.hp/1000)+'k':'–';case 'spd':return m.cur?m.cur.spd:'–';case 'skill':return m.skillups||'–';case 'runescore':{const v=runeScore(m);return v>0?'Rune score '+Math.round(v):'No runes'}default:return st.content?((cval(m)>=0)?cval(m)+'/10':'–'):''}}
 function card(m,i){const c=`var(--${m.e.toLowerCase()})`;const mt=metric(m);
   return `<button class="card" data-i="${i}" style="--c:${c}" aria-current="${sel===m}">
   <span class="pic"><img src="${m.img}" alt="" width="52" height="52" loading="lazy"></span>
-  <span class="info"><span class="name">${esc(m.n)}</span><span class="sub"><b>${m.e}</b> ${esc(m.f)}</span>
+  <span class="info"><span class="name">${esc(m.n)}${twinIcon(m)}</span><span class="sub"><b>${m.e}</b> ${esc(m.f)}</span>
   <span class="own">${m.st?`<span class="stars">${'★'.repeat(m.st)}</span> Lv ${m.lv}`:'Not in export'}${m.new?' <span class="new">NEW</span>':''}</span>${mt?`<span class="metric">${esc(mt)}</span>`:''}</span></button>`}
 let list=[];
 function render(){
   st.sort=$('sort').value;try{localStorage.setItem('box-filters2',JSON.stringify(st))}catch(e){}
-  list=M.filter(pass).sort(SORTF[st.sort]||SORTF.name);
+  {const c=SORTF[st.sort]||SORTF.name;const pr=(a,b)=>c(a,Object.assign({},b,{n:a.n}));list=M.filter(pass).sort(!st.rev?c:st.sort==='name'?(a,b)=>b.n.localeCompare(a.n):(a,b)=>pr(b,a)||a.n.localeCompare(b.n))}{const asc=(st.sort==='name')!==!!st.rev;const b=$('sortDir');b.textContent=asc?'↑ Ascending':'↓ Descending';b.title='Click to flip the order';}
   $('grid').innerHTML=list.map(card).join('');
   $('empty').hidden=list.length>0;$('count').textContent=`${list.length} of ${M.length}`;
-  $('grid').querySelectorAll('.card').forEach(b=>b.onclick=()=>{sel=list[+b.dataset.i];detail(sel);$('grid').querySelectorAll('.card').forEach(x=>x.setAttribute('aria-current',x===b))});
-  if(!sel||!list.includes(sel)){if(list.length&&window.innerWidth>900){sel=list[0];detail(sel);const f=$('grid').querySelector('.card');f&&f.setAttribute('aria-current','true')}else if(!list.length)$('panel').innerHTML='<p class="note">No monster selected.</p>'}
+  mgHide();$('grid').querySelectorAll('.card').forEach(b=>b.onclick=()=>{const m=list[+b.dataset.i];if(sel===m&&!$('panel').hidden){mgClose();return}const was=!$('panel').hidden;sel=m;detail(m);mgOpen(b,!was)});
+
 }
 function color(v){return v>=8?'var(--good)':v>=5?'var(--mid)':'var(--low)'}
 const GR={1:'#9aa0a6',2:'#5fbf4a',3:'#4aa3df',4:'#b36ae2',5:'#f0a232'};
 const LAB={'HP flat':'HP','HP%':'HP','ATK flat':'ATK','ATK%':'ATK','DEF flat':'DEF','DEF%':'DEF','SPD':'SPD','CRate':'CRI Rate','CDmg':'CRI Dmg','RES':'Resistance','ACC':'Accuracy'};
 const sfmt=(k,v)=>`${LAB[k]||k} +${v}${/%|CRate|CDmg|RES|ACC/.test(k)?'%':''}`;
 function runesHTML(m){const p=PBY[m.key];
-  if(!p)return m.cur?runesHTML_cur(m):'<p class="note" style="margin-top:12px">This monster has no runes and no roadmap. Use Runes → Optimizer to plan some.</p>';
+  if(!p)return m.cur?runesHTML_cur(m):runesHTML_blank(m);
   if(!p.runes)return '<p class="note" style="margin-top:12px">No rune build found for this monster yet.</p>';
   const ang=[-90,-30,30,90,150,210];
-  const ring=p.runes.map((r,i)=>{if(!r)return '';const a=ang[i]*Math.PI/180,R=98;return `<button class="slot" data-s="${i}" style="left:${125+R*Math.cos(a)}px;top:${125+R*Math.sin(a)}px;--g:${GR[r.grade]||GR[5]}" aria-label="Slot ${r.slot} ${esc(r.set)}"><div class="hex" style="--rot:${i*60}deg"><img src="${RI[r.set]||''}" alt=""><i>${r.slot}</i></div><div class="plus">+${r.lv}</div></button>`}).join('');
+  const ring=p.runes.map((r,i)=>{const a=ang[i]*Math.PI/180,R=98;if(!r)return `<span class="slot empty" style="left:${125+R*Math.cos(a)}px;top:${125+R*Math.sin(a)}px" aria-hidden="true"><div class="hex" style="--rot:${i*60}deg;--g:#6a5638"><i>${i+1}</i></div></span>`;return `<button class="slot" data-s="${i}" style="left:${125+R*Math.cos(a)}px;top:${125+R*Math.sin(a)}px;--g:${GR[r.grade]||GR[5]}" aria-label="Slot ${r.slot} ${esc(r.set)}"><div class="hex" style="--rot:${i*60}deg"><img src="${RI[r.set]||''}" alt=""><i>${r.slot}</i></div><div class="plus">+${r.lv}</div></button>`}).join('');
   const b=p.base,s=p.stats,u=m.cur;
   const row=(n,k,pct)=>{const add=s[k]-b[k];const was=u&&u[k]!=null?`<span class="was">now ${Number(u[k]).toLocaleString()}${pct?'%':''}</span>`:'';return `<div class="st"><span>${n}</span><span>${b[k].toLocaleString()}${pct?'%':''}${add>0?` <em>+${add.toLocaleString()}${pct?'%':''}</em>`:''}${was}</span></div>`};
   const miss=Object.keys(p.miss||{});
@@ -638,8 +660,8 @@ function detail(m){
   const rr=m.runeRec?esc(m.runeRec).replace(/(Early-Mid Game|End Game)/g,'<br><b>$1</b>').replace(/^<br>/,''):'';
   $('panel').style.setProperty('--c',c);
   $('panel').innerHTML=`<div class="ph"><img src="${m.img}" alt=""><div><h2>${esc(m.n)}</h2><div class="note"><b style="color:${c}">${m.e}</b> ${esc(m.f)} · natural ${m.ns||'?'}★ · ${esc(m.ty||'')}</div>
-   <div class="note">${m.st?`<span class="stars">${'★'.repeat(m.st)}</span> Lv ${m.lv}${m.cnt>1?` · you own ${m.cnt}`:''}`:'Not in your export'}${m.skillups?` · ${m.skillups} skill-ups to max`:''}</div></div>
-   <button class="btn close" onclick="document.getElementById('panel').hidden=true">Close</button></div>
+   <div class="note">${m.st?`<span class="stars">${'★'.repeat(m.st)}</span> Lv ${m.lv}${m.cnt>1?` · you own ${m.cnt}`:''}`:'Not in your export'}${m.skillups?` · ${m.skillups} skill-ups to max`:''}</div>${twinLine(m)}</div>
+   <button class="btn close" onclick="mgClose()">Click to close ▴</button></div>
   <div class="ptabs" role="tablist"><button role="tab" data-t="info" aria-selected="${ptab==='info'}">Info</button><button role="tab" data-t="runes" aria-selected="${ptab==='runes'}">Runes</button></div>
   ${ptab==='runes'?runesHTML(m):`<div class="icols"><div>${m.t.length?`<h4>In your teams</h4>${m.t.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}`:''}
   <h4>Your current build</h4>${u&&u.runes?`<div class="note" style="margin-bottom:6px">${esc(u.set||'Broken sets')} · lowest rune +${u.minRune} · ${u.arts} artifacts</div>
@@ -651,12 +673,12 @@ function detail(m){
   <h4>Skills</h4>${skillsHTML(m)}</div></div>`}`;
   $('panel').querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{ptab=b.dataset.t;try{localStorage.setItem('box-ptab',ptab)}catch(e){}detail(m)});
   $('panel').querySelectorAll('.ring .slot').forEach(b=>b.onclick=()=>{const d=$('rd'+b.dataset.s);if(d){d.scrollIntoView({block:'nearest',behavior:'smooth'});$('panel').querySelectorAll('.rd').forEach(x=>x.classList.toggle('hl',x===d))}});
-  $('panel').hidden=false;
+  $('panel').hidden=false;mgFit();
 }
 $('q').value=st.q;$('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
-$('sort').onchange=render;
-$('clear').onclick=()=>{st=def();$('q').value='';$('sort').value='name';buildFilters();render()};
-if(window.innerWidth<=900){$('panel').hidden=true}
+$('sort').onchange=()=>{st.rev=false;render()};$('sortDir').onclick=()=>{st.rev=!st.rev;render()};
+$('clear').onclick=()=>{mgHide();st=def();$('q').value='';$('sort').value='name';buildFilters();render()};
+$('panel').hidden=true;
 function findM(k){return M.find(m=>m.key===k)||M.find(m=>m.n===k)}
 let tsel=0;try{tsel=+(localStorage.getItem('box-team')||0)}catch(e){}
 let ALLT=TD.flatMap(g=>g.teams.map(t=>Object.assign({group:g.group},t)));
@@ -670,7 +692,7 @@ function runeCardHTML(r){return `<div class="rd" style="--g:${GR[r.grade]||GR[5]
    ${r.subs.map(q=>`<div>${sfmt(q[0],q[1])}${q[3]?` <span class="gr">(+${q[3]} grind)</span>`:''}${q[2]?' <span class="gem">◆</span>':''}</div>`).join('')}
    ${r.from?`<div class="from">Take from: <b>${esc(r.from)}</b></div>`:''}</div>`}
 function planBox(m,p){if(!p||!p.runes)return '<p class="note">No rune plan for this monster.</p>';
-  const ang=[-90,-30,30,90,150,210];const ring=p.runes.map((r,i)=>{if(!r)return '';const a=ang[i]*Math.PI/180,R=98;return `<button class="slot" data-s="${i}" aria-pressed="false" aria-label="Slot ${r.slot} ${esc(r.set)} rune" style="left:${125+R*Math.cos(a)}px;top:${125+R*Math.sin(a)}px;--g:${GR[r.grade]||GR[5]}"><div class="hex" style="--rot:${i*60}deg"><img src="${RI[r.set]||''}" alt=""><i>${r.slot}</i></div><div class="plus">+${r.lv}</div></button>`}).join('');
+  const ang=[-90,-30,30,90,150,210];const ring=p.runes.map((r,i)=>{const a=ang[i]*Math.PI/180,R=98;if(!r)return `<span class="slot empty" style="left:${125+R*Math.cos(a)}px;top:${125+R*Math.sin(a)}px" aria-hidden="true"><div class="hex" style="--rot:${i*60}deg;--g:#6a5638"><i>${i+1}</i></div></span>`;return `<button class="slot" data-s="${i}" aria-pressed="false" aria-label="Slot ${r.slot} ${esc(r.set)} rune" style="left:${125+R*Math.cos(a)}px;top:${125+R*Math.sin(a)}px;--g:${GR[r.grade]||GR[5]}"><div class="hex" style="--rot:${i*60}deg"><img src="${RI[r.set]||''}" alt=""><i>${r.slot}</i></div><div class="plus">+${r.lv}</div></button>`}).join('');
   const b=p.base,s=p.stats,u=m.cur;const row=(n,k,pct)=>{const add=s[k]-b[k];const was=u&&u[k]!=null?`<span class="was">now ${Number(u[k]).toLocaleString()}${pct?'%':''}</span>`:'';return `<div class="st"><span>${n}</span><span>${b[k].toLocaleString()}${pct?'%':''}${add>0?` <em>+${add.toLocaleString()}${pct?'%':''}</em>`:''}${was}</span></div>`};
   const miss=Object.keys(p.miss||{});const tg=Object.entries(p.targets||{}).map(([k,v])=>k.toUpperCase()+' '+v.toLocaleString()).join(' · ');
   return `<div class="rc"><div><span class="bt">${esc(p.team)}</span><span class="bt">${esc(p.build.replace(/\(.*?\) \[override (.*)\]/,'$1'))}</span></div>
@@ -680,7 +702,7 @@ function planBox(m,p){if(!p||!p.runes)return '<p class="note">No rune plan for t
 function miniCard(t,n){const m=findM(n);if(!m)return '';const p=PBY[m.key];const s=p&&p.stats;const c=`var(--${m.e.toLowerCase()})`;
   if(BIGN===n)return `<div class="mc big mcov" data-n="${esc(n)}" style="--c:${c}"><div class="xh" data-close="1"><img src="${m.img}" alt=""><div><h3>${esc(m.n)}</h3>
    <div class="note"><b style="color:${c}">${m.e}</b> ${esc(m.f)} · natural ${m.ns||'?'}★ · ${esc(m.ty||'')}${role(t,n)?' · '+esc(role(t,n)):''}</div>
-   <div class="note">${m.st?`<span class="stars">${'★'.repeat(m.st)}</span> Lv ${m.lv}`:''}${m.skillups?` · ${m.skillups} skill-ups to max`:''}</div></div><span class="x">Click to close ▴</span></div>
+   <div class="note">${m.st?`<span class="stars">${'★'.repeat(m.st)}</span> Lv ${m.lv}`:''}${m.skillups?` · ${m.skillups} skill-ups to max`:''}</div>${twinLine(m)}</div><span class="x">Click to close ▴</span></div>
    <div class="xb"><div class="xl"><h4 style="margin-top:6px">Your current build</h4>${curHTML(m)}${baseHTML(m)}<h4>Ratings by content</h4>${ratHTML(m)}<div class="rpop rc" hidden></div></div><div><h4 style="margin-top:6px">${p&&p.team!=='Current runes'?'Roadmap':'Current runes'}</h4>${planBox(m,p||curPlan(m))}</div></div></div>`;
   const s2=s||(m.cur?m.cur:null);const k=s2?[['HP',s2.hp.toLocaleString()],['DEF',s2.def],['ATK',s2.atk],['SPD',s2.spd],['CR',s2.cr+'%'],['CD',s2.cd+'%'],['RES',s2.res+'%'],['ACC',s2.acc+'%']]:[];const _k0=s?[['HP',s.hp.toLocaleString()],['DEF',s.def],['ATK',s.atk],['SPD',s.spd],['CR',s.cr+'%'],['CD',s.cd+'%'],['RES',s.res+'%'],['ACC',s.acc+'%']]:[];
   const miss=p&&p.miss?Object.keys(p.miss):[];const tg=p&&p.targets&&Object.keys(p.targets).length;
@@ -718,7 +740,7 @@ function navKey(){return view==='runes'?(rtab==='builder'?'opt':rtab==='roadmap'
 function navSync(){if(rtab==='overview'||rtab==='db')RLAST=rtab;try{localStorage.setItem('box-rtab',rtab);localStorage.setItem('box-rlast',RLAST)}catch(e){}const k=navKey();document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===k))}
 function setView(v){if(v==='opt'){rtab='builder';v='runes'}else if(v==='road'){rtab='roadmap';v='runes'}else if(v==='runesTab'){if(rtab==='builder'||rtab==='roadmap')rtab=RLAST;v='runes'}view=v;try{localStorage.setItem('box-view',v)}catch(e){}
   navSync();
-  $('boxView').hidden=v!=='box';$('boxControls').hidden=v!=='box';$('panel').hidden=v!=='box'||(window.innerWidth<=900&&!$('panel').dataset.open);$('teamsView').hidden=v!=='teams';$('teamMons').hidden=v!=='teams';$('runesView').hidden=v!=='runes';$('runeList').hidden=v!=='runes';$('logView').hidden=v!=='log';$('creditsView').hidden=v!=='credits';document.querySelector('.layout').hidden=v==='log'||v==='credits';const cb=$('hdrCred');if(cb)cb.setAttribute('aria-pressed',v==='credits');if(v==='credits')renderCredits();const bl=$('hdrBell');if(bl)bl.setAttribute('aria-pressed',v==='log');if(v==='log')renderLog();if(v==='teams')renderTeams();if(v==='runes')renderRunes();}
+  $('boxView').hidden=v!=='box';$('boxControls').hidden=v!=='box';$('panel').hidden=v!=='box'||!sel;document.querySelector('.layout').classList.toggle('boxmode',v==='box');$('teamsView').hidden=v!=='teams';$('teamMons').hidden=v!=='teams';$('runesView').hidden=v!=='runes';$('runeList').hidden=v!=='runes';$('logView').hidden=v!=='log';$('creditsView').hidden=v!=='credits';document.querySelector('.layout').hidden=v==='log'||v==='credits';const cb=$('hdrCred');if(cb)cb.setAttribute('aria-pressed',v==='credits');if(v==='credits')renderCredits();const bl=$('hdrBell');if(bl)bl.setAttribute('aria-pressed',v==='log');if(v==='log')renderLog();if(v==='teams')renderTeams();if(v==='runes')renderRunes();}
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>setView(b.dataset.view==='runes'?'runesTab':b.dataset.view));
 // Compact snapshot of a SWEX export (runes, monsters, saved teams, crafting items).
 function rsnapBuild(E,nameOf){
@@ -1180,7 +1202,7 @@ function mbScorer(mb){const u=unitById(mb.uid);if(!u)return null;const b=baseOf(
 async function logInit(){try{LOG=(await BIDB.get(lgKey()))||[]}catch(e){LOG=[]}
   if(HIST.length>=2){const cur=HIST[HIST.length-1],prev=HIST[HIST.length-2];let done=null;try{done=await BIDB.get('logdone_'+__BOOT.active)}catch(e){}
     if(done!==cur.ts){const add=logScan(prev,cur);LOG=add.concat(LOG);try{await BIDB.set('logdone_'+__BOOT.active,cur.ts)}catch(e){}await lgSave()}}
-  lgDot();const b=$('hdrBell');if(b)b.onclick=()=>{if(view==='log')setView(prevView||'box');else{prevView=view;setView('log')}}}
+  lgDot();setTimeout(duCheck,1500);const b=$('hdrBell');if(b)b.onclick=()=>{if(view==='log')setView(prevView||'box');else{prevView=view;setView('log')}}}
 function logScan(prev,cur){const out=[];const old=new Set(prev.runes.map(r=>r[0]));const PV=new Map(prev.runes.map(r=>[r[0],r]));
   // new drops plus any rune that changed since the last export (powered up, new rolls, stones applied)
   const fresh=cur.runes.filter(r=>{const p=PV.get(r[0]);return !p||p[6]!==r[6]||JSON.stringify(p[9])!==JSON.stringify(r[9])});const R=new Map(cur.runes.map(r=>[r[0],r]));const id=()=>'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1214,6 +1236,7 @@ const lgSugFor=(rmId,uid,slot)=>LOG.filter(x=>(x.kind==='rune'||x.kind==='stone'
 function lgRuneLine(r){return r?`<span class="lgrune"><img src="${RI[RSETS[r[1]]]||''}" alt=""><b>${esc(RSETS[r[1]])} ${r[2]}</b> +${r[6]} · ${sv(r[7][0],r[7][1])}<span class="note">${r[9].map(x=>sv(x[0],x[1]+(x[3]||0))).join(' · ')}</span></span>`:'<span class="note">No rune planned</span>'}
 function lgBody(x){const R=cur_().runes;if(x.kind==='stone'){const st={open:'',swapped:'Applied',ignored:'Ignored'}[x.status]||'';const sh=Object.entries(x.short||{}).map(([k,v])=>`<span class="bad">${(TSTATS.find(y=>y[0]===k)||[k,k])[1]} ${v[0].toLocaleString()} / ${v[1].toLocaleString()}</span>`).join('');
     return `<div class="lgdiff">${sh}</div>${x.uses.map(u=>`<div class="stplan">${stoneLine(u)}</div>`).join('')}<div class="lgact"><span class="note">Roadmap: ${esc(x.rmName||'')}${st?' · '+st:''}</span><button class="btn sm primary" data-lggo="${x.id}">See it on the roadmap</button></div>`}
+  if(x.kind==='data')return duBody(x);
   if(x.kind==='unk'){const u=unitById(x.uid);return u?`<div class="lgmon">${monAv(u)}<div><b>${esc(uname(u))}</b><div class="note">Monster Box's data doesn't have this monster yet. Its stats from your export are on its card.</div></div><button class="btn sm" data-mon="${x.uid}">View its card</button></div>`:'<p class="note">This monster isn\'t in your latest export any more.</p>'}
   if(x.kind==='mon'){const u=unitById(x.uid);return u?`<div class="lgmon">${monAv(u)}<div><b data-mon="${x.uid}">${esc(uname(u))}</b><div class="note">${u[3]}★ · Lv ${u[4]}</div></div><button class="btn sm" data-lgmon="${x.uid}">Open in Monsters</button></div>`:'<p class="note">This monster isn\'t in your latest export any more.</p>'}
   const nr=R.find(r=>r[0]===x.newId),or=x.oldId&&R.find(r=>r[0]===x.oldId);const st={open:'',swapped:'Swapped in',ignored:'Ignored'}[x.status]||'';
@@ -1224,10 +1247,10 @@ function renderLog(){const v=$('logView');const L=LOG.slice().sort((a,b)=>b.ts-a
   v.innerHTML=`<div class="panel lgpanel"><div class="lghead"><h2 class="rsec" style="margin:0">Alerts</h2><span class="rbtns">
     <button class="btn sm" id="lgAll">${any?'Uncheck all':'Select all'}</button>
     <button class="btn sm" id="lgRead"${any?'':' disabled'}>Mark as read</button><button class="btn sm" id="lgUnread"${any?'':' disabled'}>Mark as unread</button><button class="btn sm" id="lgDel"${any?'':' disabled'}>Delete</button></span></div>
-    <p class="note">New rune suggestions for your roadmaps and new 4★ and higher monsters, checked each time you load a new export.</p>
+    <p class="note">New rune suggestions for your roadmaps and new 4★ and higher monsters, checked each time you load a new export, plus monster data updates.</p>
     ${L.length?`<div class="lglist">${L.map(x=>`<article class="lgi${x.read?' read':''}${LGopen.has(x.id)?' open':''}" data-id="${x.id}">
       <div class="lgrow">${sel?`<input type="checkbox" class="lgck" data-ck="${x.id}"${sel.has(x.id)?' checked':''} aria-label="Select">`:''}
-       <button class="lgt" data-tg="${x.id}"><b>${esc(x.title)}</b><span class="note">${x.kind==='rune'?'Rune suggestion':x.kind==='stone'?'Stone suggestion':'New monster'} · ${fmtTs(x.ts)}</span></button>
+       <button class="lgt" data-tg="${x.id}"><b>${esc(x.title)}</b><span class="note">${x.kind==='rune'?'Rune suggestion':x.kind==='stone'?'Stone suggestion':x.kind==='data'?'Monster data update':'New monster'} · ${fmtTs(x.ts)}</span></button>
        <button class="lgstar" data-star="${x.id}" aria-pressed="${!!x.star}" aria-label="Star">${x.star?'★':'☆'}</button>
        <button class="lgarr" data-tg="${x.id}" aria-expanded="${LGopen.has(x.id)}" aria-label="Expand">▾</button></div>
       ${LGopen.has(x.id)?`<div class="lgb">${lgBody(x)}</div>`:''}</article>`).join('')}</div>`:'<p class="note">Nothing yet. Alerts show up here after you load a newer export.</p>'}</div>`;
@@ -1537,6 +1560,8 @@ const CREDITS=[
  ['SW-Database','https://www.sw-database.com/','The content ratings on every monster card (Giant\'s, Dragon\'s, raid, Guild War and the rest), plus the R5 raid benchmarks.'],
  ['Rosa Midman','https://rosa-midman.com/game-data/summoners-war-rta','RTA pick, win and ban rates, and which Siege defenses are trending.'],
  ['Summoners War Exporter (SWEX) by Xzandro','https://github.com/Xzandro/sw-exporter','The export file this whole box runs on, and the stat, set and stone value tables used to read it.'],
+ ['SWARFARM','https://swarfarm.com/','The newest monsters (Freuen, Frieren, the Cosmic Worms and more): their stats, skills and leader skills from its bestiary, and their pictures and skill icons from its open-source code on GitHub. Also the game ID list that tells which monster is which, and which collab monster each regular monster pairs with (the Collab filter and the skill-up icons).'],
+ ['SW Forge','https://sw-forge.pages.dev/','How the game works out its rune Rating, which the Rune score sort is built on. (We nudged flat stats from a third to 35% to match the game exactly.)'],
  ['SWGT','https://swgt.io/','Dungeon speed requirements, like the 175 SPD needed to outspeed the Punisher\'s Crypt boss.'],
  ['mobi.gg','https://mobi.gg/en/tips/summoners-war-sr12-team/','Spiritual Realm and Punisher\'s Crypt Abyss teams, turn orders and speed ranges.'],
  ['Theria Games','https://theriagames.com/','Dungeon and Chaos Beast guides, and the raid HP and DEF benchmarks.'],
@@ -1589,6 +1614,66 @@ function baseHTML(m){if(m.url||!m.bx)return '';const b=m.bx;
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mbname]');if(!b)return;const mid=+b.dataset.mbname;const i=document.getElementById('mbN'+mid);const v=(i&&i.value||'').trim().slice(0,40);
   if(v)MNAMES[mid]=v;else delete MNAMES[mid];try{await BIDB.set('mnames',MNAMES)}catch(err){}b.textContent='Saved';setTimeout(()=>location.reload(),300)});
+
+/* Blank rune card for a monster with no runes and no roadmap */
+function runesHTML_blank(m){const b=m.own||m.base40||m.bx;if(!b)return '<p class="note" style="margin-top:12px">No runes equipped.</p>';
+  const p={team:'Current runes',build:'No runes equipped',setOk:true,runes:[null,null,null,null,null,null],base:b,stats:b,targets:{},miss:{}};
+  PBY[m.key]=p;let h=runesHTML(m);delete PBY[m.key];
+  h=h.replace('No minimums for this team','No runes equipped').replace('Green = what runes add. "now" = your current stats. Tap a slot to jump to that rune.',m.st?'Its stats right now, with no runes.':'Base stats at 6★ level 40, with no runes.');
+  return '<p class="note" style="margin:10px 0 0">No runes on this monster yet. Use Runes → Optimizer to plan some.</p>'+h}
+
+/* ===== Monsters page: grid in the main area, card zooms open over it ===== */
+function mgCard(){return sel?$('grid').querySelector(`.card[data-i="${list.indexOf(sel)}"]`):null}
+function mgRect(c){const p=$('panel'),w=$('mgw');return `inset(0px ${w.clientWidth-(c.offsetLeft+c.offsetWidth)}px ${Math.max(0,p.offsetHeight-c.offsetHeight)}px ${c.offsetLeft}px round 10px)`}
+function mgFit(){const p=$('panel'),w=$('mgw'),c=mgCard();if(!c||p.hidden)return;const h=p.querySelector('.ph');if(h)h.onclick=e=>{if(!e.target.closest('button'))mgClose()};p.style.top=c.offsetTop+'px';w.style.minHeight=(c.offsetTop+p.offsetHeight+12)+'px'}
+function mgOpen(c,anim){const p=$('panel');p.hidden=false;p.style.transition='none';p.style.clipPath='none';mgFit();
+  $('grid').querySelectorAll('.card').forEach(x=>x.setAttribute('aria-current',x===c));
+  if(anim&&!mcReduce()){p.style.clipPath=mgRect(c);p.offsetHeight;p.style.transition='clip-path .3s ease';p.style.clipPath='inset(0px 0px 0px 0px round 10px)'}
+  mgTop(p)}
+/* only scroll if the card's top is out of view, and then only enough to show its top (never chase the bottom) */
+function mgTop(p){let sc=p.parentElement;while(sc&&sc!==document.body){const o=getComputedStyle(sc).overflowY;if((o==='auto'||o==='scroll')&&sc.scrollHeight>sc.clientHeight)break;sc=sc.parentElement}
+  const win=!sc||sc===document.body;const box=win?{top:0,bottom:innerHeight}:sc.getBoundingClientRect();const bc=$('boxControls');const cb=bc&&getComputedStyle(bc).position==='sticky'?bc.getBoundingClientRect().bottom:box.top;
+  const pt=p.getBoundingClientRect().top;const want=Math.max(box.top,cb)+8;if(pt>=want-1&&pt<box.bottom-80)return;const d=pt-want;if(win)scrollBy({top:d,behavior:'smooth'});else sc.scrollBy({top:d,behavior:'smooth'})}
+function mgHide(){const p=$('panel');sel=null;p.hidden=true;p.style.clipPath='none';$('mgw').style.minHeight='';$('grid').querySelectorAll('.card').forEach(x=>x.setAttribute('aria-current','false'))}
+function mgClose(){const p=$('panel'),c=mgCard();if(p.hidden){mgHide();return}if(!c||mcReduce()){mgHide();return}
+  p.style.transition='clip-path .26s ease';p.style.clipPath=mgRect(c);p.style.pointerEvents='none';setTimeout(()=>{p.style.pointerEvents='';mgHide()},270)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='box'&&!$('panel').hidden&&!document.querySelector('.monpop,#tourOv,.tebox'))mgClose()});
+/* Collab monsters (from SWARFARM's shared-skill twins); their non-collab twins count as not collab */
+const COLLAB=new Set(['RYU','KEN','M. BISON','DHALSIM','CHUN-LI','GingerBrave','Pure Vanilla Cookie','Hollyberry Cookie','Espresso Cookie','Madeleine Cookie','Altaïr','Ezio','Bayek','Kassandra','Eivor','Geralt','Ciri','Yennefer','Triss','Ryomen Sukuna','Satoru Gojo','Yuji Itadori','Megumi Fushiguro','Nobara Kugisaki','Gyomei Himejima','Tanjiro Kamado','Nezuko Kamado','Inosuke Hashibira','Zenitsu Agatsuma','Heihachi Mishima','Jin Kazama','Hwoarang','Paul Phoenix','Nina Williams','Frodo','Gandalf','Aragorn','Legolas','Gollum','Himmel','Frieren','Fern','Stark','Übel'].map(n=>n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')));
+function isCollab(m){return COLLAB.has(String(m.n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,''))}
+/* Non-collab twins share skills with a collab monster, so they can skill it up */
+const TWIN_OF={'Striker':'RYU','Shadow Claw':'KEN','Slayer':'M. BISON','Poison Master':'DHALSIM','Blade Dancer':'CHUN-LI','Lollipop Warrior':'GingerBrave','Pudding Princess':'Pure Vanilla Cookie','Macaron Guard':'Hollyberry Cookie','Black Tea Bunny':'Espresso Cookie','Choco Knight':'Madeleine Cookie','Dual Blade':'Altaïr','Steel Commander':'Ezio','Desert Warrior':'Bayek','Gladiatrix':'Kassandra','Mercenary Queen':'Eivor','Magic Order Guardian':'Geralt','Magic Order Swordsinger':'Ciri','Magic Order Enchantress':'Yennefer','Magic Order Elementalist':'Triss','Exorcist Association Arbiter':'Ryomen Sukuna','Exorcist Association Resolver':'Satoru Gojo','Exorcist Association Fighter':'Yuji Itadori','Exorcist Association Conjurer':'Megumi Fushiguro','Exorcist Association Hunter':'Nobara Kugisaki','Black Tortoise Champion':'Gyomei Himejima','Azure Dragon Swordsman':'Tanjiro Kamado','Vermilion Bird Dancer':'Nezuko Kamado','White Tiger Blade Master':'Inosuke Hashibira','Qilin Slasher':'Zenitsu Agatsuma','Daimon':'Heihachi Mishima','Kai':'Jin Kazama','Taebaek':'Hwoarang','Duke':'Paul Phoenix','Shasha':'Nina Williams','Silver Tail':'Frodo','Old Wood':'Gandalf','Night Fang':'Aragorn','Elder Horn':'Legolas','Lob Ear':'Gollum','Kiel':'Himmel','Freuen':'Frieren','Ruhe':'Fern','Robust':'Stark','Irren':'Übel'};
+const LINK_SVG='<svg class="lnk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function twinOf(m){return TWIN_OF[m.f]||null}
+function twinIcon(m){const t=twinOf(m);return t?`<span class="twin" title="Skill-up monster for ${esc(t)}">${LINK_SVG}</span>`:''}
+function twinLine(m){const t=twinOf(m);return t?`<div class="note twinl">${LINK_SVG} Skill-up monster for <b>${esc(t)}</b> (collab)</div>`:''}
+/* Rune score = the game's rune Rating, added up over the runes the monster wears.
+   Per line (innate + each substat incl. grind): (20 / max 6★ roll) x value; flat HP/ATK/DEF count 35% (checked against in-game Ratings; SW Forge uses a third); main stat not counted;
+   each rune's total is rounded once. (Formula as reproduced by SW Forge, sw-forge.pages.dev) */
+const IGM={1:20/375*.35,2:2.5,3:20/20*.35,4:2.5,5:20/20*.35,6:2.5,8:20/6,9:20/6,10:20/7,11:2.5,12:2.5};
+function igScore(r){let t=0;const inn=r[8];if(inn&&inn[0]>0&&inn[1]>0)t+=(IGM[inn[0]]||0)*inn[1];for(const q of r[9]||[])t+=(IGM[q[0]]||0)*((+q[1]||0)+(+q[3]||0));return Math.round(t)}
+function runeScore(m){if(m._rs!=null)return m._rs;if(!m.uid)return 0;let s=0;
+  try{for(const r of cur_().runes)if(r[11]===m.uid)s+=igScore(r)}catch(e){return 0}
+  return m._rs=s}
+
+/* ===== Monster data updates: checked builds published to the MonsterBox GitHub repo =====
+   latest.json  = {format:"monster-box-data", version:"YYYY-MM-DD[.n]", file:"...json", summary:"..."}
+   update file  = {format, version, summary, names:{gameId:name}, remove:["Name|Element"], mons:[...], micons:{key:dataURI}, sicons:{key:dataURI}}
+   The update is stored in this browser and applied on top of the data that shipped with the app. */
+const DU_BASE='https://raw.githubusercontent.com/jmppts-cyber/MonsterBox/main/app/data-updates/';
+async function duCheck(){try{const r=await fetch(DU_BASE+'latest.json',{cache:'no-store'});if(!r.ok)return;const m=await r.json();
+  if(!m||m.format!=='monster-box-data'||!m.version||!m.file||String(m.version)<=String(D.built))return;
+  if(LOG.some(x=>x.kind==='data'&&x.ver===m.version))return;
+  LOG.unshift({id:'d'+String(m.version).replace(/\W/g,''),kind:'data',ts:Date.now(),read:false,star:false,title:`Monster data update available (${m.version})`,ver:String(m.version),file:String(m.file),summary:String(m.summary||'')});
+  await lgSave();if(view==='log')renderLog()}catch(e){}}
+function duBody(x){const done=String(D.built)>=x.ver;return `<p style="margin:0 0 8px">${esc(x.summary||'New and updated monster data.')}</p>
+  <p class="note" style="margin:0 0 10px">Built and checked by YGIAGAM studios from the same sites listed on the Credits page. Installs into this browser; your exports, teams and roadmaps aren't touched.</p>
+  ${done?'<span class="note">Installed ✓</span>':`<button class="btn primary sm" data-dinst="${esc(x.ver)}">Install update</button>`}`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-dinst]');if(!b)return;const x=LOG.find(l=>l.kind==='data'&&l.ver===b.dataset.dinst);if(!x)return;
+  b.disabled=true;b.textContent='Downloading…';
+  try{const r=await fetch(DU_BASE+encodeURIComponent(x.file),{cache:'no-store'});if(!r.ok)throw 0;const P=await r.json();if(!P||P.format!=='monster-box-data'||String(P.version)!==x.ver)throw 0;
+    await BIDB.set('dataPatch',P);x.read=true;await lgSave();b.textContent='Installed. Reloading…';setTimeout(()=>location.reload(),600)}
+  catch(err){b.disabled=false;b.textContent='Download failed. Try again'}});
 
 
 function curPlan(m){const u=unitById(m.uid);if(!u)return null;const R=cur_().runes.filter(r=>r[11]===m.uid).sort((a,b)=>a[2]-b[2]);const runes=[1,2,3,4,5,6].map(s=>R.find(r=>r[2]===s)||null);const b=baseOf(u);const t=totals(b,runes.filter(Boolean),false);

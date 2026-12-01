@@ -54,7 +54,7 @@ function buildApp(snap,teamsStore){
     const runes=best[14].map(id=>runesById.get(id)).filter(Boolean);const b={hp:best[5],atk:best[6],def:best[7],spd:best[8],cr:best[9],cd:best[10],res:best[11],acc:best[12]};const t=curStats(b,runes);
     const setName=t.sets.length?[...new Set(t.sets)].map(id=>(D.rmaps.sets||{})[id]).join(' / '):(runes.length?'Broken sets':'');
     const created=s.units.map(u=>Date.parse(String(u[17]).replace(' ','T'))).filter(x=>!isNaN(x));
-    M.push({key:s.key,bx:s.rec?null:b,unk:!!s.unk,mid:(raw.get(best[0])||[])[1]||0,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:UNKIMG,st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),
+    M.push({key:s.key,own:b,bx:s.rec?null:b,unk:!!s.unk,mid:(raw.get(best[0])||[])[1]||0,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:UNKIMG,st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),
       new:created.length?(tsMs-Math.max(...created))<30*864e5:false,t:[],ratings:rec.r||null,goodFor:rec.gf||'',runeRec:'',skillups:rec.su!=null?Math.max(0,rec.su-best[15]):null,leader:rec.lead||'none',builds:rec.b||[],rta:rec.rta||null,siegeTrend:!!rec.sg,
       sk:rec.sk||[],base40:rec.base||null,cur:runes.length?{set:setName,spd:t.spd,hp:t.hp,def:t.def,atk:t.atk,cr:t.cr,cd:t.cd,res:t.res,acc:t.acc,minRune:Math.min(...runes.map(r=>r[6])),runes:runes.length,arts:best[16],stars:best[3],lvl:best[4]}:null})}
   const keyOfUnit=new Map();M.forEach(m=>m.uids.forEach(id=>keyOfUnit.set(id,m.key)));
@@ -97,3 +97,15 @@ async function boot(){let snaps=[],active;try{snaps=await BIDB.all();active=awai
   document.getElementById('boot').remove();document.getElementById('app').hidden=false;
   const s=document.createElement('script');s.textContent=document.getElementById('appsrc').textContent;document.body.appendChild(s)}
 boot();
+/* ===== Monster data updates: apply the stored update before the app is built (see dataupd.js) ===== */
+const DU_OK=v=>typeof v==='string'&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v);
+function duApply(P){if(!P||P.format!=='monster-box-data'||!P.version||String(P.version)<=String(D.built))return false;
+  for(const [k,v] of Object.entries(P.names||{}))if(typeof v==='string')D.names[k]=v;
+  const key=m=>m.n+'|'+m.e;const rm=new Set(P.remove||[]);
+  for(let i=D.mons.length-1;i>=0;i--)if(rm.has(key(D.mons[i])))D.mons.splice(i,1);
+  const at=new Map(D.mons.map((m,i)=>[key(m),i]));
+  for(const m of P.mons||[]){if(!m||typeof m.n!=='string'||typeof m.e!=='string')continue;const i=at.get(key(m));if(i!=null)D.mons[i]=m;else{at.set(key(m),D.mons.length);D.mons.push(m)}}
+  for(const [k,v] of Object.entries(P.micons||{}))if(DU_OK(v))MICONS[k]=v;
+  for(const [k,v] of Object.entries(P.sicons||{}))if(DU_OK(v))SICONS[k]=v;
+  D.built=String(P.version);return true}
+async function duLoad(){try{const P=await BIDB.get('dataPatch');if(P&&duApply(P))mbMatch=mbMatcher(D)}catch(e){}}

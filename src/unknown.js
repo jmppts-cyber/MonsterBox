@@ -5,3 +5,10 @@ function baseHTML(m){if(m.url||!m.bx)return '';const b=m.bx;
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mbname]');if(!b)return;const mid=+b.dataset.mbname;const i=document.getElementById('mbN'+mid);const v=(i&&i.value||'').trim().slice(0,40);
   if(v)MNAMES[mid]=v;else delete MNAMES[mid];try{await BIDB.set('mnames',MNAMES)}catch(err){}b.textContent='Saved';setTimeout(()=>location.reload(),300)});
+
+/* Blank rune card for a monster with no runes and no roadmap */
+function runesHTML_blank(m){const b=m.own||m.base40||m.bx;if(!b)return '<p class="note" style="margin-top:12px">No runes equipped.</p>';
+  const p={team:'Current runes',build:'No runes equipped',setOk:true,runes:[null,null,null,null,null,null],base:b,stats:b,targets:{},miss:{}};
+  PBY[m.key]=p;let h=runesHTML(m);delete PBY[m.key];
+  h=h.replace('No minimums for this team','No runes equipped').replace('Green = what runes add. "now" = your current stats. Tap a slot to jump to that rune.',m.st?'Its stats right now, with no runes.':'Base stats at 6★ level 40, with no runes.');
+  return '<p class="note" style="margin:10px 0 0">No runes on this monster yet. Use Runes → Optimizer to plan some.</p>'+h}

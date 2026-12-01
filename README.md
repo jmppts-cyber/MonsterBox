@@ -16,13 +16,14 @@ The README inside the zip walks you through it.
 
 ## Features
 
-- **Monsters**: everything you own, with ratings, builds, skills and current stats
+- **Monsters**: everything you own, with ratings, builds, skills and current stats; filters including collab monsters, and a Rune score sort that matches the game
 - **Teams**: your in-game dungeon, raid, Siege and Arena teams
 - **Runes**: overview plus a searchable database of runes and stones
 - **Optimizer**: picks runes from your box for a team, tunes turn order across
   all your teams, and plans stones
 - **Roadmap**: one section per team, with each rune's progress
 - **Alerts**: new runes that beat your plan, stone suggestions, new monsters
+- **Monster data updates**: new monsters and balance changes arrive as a checked update the app offers in its alerts
 - **Plan with Claude**: a prompt you can use with Claude to build a roadmap file,
   then import it
 
@@ -32,6 +33,8 @@ The README inside the zip walks you through it.
 | --- | --- |
 | `app/` | The built app: `Monster Box.html`, `data/`, README and the Claude prompt |
 | `src/` | Source: the page template, the app's JavaScript and the build script |
+| `app/data-updates/` | Monster data updates the app checks for (`latest.json` names the newest) |
+| `tools/` | `MAINTAINING.md` (how to refresh the monster data) and the update builder |
 
 To rebuild the app after changing the source:
 

@@ -240,13 +240,62 @@ s=rep(s,"\n  <h4>Ratings by content</h4>${rat}","${baseHTML(m)}\n  <h4>Ratings b
 s=rep(s,"curHTML(m)}<h4>Ratings by content</h4>","curHTML(m)}${baseHTML(m)}<h4>Ratings by content</h4>")
 # ---------- unknown natural stars show ? ----------
 s=s.replace("natural ${m.ns}★","natural ${m.ns||'?'}★")
+# ---------- Monsters page: grid in main area + zoom-open card (monsgrid.js) ----------
+s=rep(s,'  <aside class="panel" id="panel" aria-live="polite"></aside>\n</div>\n<main class="listcol">','  <div id="boxView">\n  <div id="mgw"><div class="grid" id="grid"></div><aside class="panel mpov" id="panel" aria-live="polite" hidden></aside></div>\n  <p class="empty" id="empty" hidden>Nothing matches these filters. Loosen one or press Clear all.</p>\n  </div>\n</div>\n<main class="listcol">')
+s=rep(s,'  <div id="boxView">\n  <div class="grid" id="grid"></div>\n  <p class="empty" id="empty" hidden>Nothing matches these filters. Loosen one or press Clear all.</p>\n  </div>\n</main>','</main>')
+s=rep(s,"""  $('grid').querySelectorAll('.card').forEach(b=>b.onclick=()=>{sel=list[+b.dataset.i];detail(sel);$('grid').querySelectorAll('.card').forEach(x=>x.setAttribute('aria-current',x===b))});""","""  mgHide();$('grid').querySelectorAll('.card').forEach(b=>b.onclick=()=>{const m=list[+b.dataset.i];if(sel===m&&!$('panel').hidden){mgClose();return}const was=!$('panel').hidden;sel=m;detail(m);mgOpen(b,!was)});""")
+s=rep(s,"""  if(!sel||!list.includes(sel)){if(list.length&&window.innerWidth>900){sel=list[0];detail(sel);const f=$('grid').querySelector('.card');f&&f.setAttribute('aria-current','true')}else if(!list.length)$('panel').innerHTML='<p class="note">No monster selected.</p>'}""","")
+s=rep(s,"""<button class="btn close" onclick="document.getElementById('panel').hidden=true">Close</button>""","""<button class="btn close" onclick="mgClose()">Click to close ▴</button>""")
+s=rep(s,"""  $('panel').hidden=false;\n}\n$('q').value=st.q;""","""  $('panel').hidden=false;mgFit();\n}\n$('q').value=st.q;""")
+s=rep(s,"""$('clear').onclick=()=>{st=def();""","""$('clear').onclick=()=>{mgHide();st=def();""")
+s=rep(s,"""if(window.innerWidth<=900){$('panel').hidden=true}""","""$('panel').hidden=true;""")
+s=rep(s,"""$('panel').hidden=v!=='box'||(window.innerWidth<=900&&!$('panel').dataset.open);""","""$('panel').hidden=v!=='box'||!sel;document.querySelector('.layout').classList.toggle('boxmode',v==='box');""")
+MGCSS=""".layout.boxmode{grid-template-columns:minmax(0,1fr)}.layout.boxmode>.listcol{display:none}
+#mgw{position:relative;margin-top:2px}#boxView #grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+#panel.mpov{position:absolute;left:0;right:0;z-index:6;box-shadow:0 0 0 1px var(--accent),0 10px 30px rgba(0,0,0,.25)}
+#panel.mpov .close{display:inline-block;margin-left:auto;background:none;border:0;color:var(--muted);font-size:.8rem}#panel.mpov .ph{cursor:pointer}
+@media (max-width:560px){#boxView #grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+"""
+s=s.replace('</style>',MGCSS+'</style>',1)
+# ---------- blank rune card ----------
+s=rep(s,"""if(!p)return m.cur?runesHTML_cur(m):'<p class="note" style="margin-top:12px">This monster has no runes and no roadmap. Use Runes → Optimizer to plan some.</p>';""","""if(!p)return m.cur?runesHTML_cur(m):runesHTML_blank(m);""")
+s=rep(s,"const ring=p.runes.map((r,i)=>{if(!r)return '';const a=ang[i]*Math.PI/180,R=98;","""const ring=p.runes.map((r,i)=>{const a=ang[i]*Math.PI/180,R=98;if(!r)return `<span class="slot empty" style="left:${125+R*Math.cos(a)}px;top:${125+R*Math.sin(a)}px" aria-hidden="true"><div class="hex" style="--rot:${i*60}deg;--g:#6a5638"><i>${i+1}</i></div></span>`;""",2)
+s=s.replace('</style>','.ring .slot.empty{opacity:.45;pointer-events:none}.ring .slot.empty .hex i{display:block;margin-top:2px;font-size:13px;color:#e8d3a6}\n</style>',1)
+# ---------- Collab filter ----------
+s=rep(s,"ldrScope:[],flags:[],teams:[]});","ldrScope:[],flags:[],teams:[],collab:[]});")
+s=rep(s,"flags:'Usage & data',teams:'My teams'};","flags:'Usage & data',teams:'My teams',collab:'Collab'};")
+s=rep(s,"  ${dd('ty',[['Attack','Attack'],['Defense','Defense'],['HP','HP'],['Support','Support']])}\n","  ${dd('ty',[['Attack','Attack'],['Defense','Defense'],['HP','HP'],['Support','Support']])}\n  ${dd('collab',[['yes','Collab monsters'],['twin','Collab skill-ups'],['no','Not collab']])}\n")
+s=rep(s,"  if(st.ty.length&&!st.ty.includes(m.ty))return false;","  if(st.ty.length&&!st.ty.includes(m.ty))return false;\n  if(st.collab&&st.collab.length){const c=isCollab(m);if(!((st.collab.includes('yes')&&c)||(st.collab.includes('no')&&!c)||(st.collab.includes('twin')&&twinOf(m))))return false}")
+# ---------- collab twin skill-up icon ----------
+s=rep(s,'<span class="info"><span class="name">${esc(m.n)}</span><span class="sub"><b>${m.e}</b> ${esc(m.f)}</span>\n  <span class="own">','<span class="info"><span class="name">${esc(m.n)}${twinIcon(m)}</span><span class="sub"><b>${m.e}</b> ${esc(m.f)}</span>\n  <span class="own">')
+s=rep(s,"""${m.skillups?` · ${m.skillups} skill-ups to max`:''}</div></div>""","""${m.skillups?` · ${m.skillups} skill-ups to max`:''}</div>${twinLine(m)}</div>""",2)
+s=s.replace('</style>','.twin{display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--accent)}.twinl{display:flex;align-items:center;gap:5px;color:var(--fg)}.twinl .lnk{color:var(--accent)}\n</style>',1)
+# ---------- sort by rune score ----------
+s=rep(s,"['skill','Skill-ups needed']","['skill','Skill-ups needed'],['runescore','Rune score']")
+s=rep(s,"skill:(a,b)=>(+b.skillups||0)-(+a.skillups||0)};","skill:(a,b)=>(+b.skillups||0)-(+a.skillups||0),runescore:(a,b)=>runeScore(b)-runeScore(a)||a.n.localeCompare(b.n)};")
+s=rep(s,"case 'skill':return m.skillups||'–';","case 'skill':return m.skillups||'–';case 'runescore':{const v=runeScore(m);return v>0?'Rune score '+Math.round(v):'No runes'}")
+HLOGO='<svg class="hlogo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="5 6 200 200"><defs><linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EA0FF"/><stop offset="1" stop-color="#1B4FB0"/></linearGradient><linearGradient id="mbgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C870"/><stop offset="1" stop-color="#B7822A"/></linearGradient></defs><g transform="translate(20,10)"><path d="M20 95 L150 95 L140 180 L30 180 Z" fill="url(#mbg)"/><path d="M12 85 L158 85 L150 100 L20 100 Z" fill="#1B4FB0"/><polygon points="85.0,52.0 98.0,32.0 85.0,12.0 72.0,32.0" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="90.2,55.0 114.0,56.3 124.8,35.0 101.0,33.7" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="90.2,61.0 101.0,82.3 124.8,81.0 114.0,59.7" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="85.0,64.0 72.0,84.0 85.0,104.0 98.0,84.0" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="79.8,61.0 56.0,59.7 45.2,81.0 69.0,82.3" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="79.8,55.0 69.0,33.7 45.2,35.0 56.0,56.3" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><circle cx="85" cy="58" r="6" fill="#1B4FB0"/></g></svg>'
+# ---------- logo left of the header title ----------
+s=rep(s,'<header>\n  <h1>Monster Box</h1>','<header>\n  <h1>'+HLOGO+'Monster Box</h1>')
+s=s.replace('</style>','header h1{display:flex;align-items:center;gap:6px}.hlogo{width:56px;height:56px;flex:none;margin:-6px 0 -6px -6px}@media (max-width:560px){.hlogo{width:42px;height:42px;margin:-4px 0 -4px -4px}}\n</style>',1)
+# ---------- ascending / descending toggle ----------
+s=rep(s,"const SORTS=[['name','Name A–Z']","const SORTS=[['name','Name']")
+s=rep(s,'<select id="sort" aria-label="Sort by"></select>','<select id="sort" aria-label="Sort by"></select><button class="btn" id="sortDir" type="button"></button>')
+s=rep(s,"ldrScope:[],flags:[],teams:[],collab:[]});","ldrScope:[],flags:[],teams:[],collab:[],rev:false});")
+s=rep(s,"list=M.filter(pass).sort(SORTF[st.sort]||SORTF.name);","{const c=SORTF[st.sort]||SORTF.name;const pr=(a,b)=>c(a,Object.assign({},b,{n:a.n}));list=M.filter(pass).sort(!st.rev?c:st.sort==='name'?(a,b)=>b.n.localeCompare(a.n):(a,b)=>pr(b,a)||a.n.localeCompare(b.n))}{const asc=(st.sort==='name')!==!!st.rev;const b=$('sortDir');b.textContent=asc?'↑ Ascending':'↓ Descending';b.title='Click to flip the order';}")
+s=rep(s,"$('sort').onchange=render;","$('sort').onchange=()=>{st.rev=false;render()};$('sortDir').onclick=()=>{st.rev=!st.rev;render()};")
+s=s.replace('</style>','#sortDir{white-space:nowrap}\n</style>',1)
+# ---------- monster data updates (dataupd.js) ----------
 B2=HERE
 s=s.replace('/*__MATCH__*/',open(B2+'match.js').read().replace("if(typeof module!=='undefined')module.exports=mbMatcher;",''))
 s=s.replace('/*__RSNAP__*/',open(B2+'rsnap.js').read().replace("if(typeof module!=='undefined')module.exports=rsnapBuild;",''))
 s=s.replace('/*__BOOT__*/',open(B2+'boot.js').read())
 s=s.replace('/*__RSNAP__*/','')
-s=s.replace('/*__RUNESJS__*/',rv).replace('/*__OPTJS__*/',open(B2+'optimizer.js').read()).replace('/*__TEAMSJS__*/',open(B2+'teams-edit.js').read()+'\n'+open(B2+'log.js').read()+'\nconst RMPROMPT='+json.dumps(open(B2+'roadmap-prompt.txt').read()).replace('</','<\\/')+';\n'+open(B2+'rmimport.js').read()+'\n'+open(B2+'tour.js').read()+'\n'+open(B2+'speed.js').read()+'\n'+open(B2+'stones.js').read()+'\n'+open(B2+'credits.js').read()+'\n'+open(B2+'teamgrid.js').read()+'\n'+open(B2+'unknown.js').read()).replace('/*__EXTRA__*/',extra)
+s=s.replace('/*__RUNESJS__*/',rv).replace('/*__OPTJS__*/',open(B2+'optimizer.js').read()).replace('/*__TEAMSJS__*/',open(B2+'teams-edit.js').read()+'\n'+open(B2+'log.js').read()+'\nconst RMPROMPT='+json.dumps(open(B2+'roadmap-prompt.txt').read()).replace('</','<\\/')+';\n'+open(B2+'rmimport.js').read()+'\n'+open(B2+'tour.js').read()+'\n'+open(B2+'speed.js').read()+'\n'+open(B2+'stones.js').read()+'\n'+open(B2+'credits.js').read()+'\n'+open(B2+'teamgrid.js').read()+'\n'+open(B2+'unknown.js').read()+'\n'+open(B2+'monsgrid.js').read()+'\n'+open(B2+'dataupd.js').read()).replace('/*__EXTRA__*/',extra)
 assert '__DATA__' not in s and '__PLAN__' not in s
+# monster data updates: hooks into the final page
+s=rep(s,"const mbMatch=mbMatcher(D);","let mbMatch=mbMatcher(D);")
+s=rep(s,"async function boot(){let snaps=[],active;","async function boot(){await duLoad();let snaps=[],active;")
 open(OUT+'Monster Box.html','w').write(s)
 import shutil;shutil.copy(B2+'roadmap-prompt.txt',OUT+'Claude roadmap prompt.txt')
 print('ok',len(s))

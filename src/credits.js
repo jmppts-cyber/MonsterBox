@@ -4,6 +4,8 @@ const CREDITS=[
  ['SW-Database','https://www.sw-database.com/','The content ratings on every monster card (Giant\'s, Dragon\'s, raid, Guild War and the rest), plus the R5 raid benchmarks.'],
  ['Rosa Midman','https://rosa-midman.com/game-data/summoners-war-rta','RTA pick, win and ban rates, and which Siege defenses are trending.'],
  ['Summoners War Exporter (SWEX) by Xzandro','https://github.com/Xzandro/sw-exporter','The export file this whole box runs on, and the stat, set and stone value tables used to read it.'],
+ ['SWARFARM','https://swarfarm.com/','The newest monsters (Freuen, Frieren, the Cosmic Worms and more): their stats, skills and leader skills from its bestiary, and their pictures and skill icons from its open-source code on GitHub. Also the game ID list that tells which monster is which, and which collab monster each regular monster pairs with (the Collab filter and the skill-up icons).'],
+ ['SW Forge','https://sw-forge.pages.dev/','How the game works out its rune Rating, which the Rune score sort is built on. (We nudged flat stats from a third to 35% to match the game exactly.)'],
  ['SWGT','https://swgt.io/','Dungeon speed requirements, like the 175 SPD needed to outspeed the Punisher\'s Crypt boss.'],
  ['mobi.gg','https://mobi.gg/en/tips/summoners-war-sr12-team/','Spiritual Realm and Punisher\'s Crypt Abyss teams, turn orders and speed ranges.'],
  ['Theria Games','https://theriagames.com/','Dungeon and Chaos Beast guides, and the raid HP and DEF benchmarks.'],
