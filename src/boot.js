@@ -66,7 +66,7 @@ function buildApp(snap,teamsStore){
   const ORDER=['Farming','Raid','Siege','Guild War','Arena','Other'];
   [...groups.keys()].sort((a,b)=>(ORDER.indexOf(a)+99)%99-(ORDER.indexOf(b)+99)%99).forEach(g=>TD.push({group:g,teams:groups.get(g)}));
   return {M,TD,keyOfUnit,byUnit}}
-const CAIROS=[['giants',"Giant's",7,19],['dragons',"Dragon's",8,20],['necro','Necro',14,21],['spirit','Spiritual Realm',18,22],['steel','Steel Fortress',15,0],['punisher',"Punisher's Crypt",16,23]];
+const CAIROS=[['giants',"Giant's",7,19],['dragons',"Dragon's",8,20],['necro','Necro',14,21],['spirit','Spiritual Realm',18,22],['steel','Steel Fortress',15,24],['punisher',"Punisher's Crypt",16,23]];
 // [key,label,group,max monsters]
 const CONTENTS=[];CAIROS.forEach(([k,l,b10,ab])=>{CONTENTS.push([k+'_b10',l+' B10','Farming',5]);if(ab){CONTENTS.push([k+'_abn',l+' Abyss Normal','Farming',5]);CONTENTS.push([k+'_abh',l+' Abyss Hard','Farming',5])}});
 CONTENTS.push(['rift','Rift Beasts','Farming',6],['raid','Chaos Beast raid','Raid',6],['toa','Tower of Ascension','Other',5],['dh','Dimensional Hole','Other',4],['siege','Siege defense','Siege',3],['gw','Guild War / World Guild Battle','Guild War',3],['arena','Arena','Arena',4],['arena_atk','Arena attack','Arena',4],['other','Other','Other',0]);

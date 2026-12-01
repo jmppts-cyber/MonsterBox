@@ -11,7 +11,7 @@ function tgLabel(k){const [c,n]=k.split('#');if(n)return TG_NUM[c][2]+n;if(c==='
 function tgGridHTML(){const {S,others,num}=tgSlots();const sel=tsel>=0?tsel:-1;
   const B=(k,txt)=>{const on=TEMPTY&&tsel<0?TEMPTY===k:(S[k]||[]).includes(sel);return `<button class="tb tg" data-slot="${esc(k)}" aria-pressed="${on}" title="${esc(tgLabel(k))}">${txt}</button>`};
   const R=(n,btns)=>`<div class="tgr"><span class="tgn">${n}</span><div class="tgb">${btns}</div></div>`;
-  const left=TG_CAI.map(([k,l])=>R(l,B(k+'_b10','B10')+(k==='steel'?'':B(k+'_abn','Normal')+B(k+'_abh','Hard')))).join('');
+  const left=TG_CAI.map(([k,l])=>R(l,B(k+'_b10','B10')+B(k+'_abn','Normal')+B(k+'_abh','Hard'))).join('');
   const numRow=c=>{const [n0,l]=TG_NUM[c];const n=Math.max(n0,num[c]);let out='';for(let s=1;s<=n;s+=5){let b='';for(let j=s;j<Math.min(s+5,n+1);j++){const t=S[c+'#'+j]&&ALLT[S[c+'#'+j][0]];b+=B(c+'#'+j,j+(t&&/WGB$/.test(t.name)?'★':''))}out+=R(s===1?l:'',b)}return out};
   const right=numRow('siege')+R('Arena',B('arena','Defense')+B('arena_atk','Attack'))+numRow('rift')+numRow('raid');
   const wgb=ALLT.some(t=>/WGB$/.test(t.name));
