@@ -298,7 +298,7 @@ th{color:var(--muted);font-weight:600;font-size:.74rem}
 .layout{margin-top:14px}
 @media(max-width:600px){.navband .views{display:flex;width:100%;overflow-x:auto}.navband .views button{flex:1 0 auto;padding:8px 9px;font-size:.8rem}}
 @media (min-width:901px){html,body{height:100%;overflow:hidden}#app,.wrap{height:100%}.wrap{display:flex;flex-direction:column;box-sizing:border-box}.wrap>header,.wrap>.navband,.wrap>footer{flex:none}.wrap>footer{padding-top:6px;padding-bottom:8px}
-.layout{flex:1;min-height:0}.layout>.left{position:relative!important;top:auto!important;max-height:none!important;height:100%;overflow-y:auto;overscroll-behavior:contain}.layout>.listcol{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}#logView:not([hidden]),#creditsView:not([hidden]){flex:1;min-height:0;overflow-y:auto}#boxControls{position:sticky;top:0;z-index:8;background:var(--bg);padding-bottom:10px;box-shadow:0 8px 10px -10px rgba(0,0,0,.2)}}
+.layout{flex:1;min-height:0}.layout>.left{position:relative!important;top:auto!important;max-height:none!important;height:100%;overflow-y:auto;overscroll-behavior:contain}.layout>.listcol{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}#logView:not([hidden]),#creditsView:not([hidden]),#setView:not([hidden]){flex:1;min-height:0;overflow-y:auto}#boxControls{position:sticky;top:0;z-index:8;background:var(--bg);padding-bottom:10px;box-shadow:0 8px 10px -10px rgba(0,0,0,.2)}}
 .pmsteps{margin:8px 0 12px;padding-left:20px;line-height:1.5}.pmtext{width:100%;height:280px;font:400 .8rem/1.45 ui-monospace,Consolas,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}.pmwarn{margin:6px 0;padding-left:20px;color:var(--muted)}.rmhead .rbtns{display:flex;gap:6px;flex-wrap:wrap}
 .rmsec{border:1px solid var(--line);border-radius:10px;margin-top:8px;background:var(--bg)}.rmsech{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:8px 10px;cursor:pointer}.rmsect{flex:1;min-width:0}.rmsect b{display:block;font:700 1.05rem var(--display)}.rmsech .tmini img,.rmsech .tmini .noimg{width:26px!important;height:26px!important;border-radius:5px}.rmsech .lgarr{display:inline-flex;align-items:center;justify-content:center;flex:none}.rmsec.open .lgarr{transform:rotate(180deg)}.rmsecb{padding:0 10px 10px}.rmsecb .mbb:first-child{border-top:0;margin-top:0}
 @media(max-width:600px){.rmsech .tmini{display:none}}
@@ -320,7 +320,7 @@ th{color:var(--muted);font-weight:600;font-size:.74rem}
 .hex::before,.rhex::before{content:"";position:absolute;left:50%;top:50%;width:var(--rw);height:var(--rh);transform:translate(-50%,-50%) rotate(var(--rot,0deg));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(180deg,var(--g),#2a1d10 90%);z-index:0}
 .hex>*,.rhex>*{position:relative;z-index:1}.hex{--rw:44px;--rh:76px}.ring{overflow:visible!important}.ring .hex i{display:none}.ring .plus{position:absolute;left:50%;top:50%;transform:translate(-50%,10px);z-index:2;font-weight:700;font-size:10px;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000;pointer-events:none}.ring .hex img{margin-top:-10px}.rhex{--rw:30px;--rh:52px}.rhex::before{background:linear-gradient(180deg,var(--g),#1b2333 90%)}
 .ring .slot[aria-pressed="true"] .hex::before{filter:brightness(1.3)}
-#creditsView{max-width:1000px;margin-top:14px}.crpanel p{line-height:1.55}.crgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}.crc{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:inherit;text-decoration:none}.crc:hover{border-color:var(--water)}.crc b{font:700 1.05rem var(--display)}.crby{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-weight:600}.crby a{color:var(--water)}.crl{font-size:.8rem;color:var(--water);margin-top:auto}#hdrCred[aria-pressed=true]{border-color:var(--water);color:var(--water)}
+#creditsView{max-width:1000px;margin-top:14px}.crpanel p{line-height:1.55}.crgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}.crc{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:inherit;text-decoration:none}.crc:hover{border-color:var(--water)}.crc b{font:700 1.05rem var(--display)}.crby{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-weight:600}.crby a{color:var(--water)}.crl{font-size:.8rem;color:var(--water);margin-top:auto}#hdrSet[aria-pressed=true]{border-color:var(--water);color:var(--water)}
 .stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.stc{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);display:flex;flex-direction:column;gap:2px}.stc b{font-size:1.05rem}.stset{display:flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted)}.stset img{width:18px;height:18px}.stq{font-size:.72rem;font-weight:700;align-self:flex-start;border-radius:5px;padding:1px 6px;background:var(--sunk)}.stq.q5{color:#e0a020}.stq.q4{color:#b070e0}.stq.q3{color:#4a90e2}.stn{font-weight:700}
 .stplan{font-size:.82rem;color:var(--water);margin-top:2px}.stplan.done{color:var(--good)}.spidea{border:1px dashed var(--water);border-radius:10px;padding:8px 10px;margin:8px 0}.spidea b{display:block;margin-bottom:4px}
 .ozchoose{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:10px}.ozchoose h4{margin:0 0 8px}
@@ -347,15 +347,16 @@ footer a{color:inherit}
 .twin{display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--accent)}.twinl{display:flex;align-items:center;gap:5px;color:var(--fg)}.twinl .lnk{color:var(--accent)}
 header h1{display:flex;align-items:center;gap:6px}.hlogo{width:56px;height:56px;flex:none;margin:-6px 0 -6px -6px}@media (max-width:560px){.hlogo{width:42px;height:42px;margin:-4px 0 -4px -4px}}
 #sortDir{white-space:nowrap}
+#setView .panel{position:static;max-height:none;border-radius:12px;box-shadow:none;padding:14px;z-index:auto}#setView{max-width:1000px;margin-top:14px}.setsec{margin:0 0 12px}.setsec h3{margin:0 0 8px;font-family:var(--display)}.setdu{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}.duch{margin:0 0 8px;padding-left:20px}.duch li{margin:2px 0}.rmtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
 </style>
 <div class="wrap">
 <header>
   <h1><svg class="hlogo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="5 6 200 200"><defs><linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EA0FF"/><stop offset="1" stop-color="#1B4FB0"/></linearGradient><linearGradient id="mbgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C870"/><stop offset="1" stop-color="#B7822A"/></linearGradient></defs><g transform="translate(20,10)"><path d="M20 95 L150 95 L140 180 L30 180 Z" fill="url(#mbg)"/><path d="M12 85 L158 85 L150 100 L20 100 Z" fill="#1B4FB0"/><polygon points="85.0,52.0 98.0,32.0 85.0,12.0 72.0,32.0" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="90.2,55.0 114.0,56.3 124.8,35.0 101.0,33.7" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="90.2,61.0 101.0,82.3 124.8,81.0 114.0,59.7" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="85.0,64.0 72.0,84.0 85.0,104.0 98.0,84.0" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="79.8,61.0 56.0,59.7 45.2,81.0 69.0,82.3" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="79.8,55.0 69.0,33.7 45.2,35.0 56.0,56.3" fill="url(#mbgg)" stroke="none" stroke-width="0" stroke-linejoin="round"/><circle cx="85" cy="58" r="6" fill="#1B4FB0"/></g></svg>Monster Box</h1>
   <p id="acctLine"></p>
-  <span class="hdrbtns"><button class="btn" id="hdrCred">Credits</button><button class="btn bell" id="hdrHelp" aria-label="Take the tour" title="Take the tour"><b style="font-size:1.05rem">?</b></button><button class="btn bell" id="hdrBell" aria-label="Alerts" title="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="bellDot" hidden></i></button><button class="btn" id="hdrLoad">Load new export</button></span>
+  <span class="hdrbtns"><button class="btn bell" id="hdrSet" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn bell" id="hdrHelp" aria-label="Take the tour" title="Take the tour"><b style="font-size:1.05rem">?</b></button><button class="btn bell" id="hdrBell" aria-label="Alerts" title="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="bellDot" hidden></i></button><button class="btn" id="hdrLoad">Load new export</button></span>
 </header>
 <div class="navband"><div class="views" role="tablist" aria-label="View"><button role="tab" data-view="box">Monsters</button><button role="tab" data-view="teams">Teams</button><button role="tab" data-view="runes">Runes</button><button role="tab" data-view="opt">Optimizer</button><button role="tab" data-view="road">Roadmap</button></div></div>
-<div id="logView" hidden></div><div id="creditsView" hidden></div>
+<div id="logView" hidden></div><div id="creditsView" hidden></div><div id="setView" hidden></div>
 <div class="layout">
 <div class="left">
   <div id="teamsView" hidden></div>
@@ -740,7 +741,7 @@ function navKey(){return view==='runes'?(rtab==='builder'?'opt':rtab==='roadmap'
 function navSync(){if(rtab==='overview'||rtab==='db')RLAST=rtab;try{localStorage.setItem('box-rtab',rtab);localStorage.setItem('box-rlast',RLAST)}catch(e){}const k=navKey();document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===k))}
 function setView(v){if(v==='opt'){rtab='builder';v='runes'}else if(v==='road'){rtab='roadmap';v='runes'}else if(v==='runesTab'){if(rtab==='builder'||rtab==='roadmap')rtab=RLAST;v='runes'}view=v;try{localStorage.setItem('box-view',v)}catch(e){}
   navSync();
-  $('boxView').hidden=v!=='box';$('boxControls').hidden=v!=='box';$('panel').hidden=v!=='box'||!sel;document.querySelector('.layout').classList.toggle('boxmode',v==='box');$('teamsView').hidden=v!=='teams';$('teamMons').hidden=v!=='teams';$('runesView').hidden=v!=='runes';$('runeList').hidden=v!=='runes';$('logView').hidden=v!=='log';$('creditsView').hidden=v!=='credits';document.querySelector('.layout').hidden=v==='log'||v==='credits';const cb=$('hdrCred');if(cb)cb.setAttribute('aria-pressed',v==='credits');if(v==='credits')renderCredits();const bl=$('hdrBell');if(bl)bl.setAttribute('aria-pressed',v==='log');if(v==='log')renderLog();if(v==='teams')renderTeams();if(v==='runes')renderRunes();}
+  $('boxView').hidden=v!=='box';$('boxControls').hidden=v!=='box';$('panel').hidden=v!=='box'||!sel;document.querySelector('.layout').classList.toggle('boxmode',v==='box');$('teamsView').hidden=v!=='teams';$('teamMons').hidden=v!=='teams';$('runesView').hidden=v!=='runes';$('runeList').hidden=v!=='runes';$('logView').hidden=v!=='log';$('creditsView').hidden=v!=='credits';$('setView').hidden=v!=='settings';document.querySelector('.layout').hidden=v==='log'||v==='credits'||v==='settings';const cb=$('hdrSet');if(cb)cb.setAttribute('aria-pressed',v==='settings'||v==='credits');if(v==='credits')renderCredits();if(v==='settings')renderSettings();const bl=$('hdrBell');if(bl)bl.setAttribute('aria-pressed',v==='log');if(v==='log')renderLog();if(v==='teams')renderTeams();if(v==='runes')renderRunes();}
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>setView(b.dataset.view==='runes'?'runesTab':b.dataset.view));
 // Compact snapshot of a SWEX export (runes, monsters, saved teams, crafting items).
 function rsnapBuild(E,nameOf){
@@ -859,12 +860,9 @@ let LASTA=null;
 function renderRunes(){navSync();const A=analyze();LASTA=A;const cur=HIST[HIST.length-1],base=HIST.length>1?HIST[HIST.length-2]:null;
   const RMIDS=new Set();RMS.forEach(rm=>rm.members.forEach(mb=>Object.values(mb.runes||{}).forEach(id=>RMIDS.add(id))));const items=A?A.items.filter(it=>rfilter!=='road'||RMIDS.has(it.r[0])):[];
   const cnt=s=>items.filter(i=>i.status===s).length;
-  $('runesView').innerHTML=`<div class="panel rload"><div class="rlrowtop"><div>${accounts().length>1?`<select id="acct" class="dq" style="min-width:0;flex:none;margin-right:8px">${accounts().map(a=>`<option value="${a.wiz}"${a.wiz===ACTIVE?' selected':''}>${esc(a.wname||('Account '+a.wiz))}</option>`).join('')}</select>`:`<b>${esc(cur.wname||'')}</b>${cur.wname?' · ':''}`}<b>Baseline:</b> ${base?fmtTs(base.ts):'none yet'} &nbsp;·&nbsp; <b>Current:</b> ${fmtTs(cur.ts)} <span class="note">(${HIST.length} record${HIST.length>1?'s':''})</span></div>
-     <div class="rbtns"><button class="btn primary" id="rlLatest">Load latest export</button><button class="btn" id="rlFolder">Choose folder</button><button class="btn" id="rlFile">Load a file</button></div></div>${rtab==='roadmap'?`<div class="rbtns rmbtns"><button class="btn" id="rmPrompt">Get the Claude prompt</button><button class="btn" id="rmImp">Import roadmap</button><button class="btn primary" id="rmNew">New roadmap</button></div>`:''}
-     ${rmsg?`<p class="note" style="margin:8px 0 0;color:var(--fg)">${esc(rmsg)}</p>`:''}
-     <p class="note" style="margin:6px 0 0">Each new export becomes the current record and the one before it becomes the baseline. Everything is remembered in this browser.</p></div>
+  $('runesView').innerHTML=`${rtab==='roadmap'||rmsg?`<div class="rmtop">${rtab==='roadmap'?`<div class="rbtns rmbtns"><button class="btn" id="rmImp">Import roadmap</button><button class="btn primary" id="rmNew">New roadmap</button></div>`:''}${rmsg?`<p class="note" style="margin:0;color:var(--fg)">${esc(rmsg)}</p>`:''}</div>`:''}
    ${rtab==='builder'||rtab==='roadmap'?'':`<div class="ptabs" role="tablist" style="max-width:420px;margin-top:8px"><button role="tab" data-r="overview" aria-selected="${rtab==='overview'}">Overview</button><button role="tab" data-r="db" aria-selected="${rtab==='db'}">Database</button></div>`}
-   ${rtab==='builder'?bldHTML():rtab==='db'?dbHTML():rtab==='overview'?overview():myRoadmaps()+(!A?`<h2 class="rsec">Leveled runes</h2><div class="panel" style="margin-top:8px"><h3 style="margin:0 0 6px;font-family:var(--display)">No progression yet</h3><p class="note">The baseline is your export from ${fmtTs(cur.ts)}. Power up runes in the game, export again, then press <b>Load latest export</b>. Every rune that gained levels shows up here with its new rolls.</p>
+   ${rtab==='builder'?bldHTML():rtab==='db'?dbHTML():rtab==='overview'?overview():myRoadmaps()+(!A?`<h2 class="rsec">Leveled runes</h2><div class="panel" style="margin-top:8px"><h3 style="margin:0 0 6px;font-family:var(--display)">No progression yet</h3><p class="note">The baseline is your export from ${fmtTs(cur.ts)}. Power up runes in the game, export again, then press <b>Load new export</b> at the top. Every rune that gained levels shows up here with its new rolls.</p>
        ${isHome()?``:''}</div>`
    :`<h2 class="rsec">Leveled runes</h2><div class="rmhead"><span class="note">${items.length} rune${items.length===1?'':'s'} changed · <b style="color:var(--low)">${cnt('bad')} off track</b> · <b style="color:var(--mid)">${cnt('mixed')} mixed</b> · <b style="color:var(--good)">${cnt('good')} on track</b></span>
        <span class="seg"><button data-f="all" aria-pressed="${rfilter==='all'}">All leveled</button><button data-f="road" aria-pressed="${rfilter==='road'}">Roadmap runes only</button><button data-f="new" aria-pressed="${rfilter==='new'}">New runes</button></span></div>
@@ -872,7 +870,6 @@ function renderRunes(){navSync();const A=analyze();LASTA=A;const cur=HIST[HIST.l
   $('runesView').querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{rtab=b.dataset.r;try{localStorage.setItem('box-rtab',rtab)}catch(e){}renderRunes()});
   $('runesView').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{rfilter=b.dataset.f;try{localStorage.setItem('box-rfilter',rfilter)}catch(e){}renderRunes()});
   const ac=$('acct');if(ac)ac.onchange=async()=>{try{await BIDB.set('active',+ac.value)}catch(e){}location.reload()};
-  $('rlLatest').onclick=()=>{rmsg='';loadLatest()};$('rlFolder').onclick=()=>{rmsg='';pickFolder()};$('rlFile').onclick=()=>{rmsg='';loadFile()};
   // right column list
   if(rtab==='db'){dbBind();return}
   if(rtab==='builder'){bldBind();return}
@@ -1144,7 +1141,7 @@ function rmBind(){const v=$('runesView');lgBind();rmImpBind();v.querySelectorAll
   v.querySelectorAll('[data-tune]').forEach(b=>b.onclick=()=>{const eb=v.querySelector(`[data-edit="${b.dataset.tune}"]`);if(!eb)return;b.textContent='Tuning…';b.disabled=true;setTimeout(()=>{eb.click();ozTune();renderRunes()},30)})}
 const myRMS=()=>RMS;
 function myRoadmaps(){return `<div class="rmhead" style="margin-top:14px"><h2 class="rsec" style="margin:0">My roadmaps</h2></div>
-  ${RMS.length?`<div class="rmbiggrid">${RMS.slice().sort((a,b)=>b.updated-a.updated).map(rmCard).join('')}</div>`:'<div class="panel"><p class="note" style="margin:0">No roadmaps yet. Press <b>New roadmap</b> to run the optimizer for monsters or teams, or plan one with Claude: press <b>Get the Claude prompt</b>, then load the file Claude gives you with <b>Import roadmap</b>.</p></div>'}`}
+  ${RMS.length?`<div class="rmbiggrid">${RMS.slice().sort((a,b)=>b.updated-a.updated).map(rmCard).join('')}</div>`:'<div class="panel"><p class="note" style="margin:0">No roadmaps yet. Press <b>New roadmap</b> to run the optimizer for monsters or teams, or plan one with Claude: press <b>Get the Claude prompt</b> in Settings, then load the file Claude gives you with <b>Import roadmap</b>.</p></div>'}`}
 
 /* ===== Team builder: rename, edit, create, delete ===== */
 const TGROUPS=['Farming','Raid','Siege','Guild War','Arena','Other'];
@@ -1290,7 +1287,7 @@ const mainId=v=>{if(v==null||v==='')return 0;if(typeof v==='number')return RST[v
 const setIdOf=v=>{if(!v)return 0;if(typeof v==='number')return RSETS[v]?v:0;return SETBYNAME[String(v).toLowerCase().trim()]||0};
 async function rmImport(file){let J;try{J=JSON.parse(await file.text())}catch(e){boxMsg('Not a roadmap file','<p>That file isn\'t readable as a roadmap file.</p>');return}
   if(J&&J.unit_list&&J.runes){boxMsg('That\'s a game export','<p>That file is your game export, not a roadmap. Load it with <b>Load new export</b> at the top right.</p>');return}
-  if(!J||J.format!=='monster-box-roadmap'||!Array.isArray(J.roadmaps)){boxMsg('Not a roadmap file','<p>That file isn\'t a Monster Box roadmap file. Roadmap files come from the Claude prompt (Runes → Roadmap → <b>Get the Claude prompt</b>).</p>');return}
+  if(!J||J.format!=='monster-box-roadmap'||!Array.isArray(J.roadmaps)){boxMsg('Not a roadmap file','<p>That file isn\'t a Monster Box roadmap file. Roadmap files come from the Claude prompt (Settings → <b>Get the Claude prompt</b>).</p>');return}
   const cur=cur_();if(+J.wizard_id!==+cur.wiz){boxMsg('Wrong account',`<p>This roadmap was made for <b>${esc(J.wizard_name||'another account')}</b>, but the box has <b>${esc(cur.wname||'a different account')}</b> loaded. A roadmap only works with the account it was planned for, so it wasn't imported.</p><p class="note">If you have both accounts, switch to the right one and import it again.</p>`);return}
   const R=new Map(cur.runes.map(r=>[r[0],r]));const used=new Set();const PEND=[];const warn=[];let n=0,filled=0;const added=[];
   J.roadmaps.forEach((rj,ri)=>{const members=[];(rj.members||[]).forEach(m=>{const u=unitById(+m.unit_id);const label=m.monster||('monster '+m.unit_id);if(!u){warn.push(`${label}: not in your export, skipped.`);return}
@@ -1320,6 +1317,7 @@ const TOUR=[
   {sel:'.views button[data-view=opt]',t:'Optimizer',d:'Pick monsters or teams, set the stats you want, and it picks runes from your inventory. The result is saved as a roadmap. Click Optimizer.'},
   {sel:'.views button[data-view=road]',t:'Roadmap',d:'Your saved plans, one section per team. Each export after this shows whether the runes you power up are on track. You can also import a plan made with Claude here. Click Roadmap.'},
   {sel:'#hdrBell',t:'Alerts',d:'A red dot here means something new: a fresh rune that beats one in your roadmap, or a new 4★+ monster. Click the bell.'},
+  {sel:'#hdrSet',t:'Settings',d:'The gear holds your exports, monster data updates (with a Check for updates button), the Claude roadmap prompt and Credits. Click the gear.'},
   {sel:'#hdrLoad',t:'Load new export',d:'After you play, export again with Summoners War Exporter and load the file here. Your last export becomes the baseline so progress can be tracked.',next:true},
   {sel:'#hdrHelp',t:'That\'s it',d:'Click this ? any time to see the tour again.',next:true,last:true}];
 let TI=-1,TRAF=0,TLIS=null,TVIEW=null;
@@ -1556,6 +1554,7 @@ function newRunesHTML(){if(HIST.length<2)return '<p class="note">Load a second e
 
 /* ===== Credits ===== */
 const CREDITS=[
+ ['Summoners War official news (Com2uS)','https://summonerswar.com/en/skyarena/news/list','The official update and balance notices. When Com2uS changes a monster, the monster data update follows the notice, and the update links back to it.'],
  ['summonerswarskyarena.info','https://summonerswarskyarena.info/','Every monster\'s builds, skills and skill icons, base stats, leader skills and pictures. All 1,025 monster pages, read one after another.'],
  ['SW-Database','https://www.sw-database.com/','The content ratings on every monster card (Giant\'s, Dragon\'s, raid, Guild War and the rest), plus the R5 raid benchmarks.'],
  ['Rosa Midman','https://rosa-midman.com/game-data/summoners-war-rta','RTA pick, win and ban rates, and which Siege defenses are trending.'],
@@ -1657,23 +1656,63 @@ function runeScore(m){if(m._rs!=null)return m._rs;if(!m.uid)return 0;let s=0;
   return m._rs=s}
 
 /* ===== Monster data updates: checked builds published to the MonsterBox GitHub repo =====
-   latest.json  = {format:"monster-box-data", version:"YYYY-MM-DD[.n]", file:"...json", summary:"..."}
+   latest.json  = {format:"monster-box-data", version:"YYYY-MM-DD[.n]", file:"...json", summary:"...",
+                   notice:{title,url,date}?   (the official Com2uS notice the update follows)
+                   changes:["Hellhound: base SPD 114 → 115", ...]?   (short list of what it changes)}
    update file  = {format, version, summary, names:{gameId:name}, remove:["Name|Element"], mons:[...], micons:{key:dataURI}, sicons:{key:dataURI}}
    The update is stored in this browser and applied on top of the data that shipped with the app. */
 const DU_BASE='https://raw.githubusercontent.com/jmppts-cyber/MonsterBox/main/app/data-updates/';
-async function duCheck(){try{const r=await fetch(DU_BASE+'latest.json',{cache:'no-store'});if(!r.ok)return;const m=await r.json();
-  if(!m||m.format!=='monster-box-data'||!m.version||!m.file||String(m.version)<=String(D.built))return;
-  if(LOG.some(x=>x.kind==='data'&&x.ver===m.version))return;
-  LOG.unshift({id:'d'+String(m.version).replace(/\W/g,''),kind:'data',ts:Date.now(),read:false,star:false,title:`Monster data update available (${m.version})`,ver:String(m.version),file:String(m.file),summary:String(m.summary||'')});
-  await lgSave();if(view==='log')renderLog()}catch(e){}}
-function duBody(x){const done=String(D.built)>=x.ver;return `<p style="margin:0 0 8px">${esc(x.summary||'New and updated monster data.')}</p>
-  <p class="note" style="margin:0 0 10px">Built and checked by YGIAGAM studios from the same sites listed on the Credits page. Installs into this browser; your exports, teams and roadmaps aren't touched.</p>
-  ${done?'<span class="note">Installed ✓</span>':`<button class="btn primary sm" data-dinst="${esc(x.ver)}">Install update</button>`}`}
+let DU_LAST=null,DU_ERR='',DU_BUSY=false,DU_AT=0;
+const duNew=m=>!!(m&&m.version&&m.file&&String(m.version)>String(D.built));
+const duURL=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
+function duEntry(m){const n=m.notice&&typeof m.notice==='object'?{title:String(m.notice.title||''),url:duURL(m.notice.url),date:String(m.notice.date||'')}:null;
+  return {id:'d'+String(m.version).replace(/\W/g,''),kind:'data',ts:Math.floor(Date.now()/1000),read:false,star:false,
+    title:n&&n.title?`${n.title}: monster data update`:`Monster data update available (${m.version})`,
+    ver:String(m.version),file:String(m.file),summary:String(m.summary||''),notice:n,changes:Array.isArray(m.changes)?m.changes.slice(0,60).map(String):[]}}
+async function duCheck(){DU_BUSY=true;DU_ERR='';if(view==='settings')renderSettings();
+  try{const r=await fetch(DU_BASE+'latest.json',{cache:'no-store'});if(!r.ok)throw 0;const m=await r.json();if(!m||m.format!=='monster-box-data')throw 0;
+    DU_LAST=m;DU_AT=Math.floor(Date.now()/1000);
+    if(duNew(m)&&!LOG.some(x=>x.kind==='data'&&x.ver===String(m.version))){LOG.unshift(duEntry(m));await lgSave()}}
+  catch(e){DU_ERR='Could not reach the update server. Check your internet connection and try again.'}
+  DU_BUSY=false;if(view==='log')renderLog();if(view==='settings')renderSettings()}
+function duBrief(x){const ch=x.changes||[];const n=x.notice;
+  return `<p style="margin:0 0 8px">${esc(x.summary||'New and updated monster data.')}</p>
+  ${ch.length?`<p style="margin:0 0 4px"><b>What it changes</b></p><ul class="duch">${ch.slice(0,12).map(c=>`<li>${esc(c)}</li>`).join('')}${ch.length>12?`<li class="note">and ${ch.length-12} more</li>`:''}</ul>`:''}
+  ${n&&n.url?`<p style="margin:0 0 8px"><a href="${esc(n.url)}" target="_blank" rel="noopener">Read the official notice${n.date?' ('+esc(n.date)+')':''} ↗</a></p>`:''}`}
+function duBody(x){const done=String(D.built)>=x.ver;return `${duBrief(x)}
+  <p class="note" style="margin:0 0 10px">Built and checked by YGIAGAM studios from Com2uS's official notices and the sites listed on the Credits page. Installs into this browser; your exports, teams and roadmaps aren't touched.</p>
+  ${done?'<span class="note">Installed ✓</span>':`<button class="btn primary sm" data-dinst="${esc(x.ver)}">Install now</button>`}`}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-dinst]');if(!b)return;const x=LOG.find(l=>l.kind==='data'&&l.ver===b.dataset.dinst);if(!x)return;
   b.disabled=true;b.textContent='Downloading…';
   try{const r=await fetch(DU_BASE+encodeURIComponent(x.file),{cache:'no-store'});if(!r.ok)throw 0;const P=await r.json();if(!P||P.format!=='monster-box-data'||String(P.version)!==x.ver)throw 0;
     await BIDB.set('dataPatch',P);x.read=true;await lgSave();b.textContent='Installed. Reloading…';setTimeout(()=>location.reload(),600)}
   catch(err){b.disabled=false;b.textContent='Download failed. Try again'}});
+
+/* ===== Settings: exports, updates, the Claude prompt, credits ===== */
+function setExportsHTML(){const cur=HIST[HIST.length-1],base=HIST.length>1?HIST[HIST.length-2]:null;const ac=accounts();
+  return `<section class="panel setsec"><h3>Exports</h3>
+   <div class="rlrowtop"><div>${ac.length>1?`<select id="acct" class="dq" style="min-width:0;flex:none;margin-right:8px">${ac.map(a=>`<option value="${a.wiz}"${a.wiz===ACTIVE?' selected':''}>${esc(a.wname||('Account '+a.wiz))}</option>`).join('')}</select>`:`<b>${esc(cur.wname||'')}</b>${cur.wname?' · ':''}`}<b>Baseline:</b> ${base?fmtTs(base.ts):'none yet'} &nbsp;·&nbsp; <b>Current:</b> ${fmtTs(cur.ts)} <span class="note">(${HIST.length} record${HIST.length>1?'s':''})</span></div>
+   <div class="rbtns"><button class="btn primary" id="rlLatest">Load latest export</button><button class="btn" id="rlFolder">Choose folder</button><button class="btn" id="rlFile">Load a file</button></div></div>
+   ${rmsg?`<p class="note" style="margin:8px 0 0;color:var(--fg)">${esc(rmsg)}</p>`:''}
+   <p class="note" style="margin:6px 0 0">Each new export becomes the current record and the one before it becomes the baseline. Everything is remembered in this browser.</p></section>`}
+function setUpdatesHTML(){const x=LOG.find(l=>l.kind==='data'&&String(l.ver)>String(D.built));
+  const st=DU_BUSY?'Checking…':DU_ERR?esc(DU_ERR):x?`<b>An update is waiting.</b>`:DU_AT?`You're up to date. Last checked ${fmtTs(DU_AT)}.`:'Not checked yet.';
+  return `<section class="panel setsec"><h3>Monster data updates</h3>
+   <p style="margin:0 0 6px">Monster data in this box: <b>${esc(String(D.built||''))}</b></p>
+   <p class="note" style="margin:0 0 10px">When Com2uS posts a balance notice or new monsters come out, a checked update is published. Monster Box checks for one each time it opens.</p>
+   <p style="margin:0 0 10px" aria-live="polite">${st}</p>
+   ${x?`<div class="setdu"><p style="margin:0 0 6px"><b>${esc(x.title)}</b></p>${duBrief(x)}</div>`:''}
+   <div class="rbtns" style="justify-content:flex-start"><button class="btn" id="setChk"${DU_BUSY?' disabled':''}>Check for updates</button>${x?`<button class="btn primary" data-dinst="${esc(x.ver)}">Install update</button>`:''}</div></section>`}
+function renderSettings(){const v=$('setView');if(!v)return;
+  v.innerHTML=`<h2 class="rsec" style="margin:0 0 10px">Settings</h2>${setExportsHTML()}${setUpdatesHTML()}
+   <section class="panel setsec"><h3>Plan a roadmap with Claude</h3><p class="note" style="margin:0 0 10px">Copy the prompt into a chat with Claude, attach your export, and talk it through. Claude gives you a roadmap file to bring back with Roadmap → Import roadmap.</p>
+    <div class="rbtns" style="justify-content:flex-start"><button class="btn" id="setPrompt">Get the Claude prompt</button></div></section>
+   <section class="panel setsec"><h3>Credits</h3><p class="note" style="margin:0 0 10px">The sites and people Monster Box's data comes from.</p>
+    <div class="rbtns" style="justify-content:flex-start"><button class="btn" id="setCred">Open Credits</button></div></section>`;
+  const ac=$('acct');if(ac)ac.onchange=async()=>{try{await BIDB.set('active',+ac.value)}catch(e){}location.reload()};
+  $('rlLatest').onclick=()=>{rmsg='';loadLatest()};$('rlFolder').onclick=()=>{rmsg='';pickFolder()};$('rlFile').onclick=()=>{rmsg='';loadFile()};
+  $('setChk').onclick=()=>duCheck();$('setPrompt').onclick=showPrompt;$('setCred').onclick=()=>setView('credits')}
+{const _rr=renderRunes;renderRunes=function(){const r=_rr.apply(this,arguments);if(view==='settings')renderSettings();return r}}
 
 
 function curPlan(m){const u=unitById(m.uid);if(!u)return null;const R=cur_().runes.filter(r=>r[11]===m.uid).sort((a,b)=>a[2]-b[2]);const runes=[1,2,3,4,5,6].map(s=>R.find(r=>r[2]===s)||null);const b=baseOf(u);const t=totals(b,runes.filter(Boolean),false);
@@ -1684,7 +1723,7 @@ function initHeader(){const s=cur_();const accts=accounts();$('acctLine').innerH
   const dd=$('dataDate');if(dd)dd.textContent='Monster data collected '+(D.built||'')+'.'}
 
 teamsToTD(__BOOT.teams).forEach(g=>TD.push(g));ALLT=TD.flatMap(g=>g.teams.map(t=>Object.assign({group:g.group},t)));refreshPlan();initHeader();
-buildFilters();render();setView(view);logInit().then(()=>{if(view==='log')renderLog()});$('hdrHelp').onclick=()=>tourStart();$('hdrCred').onclick=()=>{if(view==='credits')setView(prevView||'box');else{prevView=view;setView('credits')}};tourMaybe();
+buildFilters();render();setView(view);logInit().then(()=>{if(view==='log')renderLog()});$('hdrHelp').onclick=()=>tourStart();$('hdrSet').onclick=()=>{if(view==='settings'||view==='credits')setView(prevView||'box');else{prevView=view;setView('settings')}};tourMaybe();
 </script>
 
 </body></html>

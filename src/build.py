@@ -291,8 +291,26 @@ s=s.replace('/*__MATCH__*/',open(B2+'match.js').read().replace("if(typeof module
 s=s.replace('/*__RSNAP__*/',open(B2+'rsnap.js').read().replace("if(typeof module!=='undefined')module.exports=rsnapBuild;",''))
 s=s.replace('/*__BOOT__*/',open(B2+'boot.js').read())
 s=s.replace('/*__RSNAP__*/','')
-s=s.replace('/*__RUNESJS__*/',rv).replace('/*__OPTJS__*/',open(B2+'optimizer.js').read()).replace('/*__TEAMSJS__*/',open(B2+'teams-edit.js').read()+'\n'+open(B2+'log.js').read()+'\nconst RMPROMPT='+json.dumps(open(B2+'roadmap-prompt.txt').read()).replace('</','<\\/')+';\n'+open(B2+'rmimport.js').read()+'\n'+open(B2+'tour.js').read()+'\n'+open(B2+'speed.js').read()+'\n'+open(B2+'stones.js').read()+'\n'+open(B2+'credits.js').read()+'\n'+open(B2+'teamgrid.js').read()+'\n'+open(B2+'unknown.js').read()+'\n'+open(B2+'monsgrid.js').read()+'\n'+open(B2+'dataupd.js').read()).replace('/*__EXTRA__*/',extra)
+s=s.replace('/*__RUNESJS__*/',rv).replace('/*__OPTJS__*/',open(B2+'optimizer.js').read()).replace('/*__TEAMSJS__*/',open(B2+'teams-edit.js').read()+'\n'+open(B2+'log.js').read()+'\nconst RMPROMPT='+json.dumps(open(B2+'roadmap-prompt.txt').read()).replace('</','<\\/')+';\n'+open(B2+'rmimport.js').read()+'\n'+open(B2+'tour.js').read()+'\n'+open(B2+'speed.js').read()+'\n'+open(B2+'stones.js').read()+'\n'+open(B2+'credits.js').read()+'\n'+open(B2+'teamgrid.js').read()+'\n'+open(B2+'unknown.js').read()+'\n'+open(B2+'monsgrid.js').read()+'\n'+open(B2+'dataupd.js').read()+'\n'+open(B2+'settings.js').read()).replace('/*__EXTRA__*/',extra)
 assert '__DATA__' not in s and '__PLAN__' not in s
+# ---------- settings page (settings.js) ----------
+GEAR='<button class="btn bell" id="hdrSet" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>'
+s=rep(s,'<button class="btn" id="hdrCred">Credits</button>',GEAR)
+s=rep(s,'#hdrCred[aria-pressed=true]','#hdrSet[aria-pressed=true]')
+s=rep(s,"$('hdrCred').onclick=()=>{if(view==='credits')setView(prevView||'box');else{prevView=view;setView('credits')}};","$('hdrSet').onclick=()=>{if(view==='settings'||view==='credits')setView(prevView||'box');else{prevView=view;setView('settings')}};")
+s=rep(s,"$('creditsView').hidden=v!=='credits';document.querySelector('.layout').hidden=v==='log'||v==='credits';const cb=$('hdrCred');if(cb)cb.setAttribute('aria-pressed',v==='credits');if(v==='credits')renderCredits();",
+ "$('creditsView').hidden=v!=='credits';$('setView').hidden=v!=='settings';document.querySelector('.layout').hidden=v==='log'||v==='credits'||v==='settings';const cb=$('hdrSet');if(cb)cb.setAttribute('aria-pressed',v==='settings'||v==='credits');if(v==='credits')renderCredits();if(v==='settings')renderSettings();")
+s=rep(s,'<div id="creditsView" hidden></div>','<div id="creditsView" hidden></div><div id="setView" hidden></div>')
+s=rep(s,'#creditsView:not([hidden]){flex:1;','#creditsView:not([hidden]),#setView:not([hidden]){flex:1;')
+s=s.replace('</style>','#setView .panel{position:static;max-height:none;border-radius:12px;box-shadow:none;padding:14px;z-index:auto}#setView{max-width:1000px;margin-top:14px}.setsec{margin:0 0 12px}.setsec h3{margin:0 0 8px;font-family:var(--display)}.setdu{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}.duch{margin:0 0 8px;padding-left:20px}.duch li{margin:2px 0}.rmtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}\n</style>',1)
+# the export panel moves out of the Runes / Optimizer / Roadmap pages into Settings
+import re as _re2
+_a=s.index("$('runesView').innerHTML=`<div class=\"panel rload\">");_e=s.index("Everything is remembered in this browser.</p></div>",_a)+len("Everything is remembered in this browser.</p></div>")
+s=s[:_a]+"$('runesView').innerHTML=`${rtab==='roadmap'||rmsg?`<div class=\"rmtop\">${rtab==='roadmap'?`<div class=\"rbtns rmbtns\"><button class=\"btn\" id=\"rmImp\">Import roadmap</button><button class=\"btn primary\" id=\"rmNew\">New roadmap</button></div>`:''}${rmsg?`<p class=\"note\" style=\"margin:0;color:var(--fg)\">${esc(rmsg)}</p>`:''}</div>`:''}"+s[_e:]
+assert s.count('class="panel rload"')==0
+s=rep(s,"  $('rlLatest').onclick=()=>{rmsg='';loadLatest()};$('rlFolder').onclick=()=>{rmsg='';pickFolder()};$('rlFile').onclick=()=>{rmsg='';loadFile()};\n  // right column list","  // right column list")
+s=rep(s,"export again, then press <b>Load latest export</b>.","export again, then press <b>Load new export</b> at the top.")
+s=rep(s,"(Runes → Roadmap → <b>Get the Claude prompt</b>)","(Settings → <b>Get the Claude prompt</b>)")
 # monster data updates: hooks into the final page
 s=rep(s,"const mbMatch=mbMatcher(D);","let mbMatch=mbMatcher(D);")
 s=rep(s,"async function boot(){let snaps=[],active;","async function boot(){await duLoad();let snaps=[],active;")

@@ -37,8 +37,7 @@ What's in it
 
 Planning a roadmap with Claude
 ------------------------------
-1. Open "Claude roadmap prompt.txt" (or use the Claude prompt button under
-   the export buttons).
+1. Open "Claude roadmap prompt.txt" (or Settings → Get the Claude prompt).
 2. Paste it into a new chat with Claude and attach your export .json file.
 3. Talk through your goals. Claude gives you a roadmap file at the end.
 4. In Monster Box, use Import roadmap and pick that file.
@@ -47,15 +46,17 @@ A roadmap file only loads into the account it was made for.
 Monster data updates
 --------------------
 When new monsters come out or the game rebalances skills, a checked data update
-is published. Monster Box looks for it when it opens and puts an alert in the
-bell with an Install button. Nothing about you or your account is sent.
+is published, following Com2uS's official notices. Monster Box looks for it
+when it opens and puts an alert in the bell with what it changes and an
+Install now button. Settings (the gear) also has Check for updates.
+Nothing about you or your account is sent.
 
 Notes
 -----
 - Everything stays in your browser on your computer. Nothing is uploaded.
   If you clear your browser data, load your export again.
-- Monster data (ratings, builds, skills, pictures) comes from
-  summonerswarskyarena.info, SW-Database, Rosa Midman and SWARFARM.
+- Monster data (ratings, builds, skills, pictures) comes from Com2uS's
+  official notices, summonerswarskyarena.info, SW-Database, Rosa Midman and SWARFARM.
   See Credits.
 - Artifacts aren't included in the rune math. Runes below +15 are counted
   with their +15 main stat.

@@ -23,7 +23,7 @@ The README inside the zip walks you through it.
   all your teams, and plans stones
 - **Roadmap**: one section per team, with each rune's progress
 - **Alerts**: new runes that beat your plan, stone suggestions, new monsters
-- **Monster data updates**: new monsters and balance changes arrive as a checked update the app offers in its alerts
+- **Monster data updates**: new monsters and balance changes (following Com2uS's official notices) arrive as a checked update the app offers in its alerts and Settings
 - **Plan with Claude**: a prompt you can use with Claude to build a roadmap file,
   then import it
 
@@ -44,8 +44,8 @@ python3 src/build.py
 
 ## Credits and license
 
-Monster ratings, builds, skills and pictures come from
-summonerswarskyarena.info, SW-Database and Rosa Midman. Thanks also to SWEX by
+Monster ratings, builds, skills and pictures come from Com2uS's official notices,
+summonerswarskyarena.info, SW-Database, Rosa Midman, SWARFARM and SW Forge. Thanks also to SWEX by
 Xzandro. The app's Credits page lists them all.
 
 The code is MIT licensed (see [LICENSE](LICENSE)). The license covers the

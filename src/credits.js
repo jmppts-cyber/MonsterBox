@@ -1,5 +1,6 @@
 /* ===== Credits ===== */
 const CREDITS=[
+ ['Summoners War official news (Com2uS)','https://summonerswar.com/en/skyarena/news/list','The official update and balance notices. When Com2uS changes a monster, the monster data update follows the notice, and the update links back to it.'],
  ['summonerswarskyarena.info','https://summonerswarskyarena.info/','Every monster\'s builds, skills and skill icons, base stats, leader skills and pictures. All 1,025 monster pages, read one after another.'],
  ['SW-Database','https://www.sw-database.com/','The content ratings on every monster card (Giant\'s, Dragon\'s, raid, Guild War and the rest), plus the R5 raid benchmarks.'],
  ['Rosa Midman','https://rosa-midman.com/game-data/summoners-war-rta','RTA pick, win and ban rates, and which Siege defenses are trending.'],

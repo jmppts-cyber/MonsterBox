@@ -7,6 +7,7 @@ const TOUR=[
   {sel:'.views button[data-view=opt]',t:'Optimizer',d:'Pick monsters or teams, set the stats you want, and it picks runes from your inventory. The result is saved as a roadmap. Click Optimizer.'},
   {sel:'.views button[data-view=road]',t:'Roadmap',d:'Your saved plans, one section per team. Each export after this shows whether the runes you power up are on track. You can also import a plan made with Claude here. Click Roadmap.'},
   {sel:'#hdrBell',t:'Alerts',d:'A red dot here means something new: a fresh rune that beats one in your roadmap, or a new 4★+ monster. Click the bell.'},
+  {sel:'#hdrSet',t:'Settings',d:'The gear holds your exports, monster data updates (with a Check for updates button), the Claude roadmap prompt and Credits. Click the gear.'},
   {sel:'#hdrLoad',t:'Load new export',d:'After you play, export again with Summoners War Exporter and load the file here. Your last export becomes the baseline so progress can be tracked.',next:true},
   {sel:'#hdrHelp',t:'That\'s it',d:'Click this ? any time to see the tour again.',next:true,last:true}];
 let TI=-1,TRAF=0,TLIS=null,TVIEW=null;
