@@ -347,7 +347,7 @@ footer a{color:inherit}
 .twin{display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--accent)}.twinl{display:flex;align-items:center;gap:5px;color:var(--fg)}.twinl .lnk{color:var(--accent)}
 header h1{display:flex;align-items:center;gap:6px}.hlogo{width:56px;height:56px;flex:none;margin:-6px 0 -6px -6px}@media (max-width:560px){.hlogo{width:42px;height:42px;margin:-4px 0 -4px -4px}}
 #sortDir{white-space:nowrap}
-#setView .panel,#creditsView .panel{position:static;max-height:none;border-radius:12px;box-shadow:none;padding:14px;z-index:auto}#setView{max-width:1000px;margin-top:14px}.crhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.setsec{margin:0 0 12px}.setsec h3{margin:0 0 8px;font-family:var(--display)}.setdu{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}.duch{margin:0 0 8px;padding-left:20px}.duch li{margin:2px 0}.rmtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+#setView .panel,#creditsView .panel{position:static;max-height:none;border-radius:12px;box-shadow:none;padding:14px;z-index:auto}#setView{max-width:1000px;margin-top:14px}.wznav.wztop{margin:0 0 12px;padding:0 0 12px;border-top:0;border-bottom:1px solid var(--line)}.crhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.setsec{margin:0 0 12px}.setsec h3{margin:0 0 8px;font-family:var(--display)}.setdu{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}.duch{margin:0 0 8px;padding-left:20px}.duch li{margin:2px 0}.rmtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
 </style>
 <div class="wrap">
 <header>
@@ -795,6 +795,20 @@ async function loadLatest(h){h=h||await BIDB.get('dir');if(!h)return pickFolder(
 function loadFile(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(f)await ingest(await f.text(),f.name)};i.click()}
 function alertMsg(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.className='toast';document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,6000)}
 // ---- roadmap analysis ----
+function anItem(r,b,C){const w=wFor(r[0]);const rolls=Math.max(0,Math.min(4,Math.floor(Math.min(r[6],12)/3))-Math.min(4,Math.floor(Math.min(b[6],12)/3)));
+    const changes=r[9].map(s=>{const o=b[9].find(x=>x[0]===s[0]);const dv=(s[1]+(s[3]||0))-(o?o[1]+(o[3]||0):0);return {t:s[0],v:s[1]+(s[3]||0),dv,isNew:!o,gem:s[2],grind:s[3]||0}});
+    let q=0;changes.forEach(c=>{if(c.dv>0)q+=(w[c.t]||0)*c.dv/ROLLMAX[c.t]});const per=rolls?q/rolls:null;
+    let status=per==null?'info':per>=.75?'good':per>=.4?'mixed':'bad';
+    const tags=[];const p=RD.plan[r[0]];if(p)tags.push(['plan','Plan rune for '+p[0]]);
+    const cd=RD.cand[r[0]];let vs=null;if(cd){const other=C.get(cd[1]);const ws=RD.plan[cd[1]]?RD.plan[cd[1]][1]:w;const a=wscore(r,ws),o=other?wscore(other,ws):null;vs={mon:cd[0],ok:o!=null&&a>=o,a,o};tags.push(['cand','Candidate for '+cd[0]])}
+    if(RD.prom.includes(r[0]))tags.push(['prom','Promising rune']);
+    if(vs&&r[6]>=12)status=vs.ok?'good':'bad';
+    return {r,b,rolls,changes,per,status,tags,vs,w,todo:Math.max(0,4-Math.floor(Math.min(r[6],12)/3))}}
+const ANORD={bad:0,mixed:1,good:2,info:3,wait:4,done:5};
+function rmAllItems(){const cur=HIST[HIST.length-1];const C=new Map(cur.runes.map(r=>[r[0],r]));const seen=new Set();const out=[];
+  RMS.forEach(rm=>rm.members.forEach(mb=>Object.values(mb.runes||{}).forEach(id=>{if(seen.has(id))return;seen.add(id);const r=C.get(id);if(!r)return;const b=(mb.base&&mb.base[id])||r;
+    const it=anItem(r,b,C);it.planned=true;if(r[6]===b[6]&&JSON.stringify(r[9])===JSON.stringify(b[9])&&it.status==='info')it.status=r[6]>=15?'done':'wait';out.push(it)})));
+  return out.sort((a,b)=>ANORD[a.status]-ANORD[b.status]||b.rolls-a.rolls)}
 function analyze(){if(HIST.length<2)return null;const cur=HIST[HIST.length-1],base=HIST[HIST.length-2];
   const B=new Map(base.runes.map(r=>[r[0],r]));const C=new Map(cur.runes.map(r=>[r[0],r]));const items=[];
   for(const r of cur.runes){const b=B.get(r[0]);if(!b)continue;
@@ -843,28 +857,28 @@ function overview(){const cur=HIST[HIST.length-1];const R=cur.runes;const inPlan
    <section class="wide"><h4>Sell candidates · ${sell.length}</h4><p class="note">Below Legendary now and not used by any plan or watch list.</p><details><summary class="btn" style="display:inline-block;margin-top:6px">Show the list</summary><div class="rl">${sell.map(rl).join('')}</div></details></section>
    <section class="wide"><h4>Top 25 by efficiency</h4><div class="rl">${top.map(({r,e})=>rl(r).replace('</b>',`</b><span class="eff">${e[0].toFixed(1)}%${e[1]>e[0]+.05?` → ${e[1].toFixed(1)}% max`:''}</span>`)).join('')}</div></section></div>`}
 
-function rcard(it,i){const r=it.r,b=it.b;const st={good:['On track','var(--good)'],mixed:['Mixed','var(--mid)'],bad:['Off track','var(--low)'],info:['Changed','var(--muted)']}[it.status];
+function rcard(it,i){const r=it.r,b=it.b;const st={good:['On track','var(--good)'],mixed:['Mixed','var(--mid)'],bad:['Off track','var(--low)'],info:['Changed','var(--muted)'],wait:['Not powered up yet','var(--muted)'],done:['Already +15','var(--muted)']}[it.status];
   const tagH=it.tags.map(([k,l])=>`<span class="rtag ${k}">${esc(l)}</span>`).join('');
   const subsB=b[9].map(s=>`<div>${sv(s[0],s[1]+(s[3]||0))}</div>`).join('');
   const subsC=it.changes.map(c=>`<div>${sv(c.t,c.v)}${c.dv>0?` <em>+${c.dv}${c.isNew?' new':''}</em>`:''}${c.gem?' <span class="gem">◆</span>':''}</div>`).join('');
-  return `<article class="rmcard" id="rm${i}" style="--sc:${st[1]}"><header><img src="${RI[RSETS[r[1]]]||''}" alt=""><h3>${esc(RSETS[r[1]])} ${r[2]} <span class="note">${runeQ(r[4])}${r[3]>10?' · Ancient':''} · ${sv(r[7][0],r[7][1])}</span></h3><span class="note rmpc">Previous: +${b[6]} · Current: <b style="color:var(--fg)">+${r[6]}</b></span></header>
+  return `<article class="rmcard" id="rm${i}" style="--sc:${st[1]}"><header><img src="${RI[RSETS[r[1]]]||''}" alt=""><h3>${esc(RSETS[r[1]])} ${r[2]} <span class="note">${runeQ(r[4])}${r[3]>10?' · Ancient':''} · ${sv(r[7][0],r[7][1])}</span></h3><span class="note rmpc">${it.planned?'When planned':'Previous'}: +${b[6]} · Current: <b style="color:var(--fg)">+${r[6]}</b></span></header>
    <div class="note rmup">${it.rolls} substat upgrade${it.rolls===1?'':'s'}</div>
    <div class="rmcols rmwho"><div class="note">${/inventory|storage/i.test(r[10])?esc(r[10]):'Worn by <span data-mon="'+r[11]+'">'+esc(String(r[10]).replace(/\s*\(\d★\)$/,''))+'</span>'}</div><div class="note">${runeGoesTo(r[0],r[11]).replace(/^ · /,'')}</div></div>
    <div class="rmstrow"><span class="rstat">${st[0]}</span></div>
    ${tagH?`<div style="margin:6px 0">${tagH}</div>`:''}
-   <div class="rmcols"><div><h5>Baseline</h5>${b[8]?`<div class="inn">${sv(b[8][0],b[8][1])}</div>`:''}${subsB}</div><div><h5>Now</h5>${r[8]?`<div class="inn">${sv(r[8][0],r[8][1])}</div>`:''}${subsC}</div></div>
+   <div class="rmcols"><div><h5>${it.planned?'When planned':'Baseline'}</h5>${b[8]?`<div class="inn">${sv(b[8][0],b[8][1])}</div>`:''}${subsB}</div><div><h5>Now</h5>${r[8]?`<div class="inn">${sv(r[8][0],r[8][1])}</div>`:''}${subsC}</div></div>
    ${it.vs?`<p class="note" style="margin:6px 0 0">${it.vs.o==null?'The rune it was meant to replace is gone from the export.':r[6]<12?'Compared with the rune it would replace: still rolling.':it.vs.ok?`<b style="color:var(--good)">Beats the rune it would replace for ${esc(it.vs.mon)}.</b>`:`<b style="color:var(--low)">Falls short of the rune it would replace for ${esc(it.vs.mon)}.</b>`}</p>`:''}
    <ul class="adv">${advice(it).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`}
 
 let LASTA=null;
 function renderRunes(){navSync();const A=analyze();LASTA=A;const cur=HIST[HIST.length-1],base=HIST.length>1?HIST[HIST.length-2]:null;
-  const RMIDS=new Set();RMS.forEach(rm=>rm.members.forEach(mb=>Object.values(mb.runes||{}).forEach(id=>RMIDS.add(id))));const items=A?A.items.filter(it=>rfilter!=='road'||RMIDS.has(it.r[0])):[];
+  const RMIDS=new Set();RMS.forEach(rm=>rm.members.forEach(mb=>Object.values(mb.runes||{}).forEach(id=>RMIDS.add(id))));const items=rfilter==='road'?rmAllItems():A?A.items:[];
   const cnt=s=>items.filter(i=>i.status===s).length;
   $('runesView').innerHTML=`${rtab==='roadmap'||rmsg?`<div class="rmtop">${rtab==='roadmap'?`<div class="rbtns rmbtns"><button class="btn" id="rmImp">Import roadmap</button><button class="btn primary" id="rmNew">New roadmap</button></div>`:''}${rmsg?`<p class="note" style="margin:0;color:var(--fg)">${esc(rmsg)}</p>`:''}</div>`:''}
    ${rtab==='builder'||rtab==='roadmap'?'':`<div class="ptabs" role="tablist" style="max-width:420px;margin-top:8px"><button role="tab" data-r="overview" aria-selected="${rtab==='overview'}">Overview</button><button role="tab" data-r="db" aria-selected="${rtab==='db'}">Database</button></div>`}
-   ${rtab==='builder'?bldHTML():rtab==='db'?dbHTML():rtab==='overview'?overview():myRoadmaps()+(!A?`<h2 class="rsec">Leveled runes</h2><div class="panel" style="margin-top:8px"><h3 style="margin:0 0 6px;font-family:var(--display)">No progression yet</h3><p class="note">The baseline is your export from ${fmtTs(cur.ts)}. Power up runes in the game, export again, then press <b>Load new export</b> at the top. Every rune that gained levels shows up here with its new rolls.</p>
+   ${rtab==='builder'?bldHTML():rtab==='db'?dbHTML():rtab==='overview'?overview():myRoadmaps()+(!A&&rfilter!=='road'?`<h2 class="rsec">Leveled runes</h2><div class="panel" style="margin-top:8px"><h3 style="margin:0 0 6px;font-family:var(--display)">No progression yet</h3><p class="note">The baseline is your export from ${fmtTs(cur.ts)}. Power up runes in the game, export again, then press <b>Load new export</b> at the top. Every rune that gained levels shows up here with its new rolls.</p>
        ${isHome()?``:''}</div>`
-   :`<h2 class="rsec">Leveled runes</h2><div class="rmhead"><span class="note">${items.length} rune${items.length===1?'':'s'} changed · <b style="color:var(--low)">${cnt('bad')} off track</b> · <b style="color:var(--mid)">${cnt('mixed')} mixed</b> · <b style="color:var(--good)">${cnt('good')} on track</b></span>
+   :`<h2 class="rsec">Leveled runes</h2><div class="rmhead"><span class="note">${items.length} ${rfilter==='road'?'roadmap ':''}rune${items.length===1?'':'s'}${rfilter==='road'?'':' changed'} · <b style="color:var(--low)">${cnt('bad')} off track</b> · <b style="color:var(--mid)">${cnt('mixed')} mixed</b> · <b style="color:var(--good)">${cnt('good')} on track</b></span>
        <span class="seg"><button data-f="all" aria-pressed="${rfilter==='all'}">All leveled</button><button data-f="road" aria-pressed="${rfilter==='road'}">Roadmap runes only</button><button data-f="new" aria-pressed="${rfilter==='new'}">New runes</button></span></div>
      <div class="rmgrid">${rfilter==='new'?newRunesHTML():items.map(rcard).join('')||'<p class="note">Nothing here for this filter.</p>'}</div>`)}`;
   $('runesView').querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{rtab=b.dataset.r;try{localStorage.setItem('box-rtab',rtab)}catch(e){}renderRunes()});
@@ -874,8 +888,8 @@ function renderRunes(){navSync();const A=analyze();LASTA=A;const cur=HIST[HIST.l
   if(rtab==='db'){dbBind();return}
   if(rtab==='builder'){bldBind();return}
   rmBind();const nb=$('rmNew');if(nb)nb.onclick=()=>{rtab='builder';OZ=ozNew();renderRunes()};
-  $('runeList').innerHTML=(A&&rtab==='roadmap'?items.map((it,i)=>{const r=it.r;const c={good:'var(--good)',mixed:'var(--mid)',bad:'var(--low)',info:'var(--muted)'}[it.status];
-     return `<button class="card" data-i="${i}" style="--c:${c}"><span class="pic"><img src="${RI[RSETS[r[1]]]||''}" alt="" width="40" height="40" style="width:40px;height:40px"></span><span class="info"><span class="name">${esc(RSETS[r[1]])} ${r[2]}</span><span class="sub">+${it.b[6]} → +${r[6]} · ${sv(r[7][0],r[7][1])}</span><span class="own" style="color:${c}">${{good:'On track',mixed:'Mixed',bad:'Off track',info:'Changed'}[it.status]}</span></span></button>`}).join('')
+  $('runeList').innerHTML=((A||rfilter==='road')&&rtab==='roadmap'?items.map((it,i)=>{const r=it.r;const c={good:'var(--good)',mixed:'var(--mid)',bad:'var(--low)',info:'var(--muted)',wait:'var(--muted)',done:'var(--muted)'}[it.status];
+     return `<button class="card" data-i="${i}" style="--c:${c}"><span class="pic"><img src="${RI[RSETS[r[1]]]||''}" alt="" width="40" height="40" style="width:40px;height:40px"></span><span class="info"><span class="name">${esc(RSETS[r[1]])} ${r[2]}</span><span class="sub">+${it.b[6]} → +${r[6]} · ${sv(r[7][0],r[7][1])}</span><span class="own" style="color:${c}">${{good:'On track',mixed:'Mixed',bad:'Off track',info:'Changed',wait:'Not powered up yet',done:'Already +15'}[it.status]}</span></span></button>`}).join('')
      :`<p class="note" style="padding:4px">${rtab==='overview'?'Switch to Roadmap to list the runes that changed.':'Leveled runes will be listed here after you load a newer export.'}</p>`);
   $('runeList').querySelectorAll('.card').forEach(b=>b.onclick=()=>{const el=$('rm'+b.dataset.i);if(el){el.scrollIntoView({block:'nearest',behavior:'smooth'});$('runesView').querySelectorAll('.rmcard').forEach(x=>x.classList.toggle('hl',x===el))}$('runeList').querySelectorAll('.card').forEach(x=>x.setAttribute('aria-current',x===b))});
 }
@@ -1047,7 +1061,7 @@ function bldHTML(){if(!OZ)OZ=ozNew();
   // step 4: results
   const res=OZ.members.map((mb,i)=>ozResult(mb,i)).join('');const SPD=spdOfMembers(OZ.members);const TT=[...spTeams(OZ.members).entries()].filter(([,U])=>U.length>1);const rep_=OZ.spReport;
   const spBox=TT.length?`<div class="spbox"><h3 class="wzh">Speed tuning</h3>${rep_&&rep_.log.length?`<p class="note">Re-picked runes so turn order works across every team: ${rep_.log.map(esc).join(' · ')}</p>`:'<p class="note">No speed changes were needed.</p>'}${rep_&&rep_.warn.length?`<ul class="spi">${rep_.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}${(()=>{const S=spSwaps(OZ.members,OZ.spd);return S.length?`<h4>Suggested swaps</h4>${S.map(s=>spSwapHTML(s,'oz')).join('')}`:''})()}${TT.map(([t,U])=>`<div class="spteam"><h4>${esc(t)}</h4>${spLadderHTML(t,U,SPD,OZ.spd)}</div>`).join('')}<button class="btn sm" id="ozRetune">Re-run speed tuning</button></div>`:'';
-  return stepBar()+`<div class="panel"><h3 class="wzh">Results</h3><p class="note">Runes worn by a monster outside this plan have a <span style="color:var(--low);font-weight:700">red outline</span> and that monster's icon. Main stats are counted at +15.</p>${spBox}${res}
+  return stepBar()+`<div class="panel"><div class="wznav wztop"><button class="btn" id="ozBack3T">Back to goals</button><input class="dq" id="wzNameT" value="${esc(OZ.name)}" placeholder="Roadmap name" style="max-width:280px" aria-label="Roadmap name"><button class="btn primary" id="wzSaveT">${OZ.editId?'Update roadmap':'Save roadmap'}</button></div><h3 class="wzh">Results</h3><p class="note">Runes worn by a monster outside this plan have a <span style="color:var(--low);font-weight:700">red outline</span> and that monster's icon. Main stats are counted at +15.</p>${spBox}${res}
     <div class="wznav"><button class="btn" id="ozBack3">Back to goals</button><input class="dq" id="wzName" value="${esc(OZ.name)}" placeholder="Roadmap name" style="max-width:280px"><button class="btn primary" id="wzSave">${OZ.editId?'Update roadmap':'Save roadmap'}</button></div></div>`}
 function ozResult(mb,i){const u=unitById(mb.uid);const b=baseOf(u);const runes=[1,2,3,4,5,6].map(s=>mb.runes[s]?cur_().runes.find(r=>r[0]===mb.runes[s]):null);const t=totals(b,planRunes(mb),true);
   const tg=TSTATS.filter(([k])=>mb.targets[k]>0).map(([k,l])=>`<span class="${t[k]>=mb.targets[k]?'ok':'bad'}">${l} ${t[k].toLocaleString()} / ${mb.targets[k].toLocaleString()}</span>`).join('');
@@ -1093,6 +1107,8 @@ function bldBind(){const v=$('runesView');
   v.querySelectorAll('[data-spswap^="oz|"]').forEach(b=>b.onclick=()=>{const [,t,out,inn]=b.dataset.spswap.split('|');b.textContent='Working…';b.disabled=true;setTimeout(()=>{STPOOL=ozPool();spApplySwap(OZ.members,t,+out,+inn,OZ.spd||{},ozOrder(),STPOOL);STPOOL=null;OZ.spReport={log:['Swapped in '+uname(unitById(+inn))+' for '+uname(unitById(+out))+' in '+t],warn:[]};renderRunes()},30)});
   const rt=$('ozRetune');if(rt)rt.onclick=()=>{rt.textContent='Working…';rt.disabled=true;setTimeout(()=>{ozTune();renderRunes()},30)};
   const b3=$('ozBack3');if(b3)b3.onclick=()=>{OZ.step=3;OZ.i=0;renderRunes()};
+  const nT=$('wzNameT'),nB=$('wzName');if(nT&&nB){nT.oninput=()=>{nB.value=nT.value;OZ.name=nT.value};nB.oninput=()=>{nT.value=nB.value;OZ.name=nB.value}}
+  const b3T=$('ozBack3T');if(b3T)b3T.onclick=()=>$('ozBack3').click();const svT=$('wzSaveT');if(svT)svT.onclick=()=>$('wzSave').click();
   v.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const [i,s]=b.dataset.swap.split(':').map(Number);OZ.swap=OZ.swap&&OZ.swap[0]===i&&OZ.swap[1]===s?null:[i,s];renderRunes()});
   v.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const [i,s]=b.dataset.pick.split(':').map(Number);OZ.members[i].runes[s]=+b.dataset.id;if(OZ.members[i].stones)delete OZ.members[i].stones[s];OZ.swap=null;renderRunes()});
   const sv_=$('wzSave');if(sv_)sv_.onclick=async()=>{const now=Date.now();const id=OZ.editId||('rm'+now.toString(36));const R=new Map(cur_().runes.map(r=>[r[0],r]));
