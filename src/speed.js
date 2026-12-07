@@ -78,13 +78,16 @@ const spRate=(m,k)=>m&&k&&m.ratings&&m.ratings[k]!=null?+m.ratings[k]:null;
 function spSwaps(members,rules){const spd=spdOfMembers(members);const T=spTeams(members);const sugg=[];const inTeams=new Map();T.forEach((U,t)=>U.forEach(u=>{if(!inTeams.has(u))inTeams.set(u,[]);inTeams.get(u).push(t)}));
   const badIn=new Map();T.forEach((U,t)=>{if(U.length<2)return;spCheck(t,U,spd,rules).ladder.forEach(x=>{if(x.bad){if(!badIn.has(x.uid))badIn.set(x.uid,new Set());badIn.get(x.uid).add(t)}})});
   badIn.forEach((bt,uid)=>{const teams=inTeams.get(uid)||[];if(teams.length<2)return;const X=mOfUid(uid);if(!X)return;const role=spRole(uid);let best=null;
-    teams.forEach(t=>{const U=T.get(t);const key=spRKey(t);const xr=spRate(X,key);
+    const cands=[];teams.forEach(t=>{const U=T.get(t);const key=spRKey(t);const xr=spRate(X,key);
       M.forEach(m=>{if(!m.uid||m.uid===uid||U.includes(m.uid)||m.st<6||m.n===X.n)return;const same=spRole(m.uid)===role;const r=spRate(m,key);const better=r!=null&&xr!=null&&r>xr;if(!same&&!better)return;
-        const free=!inTeams.has(m.uid);const score=(r!=null?r:5)+(same?1.5:0)+(free?1:0)+(m.lv>=40?.5:0);if(!best||score>best.score)best={team:t,out:uid,inn:m.uid,score,same,r,xr,free}})});
-    if(best)sugg.push(best)});
+        const free=!inTeams.has(m.uid);const score=(r!=null?r:5)+(same?1.5:0)+(free?1:0)+(m.lv>=40?.5:0);cands.push({team:t,out:uid,inn:m.uid,score,same,r,xr,free})})});
+    cands.sort((a,b)=>b.score-a.score);const alts=[];cands.forEach(c=>{if(alts.length<3&&!alts.some(a=>a.inn===c.inn))alts.push(c)});
+    if(alts.length)sugg.push(Object.assign({},alts[0],{alts}))});
   return sugg}
-function spSwapHTML(s,where){const X=unitById(s.out),Y=unitById(s.inn);if(!X||!Y)return '';const why=[s.same?'same job':'',s.r!=null?`rated ${s.r}/10 for this content${s.xr!=null?' (vs '+s.xr+')':''}`:'',s.free?'not used in your other teams':''].filter(Boolean).join(', ');
-  return `<div class="spswap">${monAv(X)}<span>→</span>${monAv(Y)}<div><b>In ${esc(s.team)}, use <span data-mon="${s.inn}">${esc(uname(Y))}</span> instead of <span data-mon="${s.out}">${esc(uname(X))}</span></b><div class="note">${esc(uname(X))} can't fit this team's speed order and another team's at once. ${esc(uname(Y))}: ${esc(why)}.</div></div><button class="btn sm primary" data-spswap="${where}|${esc(s.team)}|${s.out}|${s.inn}">Apply</button></div>`}
+function spSwapHTML(s,where){const X=unitById(s.out);if(!X)return '';const alts=(s.alts||[s]).filter(o=>unitById(o.inn));if(!alts.length)return '';
+  const opt=o=>{const Y=unitById(o.inn);const why=[o.same?'same job':'',o.r!=null?`rated ${o.r}/10 for this content${o.xr!=null?' (vs '+o.xr+')':''}`:'',o.free?'not used in your other teams':''].filter(Boolean).join(', ');
+    return `<div class="spopt">${monAv(Y)}<div><b>In ${esc(o.team)}, use <span data-mon="${o.inn}">${esc(uname(Y))}</span></b>${why?`<div class="note">${esc(why)}</div>`:''}</div><button class="btn sm primary" data-spswap="${where}|${esc(o.team)}|${o.out}|${o.inn}">Apply</button></div>`};
+  return `<div class="spswap spgroup"><div class="sphead">${monAv(X)}<div><b><span data-mon="${s.out}">${esc(uname(X))}</span> can't fit this team's speed order and another team's at once.</b><div class="note">${alts.length>1?'Pick one of these replacements:':'Suggested replacement:'}</div></div></div>${alts.map(opt).join('')}</div>`}
 // make the swap in a members list (roadmap or optimizer), build runes for the newcomer, then re-tune speeds
 function spApplySwap(members,team,out,inn,rules,order,P){const X=members.find(m=>m.uid===out);if(!X)return;
   if(X.team===team){const rest=(X.also||[]);if(rest.length){X.team=rest[0];X.also=rest.slice(1)}else X.team=''}else X.also=(X.also||[]).filter(t=>t!==team);

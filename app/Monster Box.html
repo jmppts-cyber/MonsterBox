@@ -348,6 +348,7 @@ footer a{color:inherit}
 header h1{display:flex;align-items:center;gap:6px}.hlogo{width:56px;height:56px;flex:none;margin:-6px 0 -6px -6px}@media (max-width:560px){.hlogo{width:42px;height:42px;margin:-4px 0 -4px -4px}}
 #sortDir{white-space:nowrap}
 #setView .panel,#creditsView .panel{position:static;max-height:none;border-radius:12px;box-shadow:none;padding:14px;z-index:auto}#setView{max-width:1000px;margin-top:14px}.wznav.wztop{margin:0 0 12px;padding:0 0 12px;border-top:0;border-bottom:1px solid var(--line)}.crhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.setsec{margin:0 0 12px}.setsec h3{margin:0 0 8px;font-family:var(--display)}.setdu{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}.duch{margin:0 0 8px;padding-left:20px}.duch li{margin:2px 0}.rmtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.spswap.spgroup{display:block}.sphead,.spopt{display:flex;align-items:center;gap:8px}.spopt{margin:6px 0 0 42px;padding-top:6px;border-top:1px solid var(--line)}.sphead>div,.spopt>div{flex:1;min-width:0}
 </style>
 <div class="wrap">
 <header>
@@ -861,7 +862,7 @@ function rcard(it,i){const r=it.r,b=it.b;const st={good:['On track','var(--good)
   const tagH=it.tags.map(([k,l])=>`<span class="rtag ${k}">${esc(l)}</span>`).join('');
   const subsB=b[9].map(s=>`<div>${sv(s[0],s[1]+(s[3]||0))}</div>`).join('');
   const subsC=it.changes.map(c=>`<div>${sv(c.t,c.v)}${c.dv>0?` <em>+${c.dv}${c.isNew?' new':''}</em>`:''}${c.gem?' <span class="gem">◆</span>':''}</div>`).join('');
-  return `<article class="rmcard" id="rm${i}" style="--sc:${st[1]}"><header><img src="${RI[RSETS[r[1]]]||''}" alt=""><h3>${esc(RSETS[r[1]])} ${r[2]} <span class="note">${runeQ(r[4])}${r[3]>10?' · Ancient':''} · ${sv(r[7][0],r[7][1])}</span></h3><span class="note rmpc">${it.planned?'When planned':'Previous'}: +${b[6]} · Current: <b style="color:var(--fg)">+${r[6]}</b></span></header>
+  return `<article class="rmcard" id="rm${i}" style="--sc:${st[1]}"><header><img src="${RI[RSETS[r[1]]]||''}" alt=""><h3>${esc(RSETS[r[1]])} ${r[2]} <span class="note">${runeQ(r[4])}${r[3]>10?' · Ancient':''} · ${sv(r[7][0],r[7][1])}${r[5]?' · Dropped '+(r[5]>10?'Ancient ':'')+runeQ(r[5]):''}</span></h3><span class="note rmpc">${it.planned?'When planned':'Previous'}: +${b[6]} · Current: <b style="color:var(--fg)">+${r[6]}</b></span></header>
    <div class="note rmup">${it.rolls} substat upgrade${it.rolls===1?'':'s'}</div>
    <div class="rmcols rmwho"><div class="note">${/inventory|storage/i.test(r[10])?esc(r[10]):'Worn by <span data-mon="'+r[11]+'">'+esc(String(r[10]).replace(/\s*\(\d★\)$/,''))+'</span>'}</div><div class="note">${runeGoesTo(r[0],r[11]).replace(/^ · /,'')}</div></div>
    <div class="rmstrow"><span class="rstat">${st[0]}</span></div>
@@ -1077,7 +1078,7 @@ function ozAlts(mb,i,s){const used=usedByOthers(i);const {lists}=candidatesFor(m
 function ozRun(){const used=new Set();STPOOL=stonePoolFresh(OZ.editId);OZ.members.forEach(mb=>{delete mb._relaxed;const pick=optimizeOne(mb,used);mb.runes=Object.assign({},pick);mb.stones=stoneAssign(mb,mb.runes,STPOOL);Object.values(mb.runes).forEach(id=>used.add(id))});ozTune(true)}
 function ozPool(){const P=stonePoolFresh(OZ.editId);OZ.members.forEach(mb=>Object.values(mb.stones||{}).forEach(L=>stoneTake(P,L)));return P}
 function ozOrder(){return (OZ.order&&OZ.order.length?OZ.order:[]).concat([...spTeams(OZ.members).keys()])}
-function ozTune(keep){if(!keep)STPOOL=ozPool();OZ.spReport=spTeams(OZ.members).size?spTune(OZ.members,OZ.spd||{},ozOrder()):null;STPOOL=null}
+function ozTune(keep){OZ.dirty=true;if(!keep)STPOOL=ozPool();OZ.spReport=spTeams(OZ.members).size?spTune(OZ.members,OZ.spd||{},ozOrder()):null;STPOOL=null}
 function bldBind(){const v=$('runesView');
   v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{OZ.step=+b.dataset.go;renderRunes()});
   v.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{OZ.kind=b.dataset.kind;OZ.sel=[];OZ.step=2;renderRunes()});
@@ -1103,14 +1104,14 @@ function bldBind(){const v=$('runesView');
     v.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{const m=mOfUid(mb.uid);const r=m.builds[+b.dataset.rec];const sets=(r.sets||'').split('/').map(x=>x.replace(/[\d.]+x\s*/,'').trim()).map(n=>+Object.keys(RSETS).find(id=>RSETS[id].toLowerCase()===n.toLowerCase())||0).filter(Boolean);
       mb.sets=[sets[0]||0,sets[1]||0];const SM={'SPD':8,'HP%':2,'ATK%':4,'DEF%':6,'CRITDMG':10,'CD%':10,'CR%':9,'CRITRATE':9,'RES%':11,'ACC%':12};const mm=(r.mains||'').replace(/[()]/g,'').split('/').map(x=>SM[x.trim().toUpperCase()]||0);mb.mains={2:mm[0]||0,4:mm[1]||0,6:mm[2]||0};renderRunes()});
     $('ozPrev').onclick=()=>{if(OZ.i>0)OZ.i--;else OZ.step=2;renderRunes()};
-    $('ozFwd').onclick=()=>{if(OZ.i<OZ.members.length-1){OZ.i++;renderRunes();return}const btn=$('ozFwd');btn.textContent='Working…';btn.disabled=true;setTimeout(()=>{ozRun();OZ.step=4;OZ.swap=null;renderRunes()},30)}}
-  v.querySelectorAll('[data-spswap^="oz|"]').forEach(b=>b.onclick=()=>{const [,t,out,inn]=b.dataset.spswap.split('|');b.textContent='Working…';b.disabled=true;setTimeout(()=>{STPOOL=ozPool();spApplySwap(OZ.members,t,+out,+inn,OZ.spd||{},ozOrder(),STPOOL);STPOOL=null;OZ.spReport={log:['Swapped in '+uname(unitById(+inn))+' for '+uname(unitById(+out))+' in '+t],warn:[]};renderRunes()},30)});
+    $('ozFwd').onclick=()=>{if(OZ.i<OZ.members.length-1){OZ.i++;renderRunes();return}const btn=$('ozFwd');btn.textContent='Working…';btn.disabled=true;setTimeout(()=>{ozRun();OZ.step=4;OZ.swap=null;OZ.dirty=true;renderRunes()},30)}}
+  v.querySelectorAll('[data-spswap^="oz|"]').forEach(b=>b.onclick=()=>{const [,t,out,inn]=b.dataset.spswap.split('|');b.textContent='Working…';b.disabled=true;setTimeout(()=>{STPOOL=ozPool();spApplySwap(OZ.members,t,+out,+inn,OZ.spd||{},ozOrder(),STPOOL);STPOOL=null;OZ.dirty=true;OZ.spReport={log:['Swapped in '+uname(unitById(+inn))+' for '+uname(unitById(+out))+' in '+t],warn:[]};renderRunes()},30)});
   const rt=$('ozRetune');if(rt)rt.onclick=()=>{rt.textContent='Working…';rt.disabled=true;setTimeout(()=>{ozTune();renderRunes()},30)};
   const b3=$('ozBack3');if(b3)b3.onclick=()=>{OZ.step=3;OZ.i=0;renderRunes()};
   const nT=$('wzNameT'),nB=$('wzName');if(nT&&nB){nT.oninput=()=>{nB.value=nT.value;OZ.name=nT.value};nB.oninput=()=>{nT.value=nB.value;OZ.name=nB.value}}
   const b3T=$('ozBack3T');if(b3T)b3T.onclick=()=>$('ozBack3').click();const svT=$('wzSaveT');if(svT)svT.onclick=()=>$('wzSave').click();
   v.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const [i,s]=b.dataset.swap.split(':').map(Number);OZ.swap=OZ.swap&&OZ.swap[0]===i&&OZ.swap[1]===s?null:[i,s];renderRunes()});
-  v.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const [i,s]=b.dataset.pick.split(':').map(Number);OZ.members[i].runes[s]=+b.dataset.id;if(OZ.members[i].stones)delete OZ.members[i].stones[s];OZ.swap=null;renderRunes()});
+  v.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const [i,s]=b.dataset.pick.split(':').map(Number);OZ.members[i].runes[s]=+b.dataset.id;OZ.dirty=true;if(OZ.members[i].stones)delete OZ.members[i].stones[s];OZ.swap=null;renderRunes()});
   const sv_=$('wzSave');if(sv_)sv_.onclick=async()=>{const now=Date.now();const id=OZ.editId||('rm'+now.toString(36));const R=new Map(cur_().runes.map(r=>[r[0],r]));
     const members=OZ.members.map(mb=>{const base={};Object.values(mb.runes).forEach(rid=>{const r=R.get(rid);if(mb.base0&&mb.base0[rid])base[rid]=mb.base0[rid];else if(r)base[rid]=r});return {uid:mb.uid,team:mb.team,also:(mb.also||[]).slice(),note:mb.note||'',targets:Object.assign({},mb.targets),sets:mb.sets.slice(),mains:Object.assign({},mb.mains),runes:Object.assign({},mb.runes),stones:JSON.parse(JSON.stringify(mb.stones||{})),base}});
     const prev=RMS.find(x=>x.id===id);const rm={id,name:($('wzName').value||OZ.name||'Roadmap').slice(0,80),kind:OZ.kind,sel:OZ.sel.slice(),members,order:(prev&&prev.order)||(OZ.order&&OZ.order.length?OZ.order:undefined),spd:OZ.spd||{},created:(RMS.find(x=>x.id===id)||{}).created||now,updated:now,ts:cur_().ts};
@@ -1132,7 +1133,7 @@ function mbBlock(rm,mb){const u=unitById(mb.uid);const R=cur_().runes;const w=mb
     const st=!rolls?(r[6]>=12?'done':'wait'):(q/rolls>=.75?'good':q/rolls>=.4?'mixed':'bad');it.status=st;
     const lab={done:['Maxed','var(--muted)'],wait:['Waiting','var(--muted)'],good:['On track','var(--good)'],mixed:['Mixed','var(--mid)'],bad:['Off track','var(--low)']}[st];
     const worn=r[11]&&r[11]!==mb.uid?unitById(r[11]):null;
-    return `<div class="rmr"><img src="${RI[RSETS[r[1]]]||''}" alt=""><div class="rmri"><b>Slot ${s} · ${esc(RSETS[r[1]])} +${b0?b0[6]:r[6]} → +${r[6]}</b> <span class="note">${sv(r[7][0],r[7][1])}</span>
+    return `<div class="rmr"><img src="${RI[RSETS[r[1]]]||''}" alt=""><div class="rmri"><b>Slot ${s} · ${esc(RSETS[r[1]])} +${b0?b0[6]:r[6]} → +${r[6]}</b> <span class="note">${sv(r[7][0],r[7][1])}${r[5]?' · Dropped '+(r[5]>10?'Ancient ':'')+runeQ(r[5]):''}</span>
       <div class="note">${r[9].map(x=>sv(x[0],x[1]+(x[3]||0))).join(' · ')}</div>${gained?`<div class="gain">${gained}</div>`:''}
       ${worn?`<div class="note" style="color:var(--low)">Still on <span data-mon="${worn[0]}">${esc(uname(worn))}</span></div>`:''}${((mb.stones||{})[s]||[]).map(x=>`<div class="stplan${stoneDone(mb,x)?' done':''}">${stoneDone(mb,x)?'✓ ':''}${stoneLine(x)}</div>`).join('')}
       ${r[6]>=12&&(st==='bad'||st==='mixed')?`<ul class="adv">${advice(it).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div><span class="rstat" style="--sc:${lab[1]}">${lab[0]}</span></div>`}).map((h,i)=>h+lgSugHTML(rm,mb,i+1)).join('');
@@ -1153,11 +1154,18 @@ function rmSections(rm){const G=rmGroups(rm);if(G.length<2&&!(G[0]&&G[0][0]))ret
       ${open?`<div class="rmsecb">${spOn?spLadderHTML(team,L.map(x=>x.uid),SPD,rm.spd):''}${spc?spSwaps(rm.members,rm.spd).filter(s=>s.team===team||L.some(x=>x.uid===s.out)).map(s=>spSwapHTML(s,'rm:'+rm.id)).join(''):''}${L.map(mb=>mbBlock(rm,mb)).join('')}</div>`:''}</section>`}).join('')}
 function rmBind(){const v=$('runesView');lgBind();rmImpBind();v.querySelectorAll('[data-spswap^="rm:"]').forEach(b=>b.onclick=()=>{const [w,t,out,inn]=b.dataset.spswap.split('|');const rm=RMS.find(r=>r.id===w.slice(3));if(!rm)return;b.textContent='Working…';b.disabled=true;setTimeout(async()=>{STPOOL=stonePoolFresh(rm.id);rm.members.forEach(mb=>Object.values(mb.stones||{}).forEach(L=>stoneTake(STPOOL,L)));spApplySwap(rm.members,t,+out,+inn,rm.spd||{},(rm.order||[]).concat([...spTeams(rm.members).keys()]),STPOOL);STPOOL=null;rm.updated=Date.now();await rmSave();rmsg='Swapped '+uname(unitById(+inn))+' into '+t+' and re-tuned speeds.';renderRunes()},30)});v.querySelectorAll('[data-rmsec]').forEach(b=>b.onclick=()=>{const k=b.dataset.rmsec;RMOPEN.has(k)?RMOPEN.delete(k):RMOPEN.add(k);renderRunes()});
   v.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const rm=RMS.find(x=>x.id===b.dataset.del);if(!rm)return;if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Click again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},4000);return}RMS=RMS.filter(x=>x.id!==rm.id);await rmSave();rmsg=`Deleted "${rm.name}".`;renderRunes()});
-  v.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const rm=RMS.find(x=>x.id===b.dataset.edit);if(!rm)return;OZ=Object.assign(ozNew(),{step:4,kind:rm.kind,sel:(rm.sel||[]).slice(),members:rm.members.map(mb=>({uid:mb.uid,team:mb.team,also:(mb.also||[]).slice(),note:mb.note||'',base0:mb.base||{},targets:Object.assign({},mb.targets),sets:mb.sets.slice(),mains:Object.assign({},mb.mains),runes:Object.assign({},mb.runes),stones:JSON.parse(JSON.stringify(mb.stones||{}))})),name:rm.name,editId:rm.id,spd:JSON.parse(JSON.stringify(rm.spd||{})),order:(rm.order||[]).slice()});rtab='builder';renderRunes()});
-  v.querySelectorAll('[data-tune]').forEach(b=>b.onclick=()=>{const eb=v.querySelector(`[data-edit="${b.dataset.tune}"]`);if(!eb)return;b.textContent='Tuning…';b.disabled=true;setTimeout(()=>{eb.click();ozTune();renderRunes()},30)})}
+  v.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{if(!ozLeaveOk(()=>b.click()))return;const rm=RMS.find(x=>x.id===b.dataset.edit);if(!rm)return;OZ=Object.assign(ozNew(),{step:4,kind:rm.kind,sel:(rm.sel||[]).slice(),members:rm.members.map(mb=>({uid:mb.uid,team:mb.team,also:(mb.also||[]).slice(),note:mb.note||'',base0:mb.base||{},targets:Object.assign({},mb.targets),sets:mb.sets.slice(),mains:Object.assign({},mb.mains),runes:Object.assign({},mb.runes),stones:JSON.parse(JSON.stringify(mb.stones||{}))})),name:rm.name,editId:rm.id,spd:JSON.parse(JSON.stringify(rm.spd||{})),order:(rm.order||[]).slice()});rtab='builder';renderRunes()});
+  v.querySelectorAll('[data-tune]').forEach(b=>b.onclick=()=>{if(!ozLeaveOk(()=>b.click()))return;const eb=v.querySelector(`[data-edit="${b.dataset.tune}"]`);if(!eb)return;b.textContent='Tuning…';b.disabled=true;setTimeout(()=>{eb.click();ozTune();renderRunes()},30)})}
 const myRMS=()=>RMS;
 function myRoadmaps(){return `<div class="rmhead" style="margin-top:14px"><h2 class="rsec" style="margin:0">My roadmaps</h2></div>
   ${RMS.length?`<div class="rmbiggrid">${RMS.slice().sort((a,b)=>b.updated-a.updated).map(rmCard).join('')}</div>`:'<div class="panel"><p class="note" style="margin:0">No roadmaps yet. Press <b>New roadmap</b> to run the optimizer for monsters or teams, or plan one with Claude: press <b>Get the Claude prompt</b> in Settings, then load the file Claude gives you with <b>Import roadmap</b>.</p></div>'}`}
+
+// unsaved optimizer / speed-tune results: warn before they're thrown away
+function ozUnsaved(){return !!(OZ&&OZ.dirty&&OZ.step===4)}
+function ozLeaveOk(go){if(!ozUnsaved())return true;document.querySelectorAll('.ozwarn').forEach(e=>e.remove());
+  const o=document.createElement('div');o.className='teov ozwarn';o.innerHTML=`<div class="panel" role="alertdialog" aria-labelledby="ozwT" style="max-width:420px;margin:15vh auto 0"><h3 id="ozwT" style="margin:0 0 8px">Unsaved results</h3><p style="margin:0 0 14px">Your speed tune / optimizer results aren't saved yet. Go to Optimizer and press Update roadmap to keep them.</p><div class="rbtns"><button class="btn" id="ozwKeep">Keep them</button><button class="btn primary" id="ozwDrop">Discard</button></div></div>`;
+  document.body.appendChild(o);const close=()=>o.remove();$('ozwKeep').onclick=close;$('ozwKeep').focus();$('ozwDrop').onclick=()=>{close();OZ.dirty=false;if(go)go()};o.onclick=e=>{if(e.target===o)close()};return false}
+window.addEventListener('beforeunload',e=>{if(ozUnsaved()){e.preventDefault();e.returnValue=''}});
 
 /* ===== Team builder: rename, edit, create, delete ===== */
 const TGROUPS=['Farming','Raid','Siege','Guild War','Arena','Other'];
@@ -1436,13 +1444,16 @@ const spRate=(m,k)=>m&&k&&m.ratings&&m.ratings[k]!=null?+m.ratings[k]:null;
 function spSwaps(members,rules){const spd=spdOfMembers(members);const T=spTeams(members);const sugg=[];const inTeams=new Map();T.forEach((U,t)=>U.forEach(u=>{if(!inTeams.has(u))inTeams.set(u,[]);inTeams.get(u).push(t)}));
   const badIn=new Map();T.forEach((U,t)=>{if(U.length<2)return;spCheck(t,U,spd,rules).ladder.forEach(x=>{if(x.bad){if(!badIn.has(x.uid))badIn.set(x.uid,new Set());badIn.get(x.uid).add(t)}})});
   badIn.forEach((bt,uid)=>{const teams=inTeams.get(uid)||[];if(teams.length<2)return;const X=mOfUid(uid);if(!X)return;const role=spRole(uid);let best=null;
-    teams.forEach(t=>{const U=T.get(t);const key=spRKey(t);const xr=spRate(X,key);
+    const cands=[];teams.forEach(t=>{const U=T.get(t);const key=spRKey(t);const xr=spRate(X,key);
       M.forEach(m=>{if(!m.uid||m.uid===uid||U.includes(m.uid)||m.st<6||m.n===X.n)return;const same=spRole(m.uid)===role;const r=spRate(m,key);const better=r!=null&&xr!=null&&r>xr;if(!same&&!better)return;
-        const free=!inTeams.has(m.uid);const score=(r!=null?r:5)+(same?1.5:0)+(free?1:0)+(m.lv>=40?.5:0);if(!best||score>best.score)best={team:t,out:uid,inn:m.uid,score,same,r,xr,free}})});
-    if(best)sugg.push(best)});
+        const free=!inTeams.has(m.uid);const score=(r!=null?r:5)+(same?1.5:0)+(free?1:0)+(m.lv>=40?.5:0);cands.push({team:t,out:uid,inn:m.uid,score,same,r,xr,free})})});
+    cands.sort((a,b)=>b.score-a.score);const alts=[];cands.forEach(c=>{if(alts.length<3&&!alts.some(a=>a.inn===c.inn))alts.push(c)});
+    if(alts.length)sugg.push(Object.assign({},alts[0],{alts}))});
   return sugg}
-function spSwapHTML(s,where){const X=unitById(s.out),Y=unitById(s.inn);if(!X||!Y)return '';const why=[s.same?'same job':'',s.r!=null?`rated ${s.r}/10 for this content${s.xr!=null?' (vs '+s.xr+')':''}`:'',s.free?'not used in your other teams':''].filter(Boolean).join(', ');
-  return `<div class="spswap">${monAv(X)}<span>→</span>${monAv(Y)}<div><b>In ${esc(s.team)}, use <span data-mon="${s.inn}">${esc(uname(Y))}</span> instead of <span data-mon="${s.out}">${esc(uname(X))}</span></b><div class="note">${esc(uname(X))} can't fit this team's speed order and another team's at once. ${esc(uname(Y))}: ${esc(why)}.</div></div><button class="btn sm primary" data-spswap="${where}|${esc(s.team)}|${s.out}|${s.inn}">Apply</button></div>`}
+function spSwapHTML(s,where){const X=unitById(s.out);if(!X)return '';const alts=(s.alts||[s]).filter(o=>unitById(o.inn));if(!alts.length)return '';
+  const opt=o=>{const Y=unitById(o.inn);const why=[o.same?'same job':'',o.r!=null?`rated ${o.r}/10 for this content${o.xr!=null?' (vs '+o.xr+')':''}`:'',o.free?'not used in your other teams':''].filter(Boolean).join(', ');
+    return `<div class="spopt">${monAv(Y)}<div><b>In ${esc(o.team)}, use <span data-mon="${o.inn}">${esc(uname(Y))}</span></b>${why?`<div class="note">${esc(why)}</div>`:''}</div><button class="btn sm primary" data-spswap="${where}|${esc(o.team)}|${o.out}|${o.inn}">Apply</button></div>`};
+  return `<div class="spswap spgroup"><div class="sphead">${monAv(X)}<div><b><span data-mon="${s.out}">${esc(uname(X))}</span> can't fit this team's speed order and another team's at once.</b><div class="note">${alts.length>1?'Pick one of these replacements:':'Suggested replacement:'}</div></div></div>${alts.map(opt).join('')}</div>`}
 // make the swap in a members list (roadmap or optimizer), build runes for the newcomer, then re-tune speeds
 function spApplySwap(members,team,out,inn,rules,order,P){const X=members.find(m=>m.uid===out);if(!X)return;
   if(X.team===team){const rest=(X.also||[]);if(rest.length){X.team=rest[0];X.also=rest.slice(1)}else X.team=''}else X.also=(X.also||[]).filter(t=>t!==team);

@@ -322,6 +322,10 @@ s=rep(s,'<span class="note rmpc">Previous: +${b[6]} · Current:','<span class="n
 s=rep(s,"<div><h5>Baseline</h5>","<div><h5>${it.planned?'When planned':'Baseline'}</h5>")
 s=rep(s,"{good:'var(--good)',mixed:'var(--mid)',bad:'var(--low)',info:'var(--muted)'}[it.status];","{good:'var(--good)',mixed:'var(--mid)',bad:'var(--low)',info:'var(--muted)',wait:'var(--muted)',done:'var(--muted)'}[it.status];")
 s=rep(s,"{good:'On track',mixed:'Mixed',bad:'Off track',info:'Changed'}[it.status]","{good:'On track',mixed:'Mixed',bad:'Off track',info:'Changed',wait:'Not powered up yet',done:'Already +15'}[it.status]")
+# ---------- swap options, original rune grade ----------
+s=s.replace('</style>','.spswap.spgroup{display:block}.sphead,.spopt{display:flex;align-items:center;gap:8px}.spopt{margin:6px 0 0 42px;padding-top:6px;border-top:1px solid var(--line)}.sphead>div,.spopt>div{flex:1;min-width:0}\n</style>',1)
+s=rep(s,"${runeQ(r[4])}${r[3]>10?' · Ancient':''} · ${sv(r[7][0],r[7][1])}</span></h3>","${runeQ(r[4])}${r[3]>10?' · Ancient':''} · ${sv(r[7][0],r[7][1])}${r[5]?' · Dropped '+(r[5]>10?'Ancient ':'')+runeQ(r[5]):''}</span></h3>")
+s=rep(s,"+${b0?b0[6]:r[6]} → +${r[6]}</b> <span class=\"note\">${sv(r[7][0],r[7][1])}</span>","+${b0?b0[6]:r[6]} → +${r[6]}</b> <span class=\"note\">${sv(r[7][0],r[7][1])}${r[5]?' · Dropped '+(r[5]>10?'Ancient ':'')+runeQ(r[5]):''}</span>")
 # monster data updates: hooks into the final page
 s=rep(s,"const mbMatch=mbMatcher(D);","let mbMatch=mbMatcher(D);")
 s=rep(s,"async function boot(){let snaps=[],active;","async function boot(){await duLoad();let snaps=[],active;")
