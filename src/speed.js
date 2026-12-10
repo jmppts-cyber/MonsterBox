@@ -98,5 +98,7 @@ function spApplySwap(members,team,out,inn,rules,order,P){const X=members.find(m=
     const used=new Set();members.forEach(o=>Object.values(o.runes||{}).forEach(id=>id&&used.add(id)));const pick=optimizeOne(Y,used);Y.runes=Object.assign({},pick);Y.stones=stoneAssign(Y,Y.runes,P);
     const R=new Map(cur_().runes.map(r=>[r[0],r]));Object.values(Y.runes).forEach(id=>{const r=R.get(id);if(r)Y.base[id]=JSON.parse(JSON.stringify(r))});members.push(Y);artFill(members)}
   // the box's own copy of that team follows the swap
-  const bt=__BOOT.teams.find(t=>t.name===team);if(bt){bt.rows.forEach(r=>r.units=r.units.map(u=>u===out?inn:u));if(bt.leader===out)bt.leader=inn;bt.fromGame=false;saveTeams()}
+  const AU=(OZ&&OZ.members===members&&OZ.auto)||((RMS.find(r=>r.members===members)||{}).auto)||{};const at=Object.values(AU).find(a=>a.name===team);
+  if(at){const ko=keyOfUid(out),ki=keyOfUid(inn);at.rows.forEach(r=>r.mons=r.mons.map(k=>k===ko?ki:k))}
+  const bt=at?null:__BOOT.teams.find(t=>t.name===team);if(bt){bt.rows.forEach(r=>r.units=r.units.map(u=>u===out?inn:u));if(bt.leader===out)bt.leader=inn;bt.fromGame=false;saveTeams()}
   spTune(members,rules,order)}
