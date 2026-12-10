@@ -32,7 +32,7 @@ function stoneDone(mb,x){const id=Object.keys(mb.stones||{}).find(s=>(mb.stones[
 // the rune as planned: real rune plus any stones not yet applied
 function planRune(mb,s,R){const id=mb.runes[s];if(!id)return null;const r=R?R.get(id):cur_().runes.find(y=>y[0]===id);if(!r)return null;const L=(mb.stones||{})[s];if(!L||!L.length)return r;
   const subs=r[9].map(x=>x.slice());L.forEach(x=>{if(stoneDone(mb,x))return;if(x.kind==='conv'){const i=subs.findIndex(y=>y[0]===x.from);if(i>=0)subs[i]=[x.to,x.val,1,0]}else{const i=subs.findIndex(y=>y[0]===x.stat);if(i>=0&&(subs[i][3]||0)<x.val)subs[i][3]=x.val}});const v=r.slice();v[9]=subs;return v}
-const planRunes=(mb,R)=>[1,2,3,4,5,6].map(s=>planRune(mb,s,R)).filter(Boolean);
+const planRunes=(mb,R)=>[1,2,3,4,5,6].map(s=>planRune(mb,s,R)).filter(Boolean).concat(mb.arts?[1,2].map(s=>artPseudo(mb.arts[s])).filter(Boolean):[]);
 function stoneLine(x){const g=runeQ(x.gr%10)+(x.src?' '+x.src.toLowerCase():'');return x.kind==='conv'?`Convert ${RST[x.from]} ${x.fromV} → ${RST[x.to]} ~${x.val} <span class="note">(${g} conversion stone)</span>`:`Amplify ${RST[x.stat]} to +${x.val} <span class="note">(${g} amplify stone)</span>`}
 // ---- database view for stones ----
 let STF={stat:0,set:-1,gr:0,src:''};
@@ -50,7 +50,7 @@ function stonesDB(kind){const L=stoneList().filter(s=>s.kind===kind);const res=s
 function stonesBind(){const v=$('runesView');v.querySelectorAll('[data-stf]').forEach(x=>x.onchange=()=>{const k=x.dataset.stf;STF[k]=k==='src'?x.value:+x.value;renderRunes()})}
 
 let DBMODE='runes';
-function dbModeBar(){return `<div class="dbmode" role="tablist">${[['runes','Runes'],['amp','Amplify stones'],['conv','Conversion stones']].map(([k,l])=>`<button role="tab" data-dbm="${k}" aria-selected="${DBMODE===k}">${l}</button>`).join('')}</div>`}
+function dbModeBar(){return `<div class="dbmode" role="tablist">${[['runes','Runes'],['arts','Artifacts'],['amp','Amplify stones'],['conv','Conversion stones']].map(([k,l])=>`<button role="tab" data-dbm="${k}" aria-selected="${DBMODE===k}">${l}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dbm]');if(b){DBMODE=b.dataset.dbm;renderRunes()}});
 document.addEventListener('change',e=>{const x=e.target.closest&&e.target.closest('[data-stf]');if(x){const k=x.dataset.stf;STF[k]=k==='src'?x.value:+x.value;renderRunes()}});
 // unleveled runes with speed that could close a speed gap

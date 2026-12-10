@@ -11,6 +11,9 @@ function rsnapBuild(E,nameOf){
     siege:(E.guildsiege_defense_deck_unit_list||[]).map(d=>({units:(d.unit_id_list||[]).filter(Boolean)})).filter(d=>d.units.length),
     raid:E.raid_deck?{slots:E.raid_deck.unit_id_list||[],leader:E.raid_deck.leader_index}:null,
     arena:E.defense_deck_info?{units:(E.defense_deck_info.unit_id_list||[]).filter(Boolean)}:null};
-  return {ts:E.tvalue||Math.floor(Date.now()/1000),wiz:E.wizard_id||(E.wizard_info&&E.wizard_info.wizard_id),wname:(E.wizard_info&&E.wizard_info.wizard_name)||'',runes:R,craft:C,units:U,decks};
+  const A=[];const addA=(a,loc,uid)=>A.push([a.rid,a.type,a.attribute||0,a.unit_style||0,a.rank||0,a.natural_rank||0,a.level||0,[(a.pri_effect||[])[0]||0,(a.pri_effect||[])[1]||0],(a.sec_effects||[]).map(e=>[e[0],e[1]]),loc,uid||0]);
+  for(const u of E.unit_list||[])for(const a of u.artifacts||[])addA(a,nameOf(u),u.unit_id);
+  for(const a of E.artifacts||[])addA(a,'Storage');
+  return {arts:A,ts:E.tvalue||Math.floor(Date.now()/1000),wiz:E.wizard_id||(E.wizard_info&&E.wizard_info.wizard_id),wname:(E.wizard_info&&E.wizard_info.wizard_name)||'',runes:R,craft:C,units:U,decks};
 }
 if(typeof module!=='undefined')module.exports=rsnapBuild;

@@ -51,7 +51,7 @@ function buildApp(snap,teamsStore){
     let s=species.get(key);if(!s){s={key,rec,n:nick||n,e:el,units:[],unk:!info};species.set(key,s)}s.units.push(u)}
   const tsMs=snap.ts*1000;const M=[];
   for(const s of species.values()){const best=s.units.slice().sort((a,b)=>(b[3]*1000+b[4]*10+b[14].length)-(a[3]*1000+a[4]*10+a[14].length))[0];const rec=s.rec||{};
-    const runes=best[14].map(id=>runesById.get(id)).filter(Boolean);const b={hp:best[5],atk:best[6],def:best[7],spd:best[8],cr:best[9],cd:best[10],res:best[11],acc:best[12]};const t=curStats(b,runes);
+    const runes=best[14].map(id=>runesById.get(id)).filter(Boolean);const b={hp:best[5],atk:best[6],def:best[7],spd:best[8],cr:best[9],cd:best[10],res:best[11],acc:best[12]};const t=curStats(b,runes);(snap.arts||[]).forEach(a=>{if(a[10]!==best[0])return;const k={100:'hp',101:'atk',102:'def'}[a[7][0]];if(k)t[k]+=a[7][1]});
     const setName=t.sets.length?[...new Set(t.sets)].map(id=>(D.rmaps.sets||{})[id]).join(' / '):(runes.length?'Broken sets':'');
     const created=s.units.map(u=>Date.parse(String(u[17]).replace(' ','T'))).filter(x=>!isNaN(x));
     M.push({key:s.key,own:b,bx:s.rec?null:b,unk:!!s.unk,mid:(raw.get(best[0])||[])[1]||0,n:s.n,e:s.e,f:rec.f||'',site:rec.f||'',ns:rec.ns||0,ty:rec.ty||'',url:rec.url||'',img:rec.ic!=null&&MICONS[rec.ic]?MICONS[rec.ic]:UNKIMG,st:best[3],lv:best[4],cnt:s.units.length,uid:best[0],uids:s.units.map(u=>u[0]),

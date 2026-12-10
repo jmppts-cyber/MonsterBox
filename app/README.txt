@@ -58,8 +58,9 @@ Notes
 - Monster data (ratings, builds, skills, pictures) comes from Com2uS's
   official notices, summonerswarskyarena.info, SW-Database, Rosa Midman and SWARFARM.
   See Credits.
-- Artifacts aren't included in the rune math. Runes below +15 are counted
-  with their +15 main stat.
+- Artifacts: the Optimizer picks both artifacts for each monster, and their
+  main stats count in the stat totals. Runes and artifacts below +15 are
+  counted with their +15 main stat. Runes > Database > Artifacts lists them all.
 
 Made by YGIAGAM studios. Summoners War belongs to Com2uS; this is a fan
 tool and is not affiliated with or endorsed by Com2uS.

@@ -18,8 +18,8 @@ The README inside the zip walks you through it.
 
 - **Monsters**: everything you own, with ratings, builds, skills and current stats; filters including collab monsters, and a Rune score sort that matches the game
 - **Teams**: your in-game dungeon, raid, Siege and Arena teams
-- **Runes**: overview plus a searchable database of runes and stones
-- **Optimizer**: picks runes from your box for a team, tunes turn order across
+- **Runes**: overview plus a searchable database of runes, artifacts and stones
+- **Optimizer**: picks runes and artifacts from your box for a team, tunes turn order across
   all your teams, and plans stones
 - **Roadmap**: one section per team, with each rune's progress
 - **Alerts**: new runes that beat your plan, stone suggestions, new monsters
