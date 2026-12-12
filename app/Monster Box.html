@@ -1043,7 +1043,7 @@ function usedByOthers(i){const s=new Map();OZ.members.forEach((mb,j)=>{if(j!==i)
 function bldHTML(){if(!OZ)OZ=ozNew();
   if(OZ.step===1)return stepBar()+`<div class="panel"><h3 class="wzh">What do you want to optimize?</h3><div class="wzmodes">
     <button class="wzmode" data-kind="monsters"><b>Monsters</b><span>Pick one monster, or several to optimize together. Runes go to them in the order you pick them.</span></button>
-    <button class="wzmode" data-kind="teams"><b>Teams</b><span>Choose which teams to build (Giant's, Dragon's, raid, Siege…) in priority order. It loads your saved team for each and lets you change who's on it. Every monster in the first team is done before the next team's.</span></button></div></div>`;
+    <button class="wzmode" data-kind="teams"><b>Teams</b><span>Choose which teams to build (Giant's, Dragon's, raid, Siege…) in priority order. Monster Box fills each with your best-rated monsters and lets you change who's on it. Every monster in the first team is done before the next team's.</span></button></div></div>`;
   if(OZ.step===2&&OZ.kind==='teams'){
     const picked=OZ.sel.map((id,i)=>{const t=ozTeam(id);if(!t)return '';const ms=t.rows.flatMap(r=>r.mons).map(k=>M.find(x=>x.key===k)).filter(Boolean);const key=ozRKey(t.content);
       return `<div class="ozpick"><b class="ord">${i+1}</b><div><b>${esc(t.name)}</b><span class="note">${ms.length} monsters${key?' · best rated for '+esc(key==='GuildWars'?'Guild content':t.name.replace(/ (B10|Abyss Normal|Abyss Hard)$/,'')):''}</span><span class="tmini">${ms.map(m=>m.img?`<img src="${m.img}" alt="" title="${esc(m.n)}">`:'').join('')}</span></div><button class="btn sm" data-tedit="${esc(id)}">Change monsters</button><button class="btn sm" data-tdrop="${esc(id)}" aria-label="Remove">✕</button></div>`}).join('');
@@ -1108,14 +1108,15 @@ function bldBind(){const v=$('runesView');
   v.querySelectorAll('[data-tcopy]').forEach(b=>b.onclick=()=>{const src=__BOOT.teams.find(t=>t.id===b.dataset.tcopy);const c=CONTENTS.find(x=>x[0]===OZ.choose);editAndAdd(null,Object.assign(JSON.parse(JSON.stringify(src)),{id:'t'+Date.now().toString(36),name:c[1],group:c[2],content:c[0],_new:true}))});
   v.querySelectorAll('[data-tedit]').forEach(b=>b.onclick=()=>{const t=ozTeam(b.dataset.tedit);if(t)ozEditAuto(t,false)});
   v.querySelectorAll('[data-tdrop]').forEach(b=>b.onclick=()=>{OZ.sel=OZ.sel.filter(x=>x!==b.dataset.tdrop);if(OZ.auto)delete OZ.auto[b.dataset.tdrop];renderRunes()});
-  const nx=$('ozNext');if(nx)nx.onclick=()=>{const want=ozMembers();const old=new Map(OZ.members.map(x=>[x.uid,x]));OZ.members=want.map(w=>old.get(w.uid)?Object.assign(old.get(w.uid),{team:w.team,also:w.also||[]}):blankMb(w.uid,w.team,w.also));OZ.order=OZ.kind==='teams'?OZ.sel.map(id=>(ozTeam(id)||{}).name).filter(Boolean):[];OZ.i=0;OZ.step=3;
+  const nx=$('ozNext');if(nx)nx.onclick=()=>{const want=ozMembers();const old=new Map(OZ.members.map(x=>[x.uid,x]));OZ.members=want.map(w=>old.get(w.uid)?Object.assign(old.get(w.uid),{team:w.team,also:w.also||[]}):(()=>{const nb=blankMb(w.uid,w.team,w.also);if(OZ.kind==='teams')ozAutoRec(nb);return nb})());OZ.order=OZ.kind==='teams'?OZ.sel.map(id=>(ozTeam(id)||{}).name).filter(Boolean):[];OZ.i=0;OZ.step=3;
     if(!OZ.name)OZ.name=OZ.kind==='teams'?OZ.sel.map(id=>(ozTeam(id)||{}).name).join(' + '):(OZ.members.length===1?uname(unitById(OZ.members[0].uid)):OZ.members.length+' monsters');renderRunes()};
   const mb=OZ.step===3&&OZ.members[OZ.i];
   v.querySelectorAll('input[data-spr]').forEach(x=>x.onchange=()=>{const [t,k]=x.dataset.spr.split('|');OZ.spd=OZ.spd||{};OZ.spd[t]=Object.assign(spRules(t,OZ.spd),OZ.spd[t]||{});const n=+x.value;if(n>0)OZ.spd[t][k]=n;else OZ.spd[t][k]=0;delete OZ.spd[t].src});
   if(mb){v.querySelectorAll('input[data-tg]').forEach(x=>x.onchange=()=>{const n=+x.value;if(n>0)mb.targets[x.dataset.tg]=n;else delete mb.targets[x.dataset.tg]});
     v.querySelectorAll('select[data-set]').forEach(x=>x.onchange=()=>{mb.sets[+x.dataset.set]=+x.value});
     v.querySelectorAll('select[data-main]').forEach(x=>x.onchange=()=>{mb.mains[x.dataset.main]=+x.value});
-    v.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{const m=mOfUid(mb.uid);const r=m.builds[+b.dataset.rec];const sets=(r.sets||'').split('/').map(x=>x.replace(/[\d.]+x\s*/,'').trim()).map(n=>+Object.keys(RSETS).find(id=>RSETS[id].toLowerCase()===n.toLowerCase())||0).filter(Boolean);
+    v.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{const m=mOfUid(mb.uid);ozApplyRec(mb,m.builds[+b.dataset.rec]);renderRunes()});
+    if(0)v.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{const m=mOfUid(mb.uid);const r=m.builds[+b.dataset.rec];const sets=(r.sets||'').split('/').map(x=>x.replace(/[\d.]+x\s*/,'').trim()).map(n=>+Object.keys(RSETS).find(id=>RSETS[id].toLowerCase()===n.toLowerCase())||0).filter(Boolean);
       mb.sets=[sets[0]||0,sets[1]||0];const SM={'SPD':8,'HP%':2,'ATK%':4,'DEF%':6,'CRITDMG':10,'CD%':10,'CR%':9,'CRITRATE':9,'RES%':11,'ACC%':12};const mm=(r.mains||'').replace(/[()]/g,'').split('/').map(x=>SM[x.trim().toUpperCase()]||0);mb.mains={2:mm[0]||0,4:mm[1]||0,6:mm[2]||0};renderRunes()});
     $('ozPrev').onclick=()=>{if(OZ.i>0)OZ.i--;else OZ.step=2;renderRunes()};
     $('ozFwd').onclick=()=>{if(OZ.i<OZ.members.length-1){OZ.i++;renderRunes();return}const btn=$('ozFwd');btn.textContent='Working…';btn.disabled=true;setTimeout(()=>{ozRun();OZ.step=4;OZ.swap=null;OZ.dirty=true;renderRunes()},30)}}
@@ -1210,6 +1211,12 @@ function ozResolveDupes(){for(let n=0;n<12;n++){const S=spSwaps(OZ.members,OZ.sp
 function rmToEquip(mb){const R=new Map(cur_().runes.map(r=>[r[0],r]));let n=0;
   Object.values(mb.runes||{}).forEach(id=>{const r=R.get(id);if(r&&r[11]!==mb.uid)n++});
   Object.values(mb.arts||{}).forEach(id=>{const a=artById(id);if(a&&a[10]!==mb.uid)n++});return n}
+
+// recommended build for the content a monster's team is for: rune sets and slot 2/4/6 main stats
+function ozApplyRec(mb,r){if(!r)return;const sets=(r.sets||'').split('/').map(x=>x.replace(/[\d.]+x\s*/,'').trim()).map(n=>+Object.keys(RSETS).find(id=>RSETS[id].toLowerCase()===n.toLowerCase())||0).filter(Boolean);
+  mb.sets=[sets[0]||0,sets[1]||0];const SM={'SPD':8,'HP%':2,'ATK%':4,'DEF%':6,'CRITDMG':10,'CD%':10,'CR%':9,'CRITRATE':9,'RES%':11,'ACC%':12};const mm=(r.mains||'').replace(/[()]/g,'').split('/').map(x=>SM[x.trim().toUpperCase()]||0);mb.mains={2:mm[0]||0,4:mm[1]||0,6:mm[2]||0}}
+function ozUsageFor(content){const c=String(content||'');if(/^(giants|dragons|necro|spirit|punisher|steel)_|^rift$|^raid$|^dh$/.test(c))return 'Farming';if(c==='toa')return 'Trial of Ascension';if(/^arena/.test(c))return 'Arena';if(c==='siege'||c==='gw')return 'Guild Content';return null}
+function ozAutoRec(mb){const t=OZ.sel.map(id=>ozTeam(id)).find(t=>t&&t.name===mb.team);const use=t&&ozUsageFor(t.content);if(!use)return;const m=mOfUid(mb.uid);const r=m&&(m.builds||[]).find(b=>b.usage===use);if(r)ozApplyRec(mb,r)}
 
 /* ===== Team builder: rename, edit, create, delete ===== */
 const TGROUPS=['Farming','Raid','Siege','Guild War','Arena','Other'];
