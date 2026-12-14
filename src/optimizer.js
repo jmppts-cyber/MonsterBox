@@ -35,7 +35,10 @@ function refreshPlan(){for(const k in PBY)delete PBY[k];const R=new Map(cur_().r
 // ---- search ----
 function candidatesFor(mb,used){const u=unitById(mb.uid);const b=baseOf(u);const tg=mb.targets||{};let keys=Object.keys(tg).filter(k=>tg[k]>0);if(mb._cap&&!keys.includes('spd'))keys.push('spd');
   if(!keys.length){keys=['spd'];[2,4,6].forEach(s=>{const k=SK2[mb.mains[s]];if(k&&!keys.includes(k))keys.push(k)})}
-  const score=st=>{let p=0,miss=0;for(const k of keys){const n=NORM[k](b);if(tg[k]>0){if(st[k]>=tg[k])p+=Math.min(st[k]-tg[k],n*3)/n*.25;else miss+=(tg[k]-st[k])/n}}p+=keys.reduce((a,k)=>a+(st[k]-b[k])/NORM[k](b),0)*.05;if(mb._cap&&st.spd>mb._cap)miss+=(st.spd-mb._cap)/1.5;return p-miss*10};
+  let score=st=>{let p=0,miss=0;for(const k of keys){const n=NORM[k](b);if(tg[k]>0){if(st[k]>=tg[k])p+=Math.min(st[k]-tg[k],n*3)/n*.25;else miss+=(tg[k]-st[k])/n}}p+=keys.reduce((a,k)=>a+(st[k]-b[k])/NORM[k](b),0)*.05;if(mb._cap&&st.spd>mb._cap)miss+=(st.spd-mb._cap)/1.5;return p-miss*10};
+  // damage dealers (crit damage build): maximise expected damage, scaling stat x (1 + crit rate (max 100%) x crit damage); crit rate past 100% is wasted
+  if(typeof mbIsDD==='function'&&mbIsDD(mb)){const sk=artSkillInfo(mb.uid).scale||'atk';const base=b[sk]||1;keys=[...new Set([sk,'cr','cd'].concat(Object.keys(tg).filter(k=>tg[k]>0)).concat(mb._cap?['spd']:[]))];
+    score=st=>{let miss=0;for(const k of Object.keys(tg)){if(tg[k]>0&&st[k]<tg[k])miss+=(tg[k]-st[k])/NORM[k](b)}if(mb._cap&&st.spd>mb._cap)miss+=(st.spd-mb._cap)/1.5;const dmg=st[sk]*(1+Math.min(st.cr,100)/100*st.cd/100);return dmg/(base*3)-miss*10}}
   let R=cur_().runes.filter(r=>!used.has(r[0])&&(r[2]%2===1||!mb.mains[r[2]]||r[7][0]===mb.mains[r[2]]));const ENH=new Map();
   const lists={};for(let s=1;s<=6;s++)lists[s]=R.filter(r=>r[2]===s).map(r=>[score(totals(b,[r],true)),r]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
   return {b,keys,score,lists,ENH}}
@@ -65,7 +68,7 @@ function bldHTML(){if(!OZ)OZ=ozNew();
     <button class="wzmode" data-kind="teams"><b>Teams</b><span>Choose which teams to build (Giant's, Dragon's, raid, Siege…) in priority order. Monster Box fills each with your best-rated monsters and lets you change who's on it. Every monster in the first team is done before the next team's.</span></button></div></div>`;
   if(OZ.step===2&&OZ.kind==='teams'){
     const picked=OZ.sel.map((id,i)=>{const t=ozTeam(id);if(!t)return '';const ms=t.rows.flatMap(r=>r.mons).map(k=>M.find(x=>x.key===k)).filter(Boolean);const key=ozRKey(t.content);
-      return `<div class="ozpick"><b class="ord">${i+1}</b><div><b>${esc(t.name)}</b><span class="note">${ms.length} monsters${t.tpl?` · based on the proven team <a href="${esc(t.tpl.src)}" target="_blank" rel="noopener">${esc(t.tpl.n)}</a>${t.tpl.subs&&t.tpl.subs.length?' · '+t.tpl.subs.map(x=>esc(x.by)+' in for '+esc(x.for.replace('|',' (')+(x.for.includes('|')?')':''))).join(', '):''}`:key?' · best rated for '+esc(key==='GuildWars'?'Guild content':t.name.replace(/ (B10|Abyss Normal|Abyss Hard)$/,'')):''}</span><span class="tmini">${ms.map(m=>m.img?`<img src="${m.img}" alt="" title="${esc(m.n)}">`:'').join('')}</span></div><button class="btn sm" data-tedit="${esc(id)}">Change monsters</button><button class="btn sm" data-tdrop="${esc(id)}" aria-label="Remove">✕</button></div>`}).join('');
+      return `<div class="ozpick"><b class="ord">${i+1}</b><div><b>${esc(t.name)}</b><span class="note">${ms.length} monsters${t.tpl&&t.tpl.game?` · from ${esc(t.tpl.n)}`:t.tpl?` · based on the proven team <a href="${esc(t.tpl.src)}" target="_blank" rel="noopener">${esc(t.tpl.n)}</a>${t.tpl.subs&&t.tpl.subs.length?' · '+t.tpl.subs.map(x=>esc(x.by)+' in for '+esc(x.for.replace('|',' (')+(x.for.includes('|')?')':''))).join(', '):''}`:key?' · best rated for '+esc(key==='GuildWars'?'Guild content':t.name.replace(/ (B10|Abyss Normal|Abyss Hard)$/,'')):''}</span><span class="tmini">${ms.map(m=>m.img?`<img src="${m.img}" alt="" title="${esc(m.n)}">`:'').join('')}</span></div><button class="btn sm" data-tedit="${esc(id)}">Change monsters</button><button class="btn sm" data-tdrop="${esc(id)}" aria-label="Remove">✕</button></div>`}).join('');
     return stepBar()+`<div class="panel"><h3 class="wzh">Teams to build, in priority order</h3>${picked||'<p class="note">None yet.</p>'}
      <h3 class="wzh">${OZ.sel.length?'Which team do you want to build next?':'Which team do you want to build first?'}</h3>
      <p class="note" style="margin:0 0 8px">Monster Box picks the best-rated monsters you own for it. Your saved teams aren't used.</p>
@@ -108,7 +111,7 @@ function ozResult(mb,i){const u=unitById(mb.uid);const b=baseOf(u);const runes=[
        ${artTile(a,{uid:mb.uid,slot:sl,from:false,none:'No artifact found.'})}
        ${open?`<div class="wzalt artalt">${artAlts(mb,sl,OZ.members).map(x=>artTile(x,{uid:mb.uid,take:true,btn:`data-apick="${i}:${sl}:${x[0]}"`})).join('')||'<p class="note">No other artifacts fit this monster.</p>'}</div>`:''}</div>`}).join('')}</div></div>`}
 function ozAlts(mb,i,s){const used=usedByOthers(i);const {lists}=candidatesFor(mb,used);return lists[s].slice(0,15)}
-function ozRun(){const used=new Set();STPOOL=stonePoolFresh(OZ.editId);OZ.members.forEach(mb=>{delete mb._relaxed;const pick=optimizeOne(mb,used);mb.runes=Object.assign({},pick);mb.stones=stoneAssign(mb,mb.runes,STPOOL);Object.values(mb.runes).forEach(id=>used.add(id))});ozArts();ozTune(true);if(OZ.kind==='teams'&&OZ.auto&&Object.keys(OZ.auto).length)ozResolveDupes()}
+function ozRun(){const used=new Set();STPOOL=stonePoolFresh(OZ.editId);OZ.members.forEach(mb=>{delete mb._relaxed;const pick=optimizeOne(mb,used);mb.runes=Object.assign({},pick);mb.stones=stoneAssign(mb,mb.runes,STPOOL);Object.values(mb.runes).forEach(id=>used.add(id))});ozArts();ozTune(true)}
 function ozPool(){const P=stonePoolFresh(OZ.editId);OZ.members.forEach(mb=>Object.values(mb.stones||{}).forEach(L=>stoneTake(P,L)));return P}
 function ozOrder(){return (OZ.order&&OZ.order.length?OZ.order:[]).concat([...spTeams(OZ.members).keys()])}
 function ozTune(keep){OZ.dirty=true;artFill(OZ.members);if(!keep)STPOOL=ozPool();OZ.spReport=spTeams(OZ.members).size?spTune(OZ.members,OZ.spd||{},ozOrder()):null;STPOOL=null}
@@ -217,6 +220,7 @@ const ozRKey=content=>{const c=contentOf(content);if(!c)return null;const L=[[/r
 function ozTeam(id){return (OZ&&OZ.auto&&OZ.auto[id])||ALLT.find(x=>x.id===id)||null}
 const ozAvgR=m=>{const v=Object.values(m.ratings||{}).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+ +b,0)/v.length:0};
 function ozAutoTeam(c){const key=ozRKey(c[0]);const n=c[3]||5;const id='auto_'+c[0]+'_'+Date.now().toString(36);
+  const gt=ozGameTeam(c[0]);if(gt){const g=tplGroup(c[0]);const ks=gt.rows.flatMap(r=>r.units).map(u=>keyOfUid(u)).filter(Boolean);if(ks.length)return {id,name:c[1],content:c[0],group:c[2],leader:gt.leader?keyOfUid(gt.leader)||'':'',rows:[{label:'',mons:ks}],auto:true,tpl:{n:'your in-game '+gt.name+' team',src:'',game:true,subs:[],req:g&&TPL[g]?TPL[g].req:{}}}}
   const tb=tplBuild(c[0],n);if(tb&&tb.team.length)return {id,name:c[1],content:c[0],group:c[2],leader:tb.lead,rows:[{label:'',mons:tb.team.map(m=>m.key)}],auto:true,tpl:{n:tb.tpl.n,src:tb.tpl.src,safe:tb.tpl.safe,subs:tb.subs,req:tb.req}};
   const L=key?M.filter(m=>m.uid&&m.ratings&&m.ratings[key]!=null&&+m.ratings[key]>0).sort((a,b)=>b.ratings[key]-a.ratings[key]||ozAvgR(b)-ozAvgR(a)||(b.ns||0)-(a.ns||0)||a.n.localeCompare(b.n)).slice(0,n):[];
   return {id,name:c[1],content:c[0],group:c[2],leader:'',rows:[{label:'',mons:L.map(m=>m.key)}],auto:true}}
@@ -236,4 +240,10 @@ function rmToEquip(mb){const R=new Map(cur_().runes.map(r=>[r[0],r]));let n=0;
 function ozApplyRec(mb,r){if(!r)return;const sets=(r.sets||'').split('/').map(x=>x.replace(/[\d.]+x\s*/,'').trim()).map(n=>+Object.keys(RSETS).find(id=>RSETS[id].toLowerCase()===n.toLowerCase())||0).filter(Boolean);
   mb.sets=[sets[0]||0,sets[1]||0];const SM={'SPD':8,'HP%':2,'ATK%':4,'DEF%':6,'CRITDMG':10,'CD%':10,'CR%':9,'CRITRATE':9,'RES%':11,'ACC%':12};const mm=(r.mains||'').replace(/[()]/g,'').split('/').map(x=>SM[x.trim().toUpperCase()]||0);mb.mains={2:mm[0]||0,4:mm[1]||0,6:mm[2]||0}}
 function ozUsageFor(content){const c=String(content||'');if(/^(giants|dragons|necro|spirit|punisher|steel)_|^rift$|^raid$|^dh$/.test(c))return 'Farming';if(c==='toa')return 'Trial of Ascension';if(/^arena/.test(c))return 'Arena';if(c==='siege'||c==='gw')return 'Guild Content';return null}
-function ozAutoRec(mb){const t=OZ.sel.map(id=>ozTeam(id)).find(t=>t&&t.name===mb.team);const use=t&&ozUsageFor(t.content);if(!use)return;const m=mOfUid(mb.uid);const r=m&&(m.builds||[]).find(b=>b.usage===use);if(r)ozApplyRec(mb,r)}
+function ozAutoRec(mb){const t=OZ.sel.map(id=>ozTeam(id)).find(t=>t&&t.name===mb.team);const use=t&&ozUsageFor(t.content);if(!use)return;const m=mOfUid(mb.uid);const r=m&&(m.builds||[]).find(b=>b.usage===use);if(r)ozApplyRec(mb,r);
+  // damage dealers: their scaling stat on slots 2 and 6, no SPD on slot 2 unless a speed target asks for it
+  if(mbIsDD(mb)){const sc={hp:2,atk:4,def:6,spd:4}[artSkillInfo(mb.uid).scale]||4;if(mb.mains[2]===8&&!(mb.targets&&mb.targets.spd))mb.mains[2]=sc;if(!mb.mains[6]||mb.mains[6]===8)mb.mains[6]=sc}}
+
+// a team set in the game for this content (from the export), or for a harder level of the same dungeon
+function ozGameTeam(content){const isGame=t=>/^(cur|siege|arena)/.test(t.id)&&t.rows.some(r=>r.units.length);
+  for(const c of [content].concat(ozHarder(content))){const t=__BOOT.teams.find(x=>isGame(x)&&x.content===c);if(t)return t}return null}

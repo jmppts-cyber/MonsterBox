@@ -81,12 +81,13 @@ function monRoles(m){const R=new Set();(m&&m.sk||[]).forEach(s=>{const d=String(
   if(/decreas\w* (the |their )?(enemy's |target's )?Attack Power/i.test(d))R.add('atkbreak');
   if(/decreas\w* (the |their )?(enemy's |target's )?Attack Speed/i.test(d))R.add('slow');
   if(/Unrecoverable/i.test(d))R.add('unrecov');
+  if(/\bstuns?\b|\bfreez|\bsleep|\bprovok|decreas\w* the Attack Bar|Attack Bar of the (enemy|target)[^.]{0,30}decreas|absorbs? the Attack Bar/i.test(d))R.add('cc');
   if(/Block Beneficial|blocks? beneficial/i.test(d))R.add('buffblock');
   if(/\brevives?\b|resurrect/i.test(d))R.add('revive');
   if(/Critical Rate of all allies|all allies'? Critical Rate/i.test(d)&&/increas/i.test(d))R.add('crbuff')});
  if(!['heal','atkbuff','atb','spdbuff','cleanse','immunity','defbuff','crbuff','revive'].some(x=>R.has(x)))R.add('damage');return R}
-const ROLE_SUP=new Set(['heal','atkbuff','atb','spdbuff','cleanse','immunity','defbuff','crbuff','revive','defbreak','atkbreak','slow','strip','buffblock']);
-const ROLE_DEBUFF=new Set(['defbreak','atkbreak','slow','strip','buffblock','unrecov']);
+const ROLE_SUP=new Set(['heal','atkbuff','atb','spdbuff','cleanse','immunity','defbuff','crbuff','revive','defbreak','atkbreak','slow','strip','buffblock','cc']);
+const ROLE_DEBUFF=new Set(['defbreak','atkbreak','slow','strip','buffblock','unrecov','cc']);
 // find a data monster by "Name" or "Family|Element"
 function tplData(spec){const [nm,el]=spec.split('|');return D.mons.find(m=>m.n===nm&&(!el||m.e===el))||D.mons.find(m=>m.f===nm&&(!el||m.e===el))||null}
 function tplOwned(spec,used){const [nm,el]=spec.split('|');const L=M.filter(m=>m.uid&&!used.has(m.uid)&&(m.n===nm||(m.f===nm))&&(!el||m.e===el));
@@ -102,7 +103,9 @@ function tplBuild(content,size){const g=tplGroup(content);const T=g&&TPL[g];if(!
   const lead=team.find(m=>{const [nm,el]=best.t.lead.split('|');return (m.n===nm||m.f===nm)&&(!el||m.e===el)});
   return {tpl:best.t,team:team.slice(0,size),subs,lead:lead?lead.key:'',req:Object.assign({},T.req,best.t.req||{}),group:g}}
 // stat targets from the guide's requirements, by each monster's roles
+const mbIsDD=mb=>mb.mains&&(mb.mains[4]===10||mb.mains[4]===9);
 function tplTargets(mb,req){if(!req)return;const m=mOfUid(mb.uid);const R=monRoles(m);const t=mb.targets||(mb.targets={});
+  if(mbIsDD(mb)){if(req.acc&&[...R].some(x=>ROLE_DEBUFF.has(x)))t.acc=Math.max(t.acc||0,req.acc);return}
   if(req.hp)t.hp=Math.max(t.hp||0,req.hp);if(req.res)t.res=Math.max(t.res||0,req.res);
   if(req.acc&&[...R].some(x=>ROLE_DEBUFF.has(x)))t.acc=Math.max(t.acc||0,req.acc);else if(req.acc&&req.res)t.acc=Math.max(t.acc||0,req.acc);
   if(req.spdSup&&[...R].some(x=>ROLE_SUP.has(x)))t.spd=Math.max(t.spd||0,req.spdSup);if(req.spd)t.spd=Math.max(t.spd||0,req.spd)}
