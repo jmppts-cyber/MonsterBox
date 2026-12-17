@@ -1,14 +1,17 @@
 {
  "format": "monster-box-data",
- "version": "2026-12-05",
- "file": "monster-data-2026-12-05.json",
- "summary": "v9.4.1 balance patch: skill changes for 48 monsters and a new leader skill for Hwadam.",
+ "version": "2026-12-16",
+ "file": "monster-data-2026-12-16.json",
+ "summary": "10 new monsters: the Starship Commando (5★) and Starship Operator (4★) families. Also includes the v9.4.1 balance changes.",
  "notice": {
-  "title": "v9.4.1 Update Notice – Monster Skill Balance Adjustments",
-  "url": "https://m.withhive.com/notice/313/96852",
-  "date": "2026-11-27"
+  "title": "v9.4.3 Update Notice",
+  "url": "https://m.withhive.com/notice/313/97318",
+  "date": "2026-12-14"
  },
  "changes": [
+  "New 5★ Starship Commando: Hadar (Water), Aldebaran (Fire), Deneb (Wind), Sirius (Light), Thuban (Dark)",
+  "New 4★ Starship Operator: Europa (Water), Io (Fire), Arielle (Wind), Hyperion (Light), Charon (Dark)",
+  "Also includes the v9.4.1 balance changes from the previous update",
   "Shi Hou (Water Monkey King): Alter Ego Attack hits 5 times instead of 6 (about 17% less total damage)",
   "Lamiella & Velaska (Specter Princess): Arsenal of Sacrifice deals 90% of MAX HP instead of 100%",
   "Velaska (Dark Specter Princess): Price of Pain's maximum damage increase is halved",
